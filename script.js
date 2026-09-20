@@ -308,7 +308,6 @@ const modalContent = document.getElementById("modal-content");
 const modalClose = document.getElementById("modal-close");
 const modalOverlay = document.getElementById("modal-overlay");
 
-const headerInfoButton = document.getElementById("header-info-button");
 const brandLink = document.getElementById("brand-link");
 
 
