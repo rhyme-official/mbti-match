@@ -147,6 +147,34 @@ ul {
 
 
 /* ================================
+   LANGUAGE SELECTOR
+================================ */
+
+.language-selector {
+  height: 32px;
+
+  padding: 0 25px 0 10px;
+
+  border: 1px solid var(--border);
+  border-radius: 2px;
+
+  background: var(--surface);
+  color: var(--text-soft);
+
+  outline: none;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.language-selector:focus {
+  border-color: var(--text);
+}
+
+
+/* ================================
    HERO
 ================================ */
 
@@ -1182,6 +1210,46 @@ ul {
 
 
 /* ================================
+   RTL
+================================ */
+
+html[dir="rtl"] {
+  direction: rtl;
+}
+
+html[dir="rtl"] .selector-box {
+  text-align: right;
+}
+
+html[dir="rtl"] .trait-list li,
+html[dir="rtl"] .modal-content li,
+html[dir="rtl"] .analysis-item li {
+  padding-left: 0;
+  padding-right: 15px;
+}
+
+html[dir="rtl"] .trait-list li::before,
+html[dir="rtl"] .modal-content li::before {
+  left: auto;
+  right: 0;
+}
+
+html[dir="rtl"] .analysis-item li {
+  padding-right: 13px;
+}
+
+html[dir="rtl"] .analysis-item li::before {
+  left: auto;
+  right: 0;
+}
+
+html[dir="rtl"] .modal-close {
+  right: auto;
+  left: 20px;
+}
+
+
+/* ================================
    TABLET
 ================================ */
 
@@ -1243,11 +1311,21 @@ ul {
   }
 
   .main-nav {
-    gap: 14px;
+    gap: 8px;
   }
 
   .main-nav-link {
-    font-size: 9px;
+    font-size: 8px;
+  }
+
+  .language-selector {
+    max-width: 72px;
+    height: 30px;
+
+    padding-left: 6px;
+    padding-right: 18px;
+
+    font-size: 8px;
   }
 
 
