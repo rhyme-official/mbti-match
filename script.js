@@ -243,6 +243,42 @@ const complementaryPairs = [
   ["관계", "실행"]
 ];
 
+const axisPreferenceNames = {
+  EI: { E: "외향", I: "내향" },
+  SN: { S: "감각", N: "직관" },
+  TF: { T: "사고", F: "감정" },
+  JP: { J: "판단", P: "인식" }
+};
+
+const complementaryAnalysisKeys = {
+  "아이디어|현실": "complementaryIdeasReality",
+  "논리|배려": "complementaryLogicCare",
+  "구조|유연성": "complementaryStructureFlexibility",
+  "관계|실행": "complementaryRelationshipAction"
+};
+
+const sharedTagAnalysisKeys = {
+  "관계": "sharedTagRelationship",
+  "배려": "sharedTagCare",
+  "아이디어": "sharedTagIdeas",
+  "현실": "sharedTagPractical",
+  "논리": "sharedTagLogic",
+  "구조": "sharedTagStructure",
+  "유연성": "sharedTagFlexibility",
+  "실행": "sharedTagAction"
+};
+
+const sharedTagPriority = [
+  "아이디어",
+  "현실",
+  "논리",
+  "배려",
+  "관계",
+  "구조",
+  "유연성",
+  "실행"
+];
+
 
 /* =========================================================
    LANGUAGE SYSTEM
@@ -438,6 +474,34 @@ const translations = {
     differencePoint: "{tag}와 관련된 성향에서 서로 다른 강점이 나타날 수 있습니다.",
     coordinationPoint1: "서로의 선호 방식이 다를 때 상대방의 방식을 바로 틀렸다고 판단하지 않는 것이 중요합니다.",
     coordinationPoint2: "차이가 나타나는 영역에서는 두 사람이 편한 방식을 번갈아 사용하는 것도 하나의 방법입니다.",
+    sharedAxisEI: "두 사람 모두 {preference} 선호가 있어, 대화와 에너지를 나누는 방식에서 익숙한 리듬을 만들 수 있습니다.",
+    sharedAxisSN: "두 사람 모두 {preference}에 주목하는 경향이 있어, 상황을 바라보는 출발점이 비슷할 수 있습니다.",
+    sharedAxisTF: "두 사람 모두 {preference} 관점을 중요하게 보는 경향이 있어, 결정을 논의할 때 공통의 기준을 찾기 쉬울 수 있습니다.",
+    sharedAxisJP: "두 사람 모두 {preference} 방식을 선호하는 경향이 있어, 일정과 생활 리듬을 맞추는 데 공통점을 찾을 수 있습니다.",
+    sharedTagRelationship: "두 사람 모두 관계와 교류를 중요하게 여기는 성향이 있어, 서로의 관심을 나누며 공감대를 만들 수 있습니다.",
+    sharedTagCare: "두 사람 모두 배려를 중요하게 여기는 편이라, 상대가 필요로 하는 도움을 살피며 따뜻한 교류를 이어갈 수 있습니다.",
+    sharedTagIdeas: "두 사람 모두 아이디어를 중요하게 생각하는 편이라, 새로운 주제를 나누며 가능성을 넓혀가는 과정에서 공감대를 만들 수 있습니다.",
+    sharedTagPractical: "두 사람 모두 현실적인 정보를 살피는 편이라, 구체적인 경험이나 조건을 바탕으로 대화를 이어갈 수 있습니다.",
+    sharedTagLogic: "두 사람 모두 논리적인 접근을 중요하게 여기는 편이라, 이유와 기준을 함께 정리하며 결정을 구체화할 수 있습니다.",
+    sharedTagStructure: "두 사람 모두 구조와 계획을 선호하는 편이라, 목표와 일정을 함께 정리하는 데 익숙함을 느낄 수 있습니다.",
+    sharedTagFlexibility: "두 사람 모두 유연한 대응을 선호하는 편이라, 상황에 맞춰 선택지를 조정하는 데 공통점을 찾을 수 있습니다.",
+    sharedTagAction: "두 사람 모두 실행을 중시하는 편이라, 생각을 구체적인 다음 단계로 옮기는 과정에서 호흡을 맞출 수 있습니다.",
+    sharedDifferentAxes: "네 가지 선호가 모두 같아 공통된 출발점이 많습니다. 다만 각자 편안한 표현 방식과 필요한 정도는 다를 수 있습니다.",
+    differentAxisEI: "외향을 선호하는 쪽은 대화를 이어가며 생각을 정리할 수 있고, 내향을 선호하는 쪽은 혼자 생각을 정리한 뒤 나누는 편일 수 있습니다. 함께 이야기하는 시간과 각자 정리하는 시간을 모두 마련하면 두 방식이 자연스럽게 이어질 수 있습니다.",
+    differentAxisSN: "감각을 선호하는 쪽은 구체적인 정보와 현실적인 조건을 먼저 살피고, 직관을 선호하는 쪽은 가능성이나 새로운 방향을 먼저 떠올릴 수 있습니다. 조건을 확인한 뒤 선택지를 넓혀보면 두 접근을 함께 활용할 수 있습니다.",
+    differentAxisTF: "사고를 선호하는 쪽은 논리와 일관된 기준을 먼저 살피고, 감정을 선호하는 쪽은 사람과 관계에 미치는 영향을 더 고려할 수 있습니다. 결정을 논의할 때 기준과 관계의 영향을 함께 확인하면 서로의 관점을 반영할 수 있습니다.",
+    differentAxisJP: "판단을 선호하는 쪽은 계획과 일정을 미리 정하는 편일 수 있고, 인식을 선호하는 쪽은 상황에 따라 선택지를 열어두는 편일 수 있습니다. 중요한 일정은 먼저 정하고 세부 사항은 조정할 여지를 두는 방식으로 두 선호를 함께 고려할 수 있습니다.",
+    differentTagsInsight: "두 사람에게는 {tags}처럼 서로 다른 관심의 방향이 함께 나타납니다. 상황에 따라 한쪽의 접근이 다른 쪽의 관점을 넓혀줄 가능성이 있습니다.",
+    noSharedAxes: "서로 다른 방식으로 상황을 바라보기 때문에 한쪽이 미처 생각하지 못한 관점을 발견할 기회가 될 수 있습니다.",
+    complementaryIdeasReality: "아이디어와 현실적인 접근이 함께 있어, 새로운 생각을 실행 가능한 방향으로 구체화해볼 수 있습니다.",
+    complementaryLogicCare: "논리와 배려가 함께 있어, 기준을 살피면서도 사람에게 미치는 영향을 함께 고려할 수 있습니다.",
+    complementaryStructureFlexibility: "구조와 유연성이 함께 있어, 필요한 계획을 세우면서 상황에 맞게 조정할 여지를 만들 수 있습니다.",
+    complementaryRelationshipAction: "관계와 실행이 함께 있어, 서로의 필요를 살피는 대화를 구체적인 행동으로 이어갈 수 있습니다.",
+    coordinationShared: "네 가지 선호가 같더라도 각자 편안함을 느끼는 방식에는 차이가 있을 수 있습니다. 함께하는 시간이나 계획을 정할 때 두 사람의 필요를 확인해보세요.",
+    coordinationAxisEI: "함께 이야기하는 시간과 각자 생각을 정리하는 시간을 모두 확보하는 방식을 시도해볼 수 있습니다.",
+    coordinationAxisSN: "먼저 현실적인 조건을 확인한 뒤 가능한 선택지를 넓혀보는 식으로 두 접근을 연결해볼 수 있습니다.",
+    coordinationAxisTF: "결정을 내릴 때 논리적인 기준과 관계에 미치는 영향을 함께 확인해보는 방식이 도움이 될 수 있습니다.",
+    coordinationAxisJP: "중요한 일정은 미리 정하고, 세부적인 부분은 상황에 따라 조정할 수 있도록 여지를 두는 방식을 시도해볼 수 있습니다.",
 
     tags: {
       관계: "관계",
@@ -2734,27 +2798,123 @@ function renderTraits(element, type) {
    RELATIONSHIP ANALYSIS
 ========================================================= */
 
-function renderAnalysis(typeA, typeB) {
+function buildRelationshipAnalysis(typeA, typeB) {
 
-  const a = mbtiData[typeA];
-  const b = mbtiData[typeB];
+  const [firstType, secondType] =
+    [typeA, typeB].sort();
 
+  const first = mbtiData[firstType];
+  const second = mbtiData[secondType];
+  const axes = Object.keys(axisNames);
 
-  const commonTags =
-    a.tags.filter(
-      tag => b.tags.includes(tag)
+  const sharedAxes =
+    axes.filter(
+      axis => first.axes[axis] === second.axes[axis]
     );
 
+  const differentAxes =
+    axes.filter(
+      axis => first.axes[axis] !== second.axes[axis]
+    );
 
-  const differentTags = [
-    ...a.tags.filter(
-      tag => !b.tags.includes(tag)
-    ),
-    ...b.tags.filter(
-      tag => !a.tags.includes(tag)
-    )
-  ];
+  const sharedTags =
+    first.tags
+      .filter(tag => second.tags.includes(tag))
+      .sort(
+        (tagA, tagB) =>
+          sharedTagPriority.indexOf(tagA) -
+          sharedTagPriority.indexOf(tagB)
+      );
 
+  const distinctTags =
+    [...new Set([
+      ...first.tags.filter(tag => !second.tags.includes(tag)),
+      ...second.tags.filter(tag => !first.tags.includes(tag))
+    ])]
+      .sort();
+
+  const commonPoints = [];
+  const differencePoints = [];
+  const coordinationPoints = [];
+
+  sharedAxes.forEach(axis => {
+    commonPoints.push(
+      t(`sharedAxis${axis}`).replace(
+        "{preference}",
+        axisPreferenceNames[axis][first.axes[axis]]
+      )
+    );
+  });
+
+  sharedTags.slice(0, 2).forEach(tag => {
+    commonPoints.push(t(sharedTagAnalysisKeys[tag]));
+  });
+
+  if (commonPoints.length === 0) {
+    commonPoints.push(t("noSharedAxes"));
+  }
+
+  const maximumDifferences =
+    differentAxes.length === 4 ? 3 :
+      differentAxes.length >= 2 ? 2 : differentAxes.length;
+
+  differentAxes.slice(0, maximumDifferences).forEach(axis => {
+    differencePoints.push(t(`differentAxis${axis}`));
+  });
+
+  const firstTags = new Set(first.tags);
+  const secondTags = new Set(second.tags);
+  const complementaryPair = complementaryPairs.find(
+    ([tagA, tagB]) =>
+      (firstTags.has(tagA) && secondTags.has(tagB)) ||
+      (firstTags.has(tagB) && secondTags.has(tagA))
+  );
+
+  if (complementaryPair) {
+    const pairKey = [...complementaryPair].sort().join("|");
+    differencePoints.push(
+      t(complementaryAnalysisKeys[pairKey])
+    );
+  } else if (distinctTags.length > 0) {
+    differencePoints.push(
+      t("differentTagsInsight").replace(
+        "{tags}",
+        distinctTags.slice(0, 3).map(translateTag).join("·")
+      )
+    );
+  } else if (differencePoints.length === 0) {
+    differencePoints.push(t("sharedDifferentAxes"));
+  }
+
+  if (differentAxes.length === 0) {
+    coordinationPoints.push(t("coordinationShared"));
+  } else {
+    const maximumCoordinationPoints =
+      differentAxes.length === 4 ? 3 :
+        differentAxes.length >= 2 ? 2 : 1;
+
+    differentAxes
+      .slice(0, maximumCoordinationPoints)
+      .forEach(axis => {
+        coordinationPoints.push(
+          t(`coordinationAxis${axis}`)
+        );
+      });
+  }
+
+  return {
+    commonPoints,
+    differencePoints,
+    coordinationPoints
+  };
+
+}
+
+
+function renderAnalysis(typeA, typeB) {
+
+  const analysis =
+    buildRelationshipAnalysis(typeA, typeB);
 
   const commonPointsElement =
     document.getElementById("common-points");
@@ -2771,65 +2931,17 @@ function renderAnalysis(typeA, typeB) {
   coordinationPointsElement.innerHTML = "";
 
 
-  if (commonTags.length === 0) {
+  analysis.commonPoints.forEach(text => {
+    addAnalysisPoint(commonPointsElement, text);
+  });
 
-    addAnalysisPoint(
-      commonPointsElement,
-      t("commonEmpty")
-    );
+  analysis.differencePoints.forEach(text => {
+    addAnalysisPoint(differencePointsElement, text);
+  });
 
-  } else {
-
-    commonTags.forEach(tag => {
-
-      addAnalysisPoint(
-        commonPointsElement,
-        t("commonPoint").replace(
-          "{tag}",
-          translateTag(tag)
-        )
-      );
-
-    });
-
-  }
-
-
-  if (differentTags.length === 0) {
-
-    addAnalysisPoint(
-      differencePointsElement,
-      t("differenceEmpty")
-    );
-
-  } else {
-
-    [...new Set(differentTags)]
-      .forEach(tag => {
-
-        addAnalysisPoint(
-          differencePointsElement,
-          t("differencePoint").replace(
-            "{tag}",
-            translateTag(tag)
-          )
-        );
-
-      });
-
-  }
-
-
-  addAnalysisPoint(
-    coordinationPointsElement,
-    t("coordinationPoint1")
-  );
-
-
-  addAnalysisPoint(
-    coordinationPointsElement,
-    t("coordinationPoint2")
-  );
+  analysis.coordinationPoints.forEach(text => {
+    addAnalysisPoint(coordinationPointsElement, text);
+  });
 
 }
 
