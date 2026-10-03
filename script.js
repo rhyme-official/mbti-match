@@ -2275,14 +2275,6 @@ function updateStaticText() {
       getPolicyLabel("terms");
   });
 
-  document.querySelectorAll(
-    '.footer-policy-link[data-content="contact"]'
-  ).forEach(el => {
-    el.textContent =
-      getPolicyLabel("contact");
-  });
-
-
   populateMbtiSelects();
 
 }
@@ -2298,110 +2290,92 @@ function getPolicyLabel(type) {
 
     ko: {
       privacy: "개인정보처리방침",
-      terms: "이용약관",
-      contact: "문의하기"
+      terms: "이용약관"
     },
 
     en: {
       privacy: "Privacy Policy",
-      terms: "Terms of Use",
-      contact: "Contact"
+      terms: "Terms of Use"
     },
 
     ja: {
       privacy: "プライバシーポリシー",
-      terms: "利用規約",
-      contact: "お問い合わせ"
+      terms: "利用規約"
     },
 
     "zh-CN": {
       privacy: "隐私政策",
-      terms: "使用条款",
-      contact: "联系我们"
+      terms: "使用条款"
     },
 
     "zh-TW": {
       privacy: "隱私權政策",
-      terms: "使用條款",
-      contact: "聯絡我們"
+      terms: "使用條款"
     },
 
     es: {
       privacy: "Política de privacidad",
-      terms: "Términos de uso",
-      contact: "Contacto"
+      terms: "Términos de uso"
     },
 
     fr: {
       privacy: "Politique de confidentialité",
-      terms: "Conditions d'utilisation",
-      contact: "Contact"
+      terms: "Conditions d'utilisation"
     },
 
     de: {
       privacy: "Datenschutz",
-      terms: "Nutzungsbedingungen",
-      contact: "Kontakt"
+      terms: "Nutzungsbedingungen"
     },
 
     "pt-BR": {
       privacy: "Política de Privacidade",
-      terms: "Termos de Uso",
-      contact: "Contato"
+      terms: "Termos de Uso"
     },
 
     hi: {
       privacy: "गोपनीयता नीति",
-      terms: "उपयोग की शर्तें",
-      contact: "संपर्क"
+      terms: "उपयोग की शर्तें"
     },
 
     id: {
       privacy: "Kebijakan Privasi",
-      terms: "Ketentuan Penggunaan",
-      contact: "Kontak"
+      terms: "Ketentuan Penggunaan"
     },
 
     vi: {
       privacy: "Chính sách bảo mật",
-      terms: "Điều khoản sử dụng",
-      contact: "Liên hệ"
+      terms: "Điều khoản sử dụng"
     },
 
     tr: {
       privacy: "Gizlilik Politikası",
-      terms: "Kullanım Şartları",
-      contact: "İletişim"
+      terms: "Kullanım Şartları"
     },
 
     it: {
       privacy: "Privacy",
-      terms: "Termini di utilizzo",
-      contact: "Contatti"
+      terms: "Termini di utilizzo"
     },
 
     ru: {
       privacy: "Политика конфиденциальности",
-      terms: "Условия использования",
-      contact: "Контакты"
+      terms: "Условия использования"
     },
 
     nl: {
       privacy: "Privacybeleid",
-      terms: "Gebruiksvoorwaarden",
-      contact: "Contact"
+      terms: "Gebruiksvoorwaarden"
     },
 
     pl: {
       privacy: "Polityka prywatności",
-      terms: "Warunki korzystania",
-      contact: "Kontakt"
+      terms: "Warunki korzystania"
     },
 
     ar: {
       privacy: "سياسة الخصوصية",
-      terms: "شروط الاستخدام",
-      contact: "اتصل بنا"
+      terms: "شروط الاستخدام"
     }
 
   };
@@ -3436,7 +3410,7 @@ function getTypesContent() {
 
 
 /* =========================================================
-   PRIVACY / TERMS / CONTACT
+   PRIVACY / TERMS
 ========================================================= */
 
 function getPrivacyContent() {
@@ -3546,43 +3520,6 @@ function getTermsContent() {
 
 }
 
-
-function getContactContent() {
-
-  const content = {
-
-    ko: `
-      <p class="modal-eyebrow">CONTACT</p>
-      <h2>문의하기</h2>
-      <p>MBTI MATCH 이용 중 오류를 발견하셨다면 아래 내용을 확인해 주세요.</p>
-      <h3>오류를 문의할 때</h3>
-      <p>사용 중인 기기와 브라우저, 문제가 발생한 화면이나 상황을 함께 알려주시면 확인하는 데 도움이 됩니다.</p>
-    `,
-
-    en: `
-      <p class="modal-eyebrow">CONTACT</p>
-      <h2>Contact</h2>
-      <p>If you find an error while using MBTI MATCH, the details below may help identify it.</p>
-      <h3>Reporting an Error</h3>
-      <p>Please include your device, browser and the screen or situation where the problem occurred.</p>
-    `,
-
-    ja: `
-      <p class="modal-eyebrow">CONTACT</p>
-      <h2>お問い合わせ</h2>
-      <p>MBTI MATCHの利用中にエラーを見つけた場合は、以下の情報が確認に役立ちます。</p>
-      <h3>エラーについて</h3>
-      <p>使用している端末やブラウザ、問題が発生した画面や状況を記載していただくと確認に役立ちます。</p>
-    `
-
-  };
-
-  return content[currentLanguage] ||
-    content.en;
-
-}
-
-
 /* =========================================================
    MODAL
 ========================================================= */
@@ -3621,12 +3558,6 @@ function openModal(type) {
     content =
       getTermsContent();
   }
-
-  if (type === "contact") {
-    content =
-      getContactContent();
-  }
-
 
   modalContent.innerHTML =
     content;
