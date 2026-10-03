@@ -396,8 +396,8 @@ const translations = {
 
     heroTitle: "우리 둘은<br>어떻게 맞을까?",
     heroDescription: "두 사람의 MBTI를 바탕으로<br>서로의 성향과 관계에서 나타날 수 있는 차이를 살펴보세요.",
-    myMbti: "MY MBTI",
-    partnerMbti: "PARTNER MBTI",
+    myMbti: "내 MBTI",
+    partnerMbti: "상대 MBTI",
     myPlaceholder: "내 MBTI 선택",
     partnerPlaceholder: "상대방 MBTI 선택",
     analyze: "궁합 알아보기",
@@ -505,6 +505,14 @@ const translations = {
     coordinationAxisTF: "결정을 내릴 때 논리적인 기준과 관계에 미치는 영향을 함께 확인해보는 방식이 도움이 될 수 있습니다.",
     coordinationAxisJP: "중요한 일정은 미리 정하고, 세부적인 부분은 상황에 따라 조정할 수 있도록 여지를 두는 방식을 시도해볼 수 있습니다.",
 
+    methodDetail1: "외향/내향, 감각/직관, 사고/감정, 판단/인식 선호를 각각 비교합니다. 이 점수는 네 가지 선호에서 두 사람이 얼마나 비슷하거나 다른지 살펴보는 참고 지표입니다.",
+    methodDetail2: "대화 방식, 감정 표현, 생활 리듬, 의사결정에서 나타날 수 있는 차이를 함께 봅니다. 점수는 관계의 성공이나 실패를 의미하지 않습니다.",
+    methodDetail3: "비슷한 선호에서 편안한 공통점이 생길 수 있고, 다른 선호에서는 서로에게 새로운 관점이나 보완 가능성이 나타날 수 있습니다.",
+    modalCalculation: "\n      <p class=\"modal-eyebrow\">HOW IT IS CALCULATED</p>\n      <h2>궁합 점수는<br>어떻게 계산하나요?</h2>\n      <p>MBTI MATCH의 궁합 점수는 두 사람의 MBTI 네 가지 선호 지표와 관계에서 참고할 수 있는 몇 가지 성향을 바탕으로 만든 자체적인 참고 지표입니다.</p>\n      <h3>01. 성향 조화 — 40점</h3>\n      <p>E/I, S/N, T/F, J/P 네 가지 선호 지표를 각각 비교합니다. 같은 선호와 다른 선호를 구분해 기본적인 성향 차이를 살펴봅니다.</p>\n      <h3>02. 관계 조율 — 30점</h3>\n      <p>소통 방식, 감정 표현, 생활 리듬, 의사결정 네 가지 영역을 살펴봅니다.</p>\n      <h3>03. 관계 케미 — 30점</h3>\n      <p>두 사람에게 공통적으로 나타나는 성향과 서로 다른 성향이 만들어낼 수 있는 보완 가능성을 함께 살펴봅니다.</p>\n      <p>점수는 두 사람의 성향을 살펴보기 위한 하나의 참고값이며 관계의 성공 여부를 의미하지 않습니다.</p>\n    ",
+    modalMbti: "\n      <p class=\"modal-eyebrow\">ABOUT MBTI</p>\n      <h2>MBTI란 무엇인가요?</h2>\n      <p>MBTI는 사람들이 정보를 받아들이고 판단하며 생활하는 방식에서 나타나는 선호를 이해하기 위한 성격 유형 도구입니다.</p>\n      <p>네 가지 선호 지표의 조합으로 16가지 유형을 구성합니다.</p>\n      <h3>E / I — 에너지 방향</h3>\n      <p>E와 I는 에너지를 사용하는 방식과 외부 세계와 상호작용하는 선호를 살펴봅니다.</p>\n      <h3>S / N — 정보 인식</h3>\n      <p>S와 N은 정보를 받아들이고 바라보는 방식의 선호를 살펴봅니다.</p>\n      <h3>T / F — 판단 기준</h3>\n      <p>T와 F는 결정을 내릴 때 고려하는 기준과 관점을 살펴봅니다.</p>\n      <h3>J / P — 생활 방식</h3>\n      <p>J와 P는 외부 환경에 대응하고 생활을 구성하는 방식의 선호를 살펴봅니다.</p>\n      <h3>MBTI를 관계에 사용할 때</h3>\n      <p>MBTI 유형은 사람을 완전히 설명하는 고정된 규칙이 아닙니다. 같은 유형 안에서도 사람마다 경험과 가치관이 다를 수 있습니다.</p>\n    ",
+    modalNotice: "\n      <p class=\"modal-eyebrow\">A NOTE ABOUT COMPATIBILITY</p>\n      <h2>MBTI 궁합에서<br>알아둘 점</h2>\n      <h3>차이가 반드시 나쁜 것은 아닙니다.</h3>\n      <p>서로 다른 성향은 관계에서 불편함을 만들 수도 있지만, 서로에게 없는 관점이나 강점을 보완하는 계기가 될 수도 있습니다.</p>\n      <h3>같다고 반드시 잘 맞는 것도 아닙니다.</h3>\n      <p>비슷한 성향은 서로를 이해하기 쉽게 만들 수 있지만 특정 상황에서는 비슷한 한계를 경험할 수도 있습니다.</p>\n      <h3>점수보다 중요한 것은 이해와 조율입니다.</h3>\n      <p>MBTI MATCH의 점수는 관계의 성공 여부를 판단하는 기준이 아닙니다.</p>\n      <h3>개인차가 존재합니다.</h3>\n      <p>같은 MBTI 유형이라도 성장 환경과 경험, 가치관과 관계 방식은 다를 수 있습니다.</p>\n    ",
+    modalPrivacy: "\n      <p class=\"modal-eyebrow\">PRIVACY POLICY</p>\n      <h2>개인정보처리방침</h2>\n      <h3>1. 개인정보 수집</h3>\n      <p>MBTI MATCH는 서비스 이용 과정에서 불필요한 개인정보를 직접 수집하지 않는 것을 원칙으로 합니다.</p>\n      <h3>2. 개인정보 이용 목적</h3>\n      <p>서비스 기능을 제공하고 궁합 결과를 표시하기 위한 목적으로만 사용합니다.</p>\n      <h3>3. 쿠키 및 광고 서비스</h3>\n      <p>서비스 운영 과정에서 Google AdSense 등 광고 서비스를 이용할 수 있습니다. 광고 서비스 제공 과정에서 쿠키가 사용될 수 있습니다.</p>\n      <h3>4. 제3자 제공</h3>\n      <p>법령에 따른 경우를 제외하고 이용자의 개인정보를 임의로 제3자에게 판매하거나 제공하지 않습니다.</p>\n    ",
+    modalTerms: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>이용약관</h2>\n      <h3>1. 서비스 목적</h3>\n      <p>MBTI MATCH는 두 사람의 MBTI 성향을 바탕으로 관계에서 나타날 수 있는 특징을 살펴볼 수 있도록 참고용 콘텐츠와 궁합 계산 기능을 제공합니다.</p>\n      <h3>2. 서비스 이용</h3>\n      <p>이용자는 본 서비스를 개인적인 참고 및 정보 확인의 목적으로 이용할 수 있습니다.</p>\n      <h3>3. 궁합 점수에 관한 안내</h3>\n      <p>궁합 점수는 서비스 자체 기준에 따라 계산되는 참고용 지표이며 실제 관계의 성공 여부를 보장하거나 예측하지 않습니다.</p>\n      <h3>4. 콘텐츠 저작권</h3>\n      <p>사이트의 디자인, 문구, 서비스 구성 및 자체 제작 콘텐츠는 별도의 표시가 없는 한 MBTI MATCH에 권리가 있습니다.</p>\n      <h3>5. 서비스 변경 및 중단</h3>\n      <p>서비스 운영상 필요한 경우 일부 기능이나 콘텐츠가 변경되거나 중단될 수 있습니다.</p>\n    ",
     tags: {
       관계: "관계",
       실행: "실행",
@@ -527,8 +535,8 @@ const translations = {
 
     heroTitle: "How well<br>do we match?",
     heroDescription: "Explore how your MBTI preferences may<br>shape similarities and differences in your relationship.",
-    myMbti: "MY MBTI",
-    partnerMbti: "PARTNER MBTI",
+    myMbti: "My MBTI",
+    partnerMbti: "Partner's MBTI",
     myPlaceholder: "Select my MBTI",
     partnerPlaceholder: "Select partner MBTI",
     analyze: "Check Compatibility",
@@ -605,6 +613,14 @@ const translations = {
     relationshipComplementTitle: "Possibility of complementation from different tendencies",
     relationshipComplementDescription: "Different preferences can provide unfamiliar perspectives or new options. Differences do not automatically become advantages, but as you get to know each other's methods, there is a possibility that you will discover complementarities.",
 
+    methodDetail1: "We compare preferences for extraversion or introversion, sensing or intuition, thinking or feeling, and judging or perceiving. This score is a reference for seeing how similar or different you are across these four preferences.",
+    methodDetail2: "We consider possible differences in communication, emotional expression, daily rhythms, and decision-making. The score does not indicate whether a relationship will succeed or fail.",
+    methodDetail3: "Similar preferences can create comfortable common ground, while different preferences may offer new perspectives or opportunities to complement one another.",
+    modalCalculation: "\n      <p class=\"modal-eyebrow\">HOW IT IS CALCULATED</p>\n      <h2>How is the compatibility<br>score calculated?</h2>\n      <p>The MBTI MATCH score is a reference indicator based on four MBTI preference dimensions and several relationship-related characteristics.</p>\n      <h3>01. Preference Harmony — 40 pts</h3>\n      <p>We compare E/I, S/N, T/F and J/P to explore basic preference differences.</p>\n      <h3>02. Relationship Coordination — 30 pts</h3>\n      <p>We examine communication, emotional expression, daily rhythm and decision-making.</p>\n      <h3>03. Relationship Chemistry — 30 pts</h3>\n      <p>We consider shared tendencies and the possibility of complementing each other through different tendencies.</p>\n      <p>The score is a reference value for exploring preferences, not a prediction of relationship success.</p>\n    ",
+    modalMbti: "\n      <p class=\"modal-eyebrow\">ABOUT MBTI</p>\n      <h2>What is MBTI?</h2>\n      <p>MBTI is a personality type tool used to understand preferences in how people take in information, make judgments and approach life.</p>\n      <p>Four preference dimensions combine to form 16 types.</p>\n      <h3>E / I — Energy Direction</h3>\n      <p>E and I describe preferences related to energy and interaction with the outside world.</p>\n      <h3>S / N — Information</h3>\n      <p>S and N describe preferences in how information is noticed and interpreted.</p>\n      <h3>T / F — Decision Criteria</h3>\n      <p>T and F describe preferences in the criteria people consider when making decisions.</p>\n      <h3>J / P — Lifestyle</h3>\n      <p>J and P describe preferences in how people organize and respond to their external environment.</p>\n      <h3>Using MBTI in relationships</h3>\n      <p>MBTI is not a fixed rule that completely describes a person. People of the same type can have different experiences and values.</p>\n    ",
+    modalNotice: "\n      <p class=\"modal-eyebrow\">A NOTE ABOUT COMPATIBILITY</p>\n      <h2>Things to know about<br>MBTI compatibility</h2>\n      <h3>Differences are not necessarily bad.</h3>\n      <p>Different preferences can create friction, but they can also introduce perspectives and strengths that complement each other.</p>\n      <h3>Being similar does not guarantee compatibility.</h3>\n      <p>Similar preferences can make understanding easier, but people may also share similar limitations in certain situations.</p>\n      <h3>Understanding matters more than the score.</h3>\n      <p>The MBTI MATCH score is not a measure of relationship success.</p>\n      <h3>Individual differences exist.</h3>\n      <p>Even people with the same MBTI type can have different experiences, values and relationship styles.</p>\n    ",
+    modalPrivacy: "\n      <p class=\"modal-eyebrow\">PRIVACY POLICY</p>\n      <h2>Privacy Policy</h2>\n      <h3>1. Personal Information</h3>\n      <p>MBTI MATCH aims not to directly collect unnecessary personal information during normal use.</p>\n      <h3>2. Use of Information</h3>\n      <p>Information selected during the test is used to provide the service and display compatibility results.</p>\n      <h3>3. Cookies and Advertising</h3>\n      <p>The service may use advertising services such as Google AdSense. Cookies may be used as part of advertising services.</p>\n      <h3>4. Third-Party Sharing</h3>\n      <p>Personal information is not sold or provided to third parties except where required by law.</p>\n    ",
+    modalTerms: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>Terms of Use</h2>\n      <h3>1. Service Purpose</h3>\n      <p>MBTI MATCH provides reference content and a compatibility calculator based on the MBTI preferences of two people.</p>\n      <h3>2. Use of the Service</h3>\n      <p>The service may be used for personal reference and informational purposes.</p>\n      <h3>3. Compatibility Scores</h3>\n      <p>Scores are reference indicators calculated according to the service's own criteria and do not guarantee or predict relationship outcomes.</p>\n      <h3>4. Copyright</h3>\n      <p>The site's design, wording, service structure and original content belong to MBTI MATCH unless otherwise stated.</p>\n      <h3>5. Changes to the Service</h3>\n      <p>Features or content may be changed or discontinued when necessary for service operation.</p>\n    ",
     tags: {
       관계: "Relationships",
       실행: "Action",
@@ -627,8 +643,8 @@ const translations = {
 
     heroTitle: "私たちは<br>どれくらい合う？",
     heroDescription: "二人のMBTIをもとに、<br>関係に表れやすい共通点や違いを見てみましょう。",
-    myMbti: "MY MBTI",
-    partnerMbti: "PARTNER MBTI",
+    myMbti: "自分のMBTI",
+    partnerMbti: "相手のMBTI",
     myPlaceholder: "自分のMBTIを選択",
     partnerPlaceholder: "相手のMBTIを選択",
     analyze: "相性を見る",
@@ -705,6 +721,14 @@ const translations = {
     relationshipComplementTitle: "他の傾向から来る補完の可能性",
     relationshipComplementDescription: "異なる好みは、慣れていない視点や新しい選択肢を提供することができます。違いが自動的に長所になるわけではありませんが、お互いのやり方を知って補完点を発見する可能性があります。",
 
+    methodDetail1: "私たちは、外向性か内向性か、感覚か直観か、思考か感情か、そして判断か知覚かの好みを比較します。このスコアは、これら 4 つの好みがどの程度似ているか、または異なっているかを確認するための基準です。",
+    methodDetail2: "コミュニケーション、感情表現、生活リズム、意思決定における違いの可能性を考慮します。スコアは、関係が成功するか失敗するかを示すものではありません。",
+    methodDetail3: "同様の好みは快適な共通点を生み出すことができますが、異なる好みはお互いを補完する新しい視点や機会を提供する可能性があります。",
+    modalCalculation: "\n      <p class=\"modal-eyebrow\">HOW IT IS CALCULATED</p>\n      <h2>相性スコアは<br>どう計算されますか？</h2>\n      <p>MBTI MATCHのスコアは、4つのMBTI指標と関係で参考にできる特徴をもとに作った独自の参考指標です。</p>\n      <h3>01. 性向の調和 — 40点</h3>\n      <p>E/I、S/N、T/F、J/Pを比較して基本的な違いを見ます。</p>\n      <h3>02. 関係の調整 — 30点</h3>\n      <p>コミュニケーション、感情表現、生活リズム、意思決定を見ます。</p>\n      <h3>03. 関係のケミストリー — 30点</h3>\n      <p>共通する傾向と異なる傾向から生まれる補完の可能性を見ます。</p>\n      <p>スコアは関係の成功を予測するものではなく、二人の傾向を見るための参考値です。</p>\n    ",
+    modalMbti: "\n      <p class=\"modal-eyebrow\">ABOUT MBTI</p>\n      <h2>MBTIとは？</h2>\n      <p>MBTIは情報の受け取り方、判断、生活の仕方に表れる好みを理解するための性格タイプツールです。</p>\n      <p>4つの指標の組み合わせから16タイプが構成されます。</p>\n      <h3>E / I — エネルギーの方向</h3>\n      <p>EとIはエネルギーの使い方や外界との関わり方の好みを見ます。</p>\n      <h3>S / N — 情報の受け取り方</h3>\n      <p>SとNは情報を受け取り捉える方法の好みを見ます。</p>\n      <h3>T / F — 判断基準</h3>\n      <p>TとFは意思決定で重視する基準や視点を見ます。</p>\n      <h3>J / P — 生活スタイル</h3>\n      <p>JとPは外部環境への対応や生活の組み立て方の好みを見ます。</p>\n      <h3>関係でMBTIを使うとき</h3>\n      <p>MBTIは人を完全に説明する固定的なルールではありません。同じタイプでも経験や価値観は異なります。</p>\n    ",
+    modalNotice: "\n      <p class=\"modal-eyebrow\">A NOTE ABOUT COMPATIBILITY</p>\n      <h2>MBTI相性で<br>知っておきたいこと</h2>\n      <h3>違いが必ず悪いわけではありません。</h3>\n      <p>異なる性向は不便さを生むこともありますが、お互いにない視点や強みを補うきっかけにもなります。</p>\n      <h3>同じだから必ず合うわけでもありません。</h3>\n      <p>似た性向は理解しやすくしますが、特定の状況では似た弱点を経験することもあります。</p>\n      <h3>スコアより理解と調整が大切です。</h3>\n      <p>MBTI MATCHのスコアは関係の成功を判断する基準ではありません。</p>\n      <h3>個人差があります。</h3>\n      <p>同じタイプでも経験、価値観、関係の築き方は異なる場合があります。</p>\n    ",
+    modalPrivacy: "\n      <p class=\"modal-eyebrow\">PRIVACY POLICY</p>\n      <h2>プライバシーポリシー</h2>\n      <h3>1. 個人情報の収集</h3>\n      <p>MBTI MATCHはサービス利用中に不要な個人情報を直接収集しないことを原則とします。</p>\n      <h3>2. 情報の利用</h3>\n      <p>選択された情報はサービス提供と相性結果の表示のために使用されます。</p>\n      <h3>3. Cookieと広告</h3>\n      <p>Google AdSenseなどの広告サービスを利用する場合があります。広告サービスの過程でCookieが使用される場合があります。</p>\n      <h3>4. 第三者提供</h3>\n      <p>法令に基づく場合を除き、個人情報を第三者へ販売または提供しません。</p>\n    ",
+    modalTerms: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>利用規約</h2>\n      <h3>1. サービス目的</h3>\n      <p>MBTI MATCHは二人のMBTI傾向をもとに関係の特徴を確認できる参考コンテンツと相性計算機能を提供します。</p>\n      <h3>2. サービス利用</h3>\n      <p>個人的な参考や情報確認の目的で利用できます。</p>\n      <h3>3. 相性スコア</h3>\n      <p>スコアはサービス独自の基準による参考指標であり、関係の結果を保証または予測するものではありません。</p>\n      <h3>4. 著作権</h3>\n      <p>サイトのデザイン、文章、サービス構成、オリジナルコンテンツは別途記載がない限りMBTI MATCHに帰属します。</p>\n      <h3>5. サービス変更</h3>\n      <p>サービス運営上必要な場合、機能やコンテンツが変更または停止される場合があります。</p>\n    ",
     tags: {
       관계: "関係",
       실행: "行動",
@@ -805,6 +829,14 @@ const translations = {
     relationshipComplementTitle: "不同倾向互补的可能性",
     relationshipComplementDescription: "不同的偏好可以提供不熟悉的观点或新的选择。差异不会自动成为优势，但当你们了解彼此的方法时，就有可能发现互补性。",
 
+    methodDetail1: "我们比较外向或内向、感觉或直觉、思考或感觉、判断或感知的偏好。该分数可作为参考，用于了解您在这四种偏好上的相似或不同程度。",
+    methodDetail2: "我们考虑沟通、情感表达、日常节奏和决策方面可能存在的差异。分数并不表明一段关系是成功还是失败。",
+    methodDetail3: "相似的偏好可以创造舒适的共同点，而不同的偏好可能提供新的视角或相互补充的机会。",
+    modalCalculation: "\n      <p class=\"modal-eyebrow\">HOW IT IS CALCULATED</p>\n      <h2>匹配分数<br>是如何计算的？</h2>\n      <p>MBTI MATCH分数是根据四个MBTI偏好指标以及关系中的相关倾向制作的参考指标。</p>\n      <h3>01. 性格协调 — 40分</h3>\n      <p>比较E/I、S/N、T/F、J/P，观察基本性格差异。</p>\n      <h3>02. 关系协调 — 30分</h3>\n      <p>观察沟通方式、情感表达、生活节奏和决策方式。</p>\n      <h3>03. 关系默契 — 30分</h3>\n      <p>同时观察共同倾向和不同倾向可能形成的互补性。</p>\n      <p>该分数只是了解两人倾向的参考值，并不是对关系成功与否的预测。</p>\n    ",
+    modalMbti: "\n      <p class=\"modal-eyebrow\">ABOUT MBTI</p>\n      <h2>什么是 MBTI？</h2>\n      <p>MBTI 是一种性格类型工具，用于了解人们如何接受信息、做出判断和对待生活的偏好。</p>\n      <p>四个偏好维度组合起来形成 16 种类型。</p>\n      <h3>E / I - 能量方向</h3>\n      <p>E 和 I 描述了与能量和与外界互动相关的偏好。</p>\n      <h3>序列号 — 信息</h3>\n      <p>S 和 N 描述了如何关注和解释信息的偏好。</p>\n      <h3>T/F——决策标准</h3>\n      <p>T 和 F 描述了人们在做出决策时考虑的标准中的偏好。</p>\n      <h3>J / P — 生活方式</h3>\n      <p>J 和 P 描述了人们如何组织和响应外部环境的偏好。</p>\n      <h3>在人际关系中运用 MBTI</h3>\n      <p>MBTI并不是一个完整描述一个人的固定规则。同一类型的人可能有不同的经历和价值观。</p>\n    ",
+    modalNotice: "\n      <p class=\"modal-eyebrow\">A NOTE ABOUT COMPATIBILITY</p>\n      <h2>有关 <br> MBTI 兼容性的须知事项</h2>\n      <h3>差异并不一定是坏事。</h3>\n      <p>不同的偏好可能会产生摩擦，但它们也可以引入相互补充的观点和优势。</p>\n      <h3>相似并不能保证兼容性。</h3>\n      <p>相似的偏好可以使理解更容易，但在某些情况下人们也可能有相似的限制。</p>\n      <h3>理解比分数更重要。</h3>\n      <p>MBTI MATCH 分数并不是衡量关系成功与否的标准。</p>\n      <h3>存在个体差异。</h3>\n      <p>即使具有相同 MBTI 类型的人也可能有不同的经历、价值观和关系风格。</p>\n    ",
+    modalPrivacy: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>使用条款</h2>\n      <h3>一、服务宗旨</h3>\n      <p>MBTI MATCH 提供参考内容和基于两个人的 MBTI 偏好的兼容性计算器。</p>\n      <h3>2. 服务的使用</h3>\n      <p>该服务可用于个人参考和信息目的。</p>\n      <h3>3. 兼容性分数</h3>\n      <p>分数是根据服务自身标准计算的参考指标，并不保证或预测关系结果。</p>\n      <h3>4. 版权</h3>\n      <p>除非另有说明，本网站的设计、措辞、服务结构和原创内容均属于MBTI MATCH。</p>\n      <h3>5. 服务变更</h3>\n      <p>服务运营需要时，功能或内容可能会更改或停止。</p>\n    ",
+    modalTerms: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>使用条款</h2>\n      <h3>一、服务宗旨</h3>\n      <p>MBTI MATCH 提供参考内容和基于两个人的 MBTI 偏好的兼容性计算器。</p>\n      <h3>2. 服务的使用</h3>\n      <p>该服务可用于个人参考和信息目的。</p>\n      <h3>3. 兼容性分数</h3>\n      <p>分数是根据服务自身标准计算的参考指标，并不保证或预测关系结果。</p>\n      <h3>4. 版权</h3>\n      <p>除非另有说明，本网站的设计、措辞、服务结构和原创内容均属于MBTI MATCH。</p>\n      <h3>5. 服务变更</h3>\n      <p>服务运营需要时，功能或内容可能会更改或停止。</p>\n    ",
     tags: {
       관계: "关系",
       실행: "行动",
@@ -905,6 +937,14 @@ const translations = {
     relationshipComplementTitle: "不同傾向互補的可能性",
     relationshipComplementDescription: "不同的偏好可以提供不熟悉的觀點或新的選擇。差異不會自動成為優勢，但當你們了解彼此的方法時，就有可能發現互補性。",
 
+    methodDetail1: "我們比較外向或內向、感覺或直覺、思考或感覺、判斷或感知的偏好。此分數可作為參考，用於了解您在這四種偏好上的相似或不同程度。",
+    methodDetail2: "我們考慮溝通、情緒表達、日常節奏和決策方面可能存在的差異。分數並不表示一段關係是成功還是失敗。",
+    methodDetail3: "相似的偏好可以創造舒適的共同點，而不同的偏好可能提供新的視角或相互補充的機會。",
+    modalCalculation: "\n      <p class=\"modal-eyebrow\">HOW IT IS CALCULATED</p>\n      <h2>相容性分數如何計算？</h2>\n      <p>MBTI MATCH分數是基於四個MBTI偏好維度和幾個關係相關特徵的參考指標。</p>\n      <h3>01.偏好和諧－40分</h3>\n      <p>我們比較 E/I、S/N、T/F 和 J/P，以探索基本的偏好差異。</p>\n      <h3>02. 關係協調－30分</h3>\n      <p>我們檢視溝通、情緒表達、日常節奏和決策。</p>\n      <h3>03. 關係化學 — 30 分</h3>\n      <p>我們考慮共同的傾向以及透過不同傾向互相補充的可能性。</p>\n      <p>此分數是探索偏好的參考值，而不是關係成功的預測。</p>\n    ",
+    modalMbti: "\n      <p class=\"modal-eyebrow\">ABOUT MBTI</p>\n      <h2>什麼是 MBTI？</h2>\n      <p>MBTI 是一種性格類型工具，用於了解人們如何接受資訊、做出判斷和對待生活的偏好。</p>\n      <p>四個偏好維度組合起來形成 16 種類型。</p>\n      <h3>E / I - 能量方向</h3>\n      <p>E 和 I 描述了與能量和與外界互動相關的偏好。</p>\n      <h3>序號 — 訊息</h3>\n      <p>S 和 N 描述如何關注和解釋訊息的偏好。</p>\n      <h3>T/F——決策標準</h3>\n      <p>T 和 F 描述了人們在做決策時考慮的標準中的偏好。</p>\n      <h3>J / P — 生活方式</h3>\n      <p>J 和 P 描述了人們如何組織和回應外部環境的偏好。</p>\n      <h3>在人際關係中運用 MBTI</h3>\n      <p>MBTI並不是一個完整描述一個人的固定規則。同一類型的人可能有不同的經驗和價值觀。</p>\n    ",
+    modalNotice: "\n      <p class=\"modal-eyebrow\">A NOTE ABOUT COMPATIBILITY</p>\n      <h2>有關 <br> MBTI 相容性的須知事項</h2>\n      <h3>差異不一定是壞事。</h3>\n      <p>不同的偏好可能會產生摩擦，但它們也可以引入相互補充的觀點和優勢。</p>\n      <h3>相似並不能保證相容性。</h3>\n      <p>相似的偏好可以使理解更容易，但在某些情況下人們也可能有相似的限制。</p>\n      <h3>理解比分數更重要。</h3>\n      <p>MBTI MATCH 分數並不是衡量關係成功與否的標準。</p>\n      <h3>存在個體差異。</h3>\n      <p>即使具有相同 MBTI 類型的人也可能有不同的經驗、價值觀和關係風格。</p>\n    ",
+    modalPrivacy: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>隱私權政策</h2>\n      <h3>一、服務宗旨</h3>\n      <p>MBTI MATCH 提供參考內容和基於兩個人的 MBTI 偏好的兼容性計算器。</p>\n      <h3>2. 服務的使用</h3>\n      <p>該服務可用於個人參考和資訊目的。</p>\n      <h3>3. 相容性分數</h3>\n      <p>分數是根據服務自身標準計算的參考指標，並不保證或預測關係結果。</p>\n      <h3>4. 版權</h3>\n      <p>除非另有說明，本網站的設計、措詞、服務架構及原創內容均屬於MBTI MATCH。</p>\n      <h3>5. 服務變更</h3>\n      <p>服務運作需要時，功能或內容可能會變更或停止。</p>\n    ",
+    modalTerms: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>使用條款</h2>\n      <h3>一、服務宗旨</h3>\n      <p>MBTI MATCH 提供參考內容和基於兩個人的 MBTI 偏好的兼容性計算器。</p>\n      <h3>2. 服務的使用</h3>\n      <p>該服務可用於個人參考和資訊目的。</p>\n      <h3>3. 相容性分數</h3>\n      <p>分數是根據服務自身標準計算的參考指標，並不保證或預測關係結果。</p>\n      <h3>4. 版權</h3>\n      <p>除非另有說明，本網站的設計、措詞、服務架構及原創內容均屬於MBTI MATCH。</p>\n      <h3>5. 服務變更</h3>\n      <p>服務運作需要時，功能或內容可能會變更或停止。</p>\n    ",
     tags: {
       관계: "關係",
       실행: "行動",
@@ -927,8 +967,8 @@ const translations = {
 
     heroTitle: "¿Qué tan bien<br>combinamos?",
     heroDescription: "Explora, a partir de sus MBTI,<br>las similitudes y diferencias que pueden aparecer en la relación.",
-    myMbti: "MI MBTI",
-    partnerMbti: "MBTI DE LA PAREJA",
+    myMbti: "Mi MBTI",
+    partnerMbti: "MBTI de mi pareja",
     myPlaceholder: "Selecciona mi MBTI",
     partnerPlaceholder: "Selecciona el MBTI de la pareja",
     analyze: "Ver compatibilidad",
@@ -1005,6 +1045,14 @@ const translations = {
     relationshipComplementTitle: "Posibilidad de complementación desde diferentes tendencias.",
     relationshipComplementDescription: "Diferentes preferencias pueden brindar perspectivas desconocidas o nuevas opciones. Las diferencias no se convierten automáticamente en ventajas, pero a medida que van conociendo los métodos de cada uno, existe la posibilidad de que descubran complementariedades.",
 
+    methodDetail1: "Comparamos preferencias por extraversión o introversión, sensación o intuición, pensamiento o sentimiento, y juicio o percepción. Esta puntuación es una referencia para ver qué tan similar o diferente es usted en estas cuatro preferencias.",
+    methodDetail2: "Consideramos posibles diferencias en comunicación, expresión emocional, ritmos diarios y toma de decisiones. La puntuación no indica si una relación tendrá éxito o fracasará.",
+    methodDetail3: "Preferencias similares pueden crear un terreno común cómodo, mientras que preferencias diferentes pueden ofrecer nuevas perspectivas u oportunidades para complementarse entre sí.",
+    modalCalculation: "\n      <p class=\"modal-eyebrow\">HOW IT IS CALCULATED</p>\n      <h2>¿Cómo se calcula la puntuación <br> de compatibilidad?</h2>\n      <p>La puntuación MBTI MATCH es un indicador de referencia basado en cuatro dimensiones de preferencia MBTI y varias características relacionadas con las relaciones.</p>\n      <h3>01. Armonía de preferencia - 40 puntos</h3>\n      <p>Comparamos E/I, S/N, T/F y J/P para explorar diferencias de preferencias básicas.</p>\n      <h3>02. Coordinación de relaciones - 30 puntos</h3>\n      <p>Examinamos la comunicación, la expresión emocional, el ritmo diario y la toma de decisiones.</p>\n      <h3>03. Química de las relaciones - 30 puntos</h3>\n      <p>Consideramos tendencias compartidas y la posibilidad de complementarnos a través de diferentes tendencias.</p>\n      <p>La puntuación es un valor de referencia para explorar preferencias, no una predicción del éxito de la relación.</p>\n    ",
+    modalMbti: "\n      <p class=\"modal-eyebrow\">ABOUT MBTI</p>\n      <h2>¿Qué es MBTI?</h2>\n      <p>MBTI es una herramienta de tipo de personalidad que se utiliza para comprender las preferencias sobre cómo las personas asimilan información, emiten juicios y abordan la vida.</p>\n      <p>Cuatro dimensiones de preferencia se combinan para formar 16 tipos.</p>\n      <h3>E / I — Dirección de energía</h3>\n      <p>E y yo describimos preferencias relacionadas con la energía y la interacción con el mundo exterior.</p>\n      <h3>S/N — Información</h3>\n      <p>S y N describen preferencias sobre cómo se percibe e interpreta la información.</p>\n      <h3>V/F — Criterios de decisión</h3>\n      <p>T y F describen preferencias en los criterios que las personas consideran al tomar decisiones.</p>\n      <h3>J/P — Estilo de vida</h3>\n      <p>J y P describen preferencias sobre cómo las personas se organizan y responden a su entorno externo.</p>\n      <h3>Usando MBTI en las relaciones</h3>\n      <p>MBTI no es una regla fija que describa completamente a una persona. Personas del mismo tipo pueden tener diferentes experiencias y valores.</p>\n    ",
+    modalNotice: "\n      <p class=\"modal-eyebrow\">A NOTE ABOUT COMPATIBILITY</p>\n      <h2>Cosas que debe saber sobre la compatibilidad <br> MBTI</h2>\n      <h3>Las diferencias no son necesariamente malas.</h3>\n      <p>Las diferentes preferencias pueden crear fricciones, pero también pueden introducir perspectivas y fortalezas que se complementan entre sí.</p>\n      <h3>Ser similar no garantiza compatibilidad.</h3>\n      <p>Preferencias similares pueden facilitar la comprensión, pero las personas también pueden compartir limitaciones similares en determinadas situaciones.</p>\n      <h3>La comprensión importa más que la puntuación.</h3>\n      <p>La puntuación MBTI MATCH no es una medida del éxito de una relación.</p>\n      <h3>Existen diferencias individuales.</h3>\n      <p>Incluso las personas con el mismo tipo de MBTI pueden tener diferentes experiencias, valores y estilos de relación.</p>\n    ",
+    modalPrivacy: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>Política de privacidad</h2>\n      <h3>1. Propósito del Servicio</h3>\n      <p>MBTI MATCH proporciona contenido de referencia y una calculadora de compatibilidad basada en las preferencias MBTI de dos personas.</p>\n      <h3>2. Uso del Servicio</h3>\n      <p>El servicio puede utilizarse con fines informativos y de referencia personal.</p>\n      <h3>3. Puntuaciones de compatibilidad</h3>\n      <p>Las puntuaciones son indicadores de referencia calculados según criterios propios del servicio y no garantizan ni predicen los resultados de las relaciones.</p>\n      <h3>4. Derechos de autor</h3>\n      <p>El diseño, la redacción, la estructura del servicio y el contenido original del sitio pertenecen a MBTI MATCH a menos que se indique lo contrario.</p>\n      <h3>5. Cambios en el Servicio</h3>\n      <p>Las características o el contenido pueden cambiarse o suspenderse cuando sea necesario para la operación del servicio.</p>\n    ",
+    modalTerms: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>Términos de uso</h2>\n      <h3>1. Propósito del Servicio</h3>\n      <p>MBTI MATCH proporciona contenido de referencia y una calculadora de compatibilidad basada en las preferencias MBTI de dos personas.</p>\n      <h3>2. Uso del Servicio</h3>\n      <p>El servicio puede utilizarse con fines informativos y de referencia personal.</p>\n      <h3>3. Puntuaciones de compatibilidad</h3>\n      <p>Las puntuaciones son indicadores de referencia calculados según criterios propios del servicio y no garantizan ni predicen los resultados de las relaciones.</p>\n      <h3>4. Derechos de autor</h3>\n      <p>El diseño, la redacción, la estructura del servicio y el contenido original del sitio pertenecen a MBTI MATCH a menos que se indique lo contrario.</p>\n      <h3>5. Cambios en el Servicio</h3>\n      <p>Las características o el contenido pueden cambiarse o suspenderse cuando sea necesario para la operación del servicio.</p>\n    ",
     tags: {
       관계: "Relación",
       실행: "Acción",
@@ -1027,8 +1075,8 @@ const translations = {
 
     heroTitle: "À quel point<br>sommes-nous compatibles ?",
     heroDescription: "À partir de vos MBTI, explorez<br>les similitudes et différences possibles dans votre relation.",
-    myMbti: "MON MBTI",
-    partnerMbti: "MBTI DU PARTENAIRE",
+    myMbti: "Mon MBTI",
+    partnerMbti: "MBTI de mon partenaire",
     myPlaceholder: "Choisir mon MBTI",
     partnerPlaceholder: "Choisir le MBTI du partenaire",
     analyze: "Voir la compatibilité",
@@ -1105,6 +1153,14 @@ const translations = {
     relationshipComplementTitle: "Possibilité de complémentarité avec différentes tendances",
     relationshipComplementDescription: "Différentes préférences peuvent offrir des perspectives inconnues ou de nouvelles options. Les différences ne deviennent pas automatiquement des avantages, mais à mesure que vous apprenez à connaître les méthodes de chacun, il est possible que vous découvriez des complémentarités.",
 
+    methodDetail1: "Nous comparons les préférences en matière d'extraversion ou d'introversion, de détection ou d'intuition, de pensée ou de sentiment, et de jugement ou de perception. Ce score est une référence pour voir à quel point vous êtes similaire ou différent entre ces quatre préférences.",
+    methodDetail2: "Nous considérons les différences possibles dans la communication, l'expression émotionnelle, les rythmes quotidiens et la prise de décision. Le score n’indique pas si une relation réussira ou échouera.",
+    methodDetail3: "Des préférences similaires peuvent créer un terrain d’entente confortable, tandis que des préférences différentes peuvent offrir de nouvelles perspectives ou opportunités de se compléter.",
+    modalCalculation: "\n      <p class=\"modal-eyebrow\">HOW IT IS CALCULATED</p>\n      <h2>Comment est calculé le score de compatibilité <br> ?</h2>\n      <p>Le score MBTI MATCH est un indicateur de référence basé sur quatre dimensions de préférence MBTI et plusieurs caractéristiques liées aux relations.</p>\n      <h3>01. Préférence Harmonie — 40 pts</h3>\n      <p>Nous comparons E/I, S/N, T/F et J/P pour explorer les différences de préférences fondamentales.</p>\n      <h3>02. Coordination relationnelle — 30 pts</h3>\n      <p>Nous examinons la communication, l'expression émotionnelle, le rythme quotidien et la prise de décision.</p>\n      <h3>03. Chimie relationnelle — 30 pts</h3>\n      <p>Nous considérons les tendances partagées et la possibilité de se compléter à travers des tendances différentes.</p>\n      <p>Le score est une valeur de référence pour explorer les préférences, et non une prédiction du succès d’une relation.</p>\n    ",
+    modalMbti: "\n      <p class=\"modal-eyebrow\">ABOUT MBTI</p>\n      <h2>Qu’est-ce que le<br>MBTI ?</h2>\n      <p>Le MBTI est un outil de type de personnalité utilisé pour comprendre les préférences dans la façon dont les gens acceptent les informations, portent des jugements et abordent la vie.</p>\n      <p>Quatre dimensions de préférence se combinent pour former 16 types.</p>\n      <h3>E/I — Direction de l’énergie</h3>\n      <p>E et moi décrivons les préférences liées à l’énergie et à l’interaction avec le monde extérieur.</p>\n      <h3>S/N — Informations</h3>\n      <p>S et N décrivent les préférences dans la manière dont les informations sont remarquées et interprétées.</p>\n      <h3>V/F — Critères de décision</h3>\n      <p>T et F décrivent les préférences dans les critères pris en compte par les gens lorsqu'ils prennent des décisions.</p>\n      <h3>J/P — Style de vie</h3>\n      <p>J et P décrivent les préférences dans la manière dont les gens s'organisent et réagissent à leur environnement externe.</p>\n      <h3>Utiliser le MBTI dans les relations</h3>\n      <p>Le MBTI n’est pas une règle fixe qui décrit complètement une personne. Les personnes du même type peuvent avoir des expériences et des valeurs différentes.</p>\n    ",
+    modalNotice: "\n      <p class=\"modal-eyebrow\">A NOTE ABOUT COMPATIBILITY</p>\n      <h2>Ce qu'il faut savoir sur la compatibilité <br> MBTI</h2>\n      <h3>Les différences ne sont pas nécessairement mauvaises.</h3>\n      <p>Des préférences différentes peuvent créer des frictions, mais elles peuvent également introduire des perspectives et des atouts qui se complètent.</p>\n      <h3>Être similaire ne garantit pas la compatibilité.</h3>\n      <p>Des préférences similaires peuvent faciliter la compréhension, mais les gens peuvent également partager des limitations similaires dans certaines situations.</p>\n      <h3>La compréhension compte plus que le score.</h3>\n      <p>Le score MBTI MATCH n’est pas une mesure du succès relationnel.</p>\n      <h3>Des différences individuelles existent.</h3>\n      <p>Même les personnes ayant le même type de MBTI peuvent avoir des expériences, des valeurs et des styles relationnels différents.</p>\n    ",
+    modalPrivacy: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>Politique de confidentialité</h2>\n      <h3>1. Objectif du service</h3>\n      <p>MBTI MATCH fournit un contenu de référence et un calculateur de compatibilité basé sur les préférences MBTI de deux personnes.</p>\n      <h3>2. Utilisation du Service</h3>\n      <p>Le service peut être utilisé à des fins de référence personnelle et d’information.</p>\n      <h3>3. Scores de compatibilité</h3>\n      <p>Les scores sont des indicateurs de référence calculés selon les critères propres au service et ne garantissent ni ne prédisent l'issue de la relation.</p>\n      <h3>4. Droits d'auteur</h3>\n      <p>La conception, la rédaction, la structure du service et le contenu original du site appartiennent à MBTI MATCH, sauf indication contraire.</p>\n      <h3>5. Modifications apportées au Service</h3>\n      <p>Les fonctionnalités ou le contenu peuvent être modifiés ou interrompus lorsque cela est nécessaire au fonctionnement du service.</p>\n    ",
+    modalTerms: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>Conditions d'utilisation</h2>\n      <h3>1. Objectif du service</h3>\n      <p>MBTI MATCH fournit un contenu de référence et un calculateur de compatibilité basé sur les préférences MBTI de deux personnes.</p>\n      <h3>2. Utilisation du Service</h3>\n      <p>Le service peut être utilisé à des fins de référence personnelle et d’information.</p>\n      <h3>3. Scores de compatibilité</h3>\n      <p>Les scores sont des indicateurs de référence calculés selon les critères propres au service et ne garantissent ni ne prédisent l'issue de la relation.</p>\n      <h3>4. Droits d'auteur</h3>\n      <p>La conception, la rédaction, la structure du service et le contenu original du site appartiennent à MBTI MATCH, sauf indication contraire.</p>\n      <h3>5. Modifications apportées au Service</h3>\n      <p>Les fonctionnalités ou le contenu peuvent être modifiés ou interrompus lorsque cela est nécessaire au fonctionnement du service.</p>\n    ",
     tags: {
       관계: "Relation",
       실행: "Action",
@@ -1127,8 +1183,8 @@ const translations = {
 
     heroTitle: "Wie gut<br>passen wir zusammen?",
     heroDescription: "Entdecke anhand eurer MBTI-Typen<br>mögliche Gemeinsamkeiten und Unterschiede in eurer Beziehung.",
-    myMbti: "MEIN MBTI",
-    partnerMbti: "MBTI DES PARTNERS",
+    myMbti: "Mein MBTI",
+    partnerMbti: "MBTI der anderen Person",
     myPlaceholder: "Mein MBTI auswählen",
     partnerPlaceholder: "MBTI des Partners auswählen",
     analyze: "Kompatibilität ansehen",
@@ -1205,6 +1261,14 @@ const translations = {
     relationshipComplementTitle: "Möglichkeit der Ergänzung durch verschiedene Tendenzen",
     relationshipComplementDescription: "Unterschiedliche Vorlieben können ungewohnte Perspektiven oder neue Optionen bieten. Unterschiede werden nicht automatisch zu Vorteilen, aber wenn Sie die Methoden des anderen kennenlernen, besteht die Möglichkeit, dass Sie Komplementaritäten entdecken.",
 
+    methodDetail1: "Wir vergleichen Präferenzen für Extraversion oder Introversion, Spüren oder Intuition, Denken oder Fühlen und Urteilen oder Wahrnehmen. Dieser Wert ist eine Referenz, um zu sehen, wie ähnlich oder unterschiedlich Sie in diesen vier Präferenzen sind.",
+    methodDetail2: "Wir berücksichtigen mögliche Unterschiede in der Kommunikation, dem emotionalen Ausdruck, dem Tagesrhythmus und der Entscheidungsfindung. Der Score gibt keinen Aufschluss darüber, ob eine Beziehung erfolgreich sein wird oder nicht.",
+    methodDetail3: "Ähnliche Präferenzen können eine angenehme Gemeinsamkeit schaffen, während unterschiedliche Präferenzen neue Perspektiven oder Möglichkeiten zur gegenseitigen Ergänzung bieten können.",
+    modalCalculation: "\n      <p class=\"modal-eyebrow\">HOW IT IS CALCULATED</p>\n      <h2>Wie wird der<br>Kompatibilitäts-Score berechnet?</h2>\n      <p>Der MBTI MATCH-Score ist ein Referenzindikator, der auf vier MBTI-Präferenzdimensionen und mehreren beziehungsbezogenen Merkmalen basiert.</p>\n      <h3>01. Präferenzharmonie – 40 Punkte</h3>\n      <p>Wir vergleichen E/I, S/N, T/F und J/P, um grundlegende Präferenzunterschiede zu untersuchen.</p>\n      <h3>02. Beziehungskoordination – 30 Punkte</h3>\n      <p>Wir untersuchen Kommunikation, emotionalen Ausdruck, Tagesrhythmus und Entscheidungsfindung.</p>\n      <h3>03. Beziehungschemie – 30 Punkte</h3>\n      <p>Wir berücksichtigen gemeinsame Tendenzen und die Möglichkeit, sich durch unterschiedliche Tendenzen gegenseitig zu ergänzen.</p>\n      <p>Der Score ist ein Referenzwert zur Erkundung von Präferenzen, keine Vorhersage über den Beziehungserfolg.</p>\n    ",
+    modalMbti: "\n      <p class=\"modal-eyebrow\">ABOUT MBTI</p>\n      <h2>Was ist MBTI?</h2>\n      <p>MBTI ist ein Persönlichkeitstyp-Tool, das verwendet wird, um Präferenzen in der Art und Weise zu verstehen, wie Menschen Informationen aufnehmen, Urteile fällen und an das Leben herangehen.</p>\n      <p>Vier Präferenzdimensionen ergeben zusammen 16 Typen.</p>\n      <h3>E / I – Energierichtung</h3>\n      <p>E und ich beschreiben Präferenzen in Bezug auf Energie und Interaktion mit der Außenwelt.</p>\n      <h3>S/N – Informationen</h3>\n      <p>S und N beschreiben Präferenzen hinsichtlich der Art und Weise, wie Informationen wahrgenommen und interpretiert werden.</p>\n      <h3>T / F – Entscheidungskriterien</h3>\n      <p>T und F beschreiben Präferenzen hinsichtlich der Kriterien, die Menschen bei Entscheidungen berücksichtigen.</p>\n      <h3>J / P – Lebensstil</h3>\n      <p>J und P beschreiben Präferenzen in der Art und Weise, wie Menschen ihre äußere Umgebung organisieren und auf sie reagieren.</p>\n      <h3>Verwendung von MBTI in Beziehungen</h3>\n      <p>MBTI ist keine feste Regel, die eine Person vollständig beschreibt. Menschen des gleichen Typs können unterschiedliche Erfahrungen und Werte haben.</p>\n    ",
+    modalNotice: "\n      <p class=\"modal-eyebrow\">A NOTE ABOUT COMPATIBILITY</p>\n      <h2>Wissenswertes zur <br> MBTI-Kompatibilität</h2>\n      <h3>Unterschiede sind nicht unbedingt schlecht.</h3>\n      <p>Unterschiedliche Vorlieben können zu Spannungen führen, sie können aber auch Perspektiven und Stärken hervorbringen, die sich gegenseitig ergänzen.</p>\n      <h3>Die Ähnlichkeit garantiert keine Kompatibilität.</h3>\n      <p>Ähnliche Vorlieben können das Verständnis erleichtern, aber Menschen haben in bestimmten Situationen möglicherweise auch ähnliche Einschränkungen.</p>\n      <h3>Verstehen zählt mehr als die Punktzahl.</h3>\n      <p>Der MBTI MATCH-Score ist kein Maß für den Beziehungserfolg.</p>\n      <h3>Es bestehen individuelle Unterschiede.</h3>\n      <p>Sogar Menschen mit dem gleichen MBTI-Typ können unterschiedliche Erfahrungen, Werte und Beziehungsstile haben.</p>\n    ",
+    modalPrivacy: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>Datenschutzrichtlinie</h2>\n      <h3>1. Servicezweck</h3>\n      <p>MBTI MATCH bietet Referenzinhalte und einen Kompatibilitätsrechner basierend auf den MBTI-Präferenzen zweier Personen.</p>\n      <h3>2. Nutzung des Dienstes</h3>\n      <p>Die Nutzung des Dienstes darf zu persönlichen Referenz- und Informationszwecken erfolgen.</p>\n      <h3>3. Kompatibilitätswerte</h3>\n      <p>Scores sind Referenzindikatoren, die nach den eigenen Kriterien des Dienstes berechnet werden und keine Garantie oder Vorhersage von Beziehungsergebnissen darstellen.</p>\n      <h3>4. Urheberrecht</h3>\n      <p>Das Design, der Wortlaut, die Servicestruktur und der Originalinhalt der Website sind Eigentum von MBTI MATCH, sofern nicht anders angegeben.</p>\n      <h3>5. Änderungen am Service</h3>\n      <p>Funktionen oder Inhalte können geändert oder eingestellt werden, wenn dies für den Betrieb des Dienstes erforderlich ist.</p>\n    ",
+    modalTerms: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>Nutzungsbedingungen</h2>\n      <h3>1. Servicezweck</h3>\n      <p>MBTI MATCH bietet Referenzinhalte und einen Kompatibilitätsrechner basierend auf den MBTI-Präferenzen zweier Personen.</p>\n      <h3>2. Nutzung des Dienstes</h3>\n      <p>Die Nutzung des Dienstes darf zu persönlichen Referenz- und Informationszwecken erfolgen.</p>\n      <h3>3. Kompatibilitätswerte</h3>\n      <p>Scores sind Referenzindikatoren, die nach den eigenen Kriterien des Dienstes berechnet werden und keine Garantie oder Vorhersage von Beziehungsergebnissen darstellen.</p>\n      <h3>4. Urheberrecht</h3>\n      <p>Das Design, der Wortlaut, die Servicestruktur und der Originalinhalt der Website sind Eigentum von MBTI MATCH, sofern nicht anders angegeben.</p>\n      <h3>5. Änderungen am Service</h3>\n      <p>Funktionen oder Inhalte können geändert oder eingestellt werden, wenn dies für den Betrieb des Dienstes erforderlich ist.</p>\n    ",
     tags: {
       관계: "Beziehung",
       실행: "Handeln",
@@ -1227,8 +1291,8 @@ const translations = {
 
     heroTitle: "O quanto<br>combinamos?",
     heroDescription: "Com base nos MBTI de vocês,<br>explore semelhanças e diferenças que podem aparecer na relação.",
-    myMbti: "MEU MBTI",
-    partnerMbti: "MBTI DO PARCEIRO",
+    myMbti: "Meu MBTI",
+    partnerMbti: "MBTI da outra pessoa",
     myPlaceholder: "Selecione meu MBTI",
     partnerPlaceholder: "Selecione o MBTI do parceiro",
     analyze: "Ver compatibilidade",
@@ -1305,6 +1369,14 @@ const translations = {
     relationshipComplementTitle: "Possibilidade de complementação de diferentes tendências",
     relationshipComplementDescription: "Preferências diferentes podem fornecer perspectivas desconhecidas ou novas opções. As diferenças não se transformam automaticamente em vantagens, mas à medida que vocês vão conhecendo os métodos uns dos outros, existe a possibilidade de descobrirem complementaridades.",
 
+    methodDetail1: "Comparamos preferências por extroversão ou introversão, sensação ou intuição, pensamento ou sentimento, e julgamento ou percepção. Essa pontuação é uma referência para ver o quão semelhante ou diferente você é nessas quatro preferências.",
+    methodDetail2: "Consideramos possíveis diferenças na comunicação, expressão emocional, ritmos diários e tomada de decisões. A pontuação não indica se um relacionamento terá sucesso ou fracasso.",
+    methodDetail3: "Preferências semelhantes podem criar um terreno comum confortável, enquanto preferências diferentes podem oferecer novas perspectivas ou oportunidades para se complementarem.",
+    modalCalculation: "\n      <p class=\"modal-eyebrow\">HOW IT IS CALCULATED</p>\n      <h2>Como é calculada a pontuação <br> de compatibilidade?</h2>\n      <p>A pontuação MBTI MATCH é um indicador de referência baseado em quatro dimensões de preferência MBTI e diversas características relacionadas ao relacionamento.</p>\n      <h3>01. Harmonia de Preferências – 40 pontos</h3>\n      <p>Comparamos E/I, S/N, T/F e J/P para explorar diferenças básicas de preferência.</p>\n      <h3>02. Coordenação de Relacionamento – 30 pontos</h3>\n      <p>Examinamos a comunicação, a expressão emocional, o ritmo diário e a tomada de decisões.</p>\n      <h3>03. Química do Relacionamento - 30 pontos</h3>\n      <p>Consideramos tendências compartilhadas e a possibilidade de complementarmos através de diferentes tendências.</p>\n      <p>A pontuação é um valor de referência para explorar preferências, não uma previsão do sucesso do relacionamento.</p>\n    ",
+    modalMbti: "\n      <p class=\"modal-eyebrow\">ABOUT MBTI</p>\n      <h2>O que é MBTI?</h2>\n      <p>MBTI é uma ferramenta de tipo de personalidade usada para compreender as preferências sobre como as pessoas recebem informações, fazem julgamentos e abordam a vida.</p>\n      <p>Quatro dimensões de preferência se combinam para formar 16 tipos.</p>\n      <h3>E/I — Direção Energética</h3>\n      <p>E e eu descrevemos preferências relacionadas à energia e à interação com o mundo exterior.</p>\n      <h3>S/N — Informações</h3>\n      <p>S e N descrevem preferências sobre como a informação é percebida e interpretada.</p>\n      <h3>T/F — Critérios de Decisão</h3>\n      <p>V e F descrevem preferências nos critérios que as pessoas consideram ao tomar decisões.</p>\n      <h3>J/P – Estilo de vida</h3>\n      <p>J e P descrevem preferências na forma como as pessoas se organizam e respondem ao seu ambiente externo.</p>\n      <h3>Usando MBTI em relacionamentos</h3>\n      <p>O MBTI não é uma regra fixa que descreve completamente uma pessoa. Pessoas do mesmo tipo podem ter experiências e valores diferentes.</p>\n    ",
+    modalNotice: "\n      <p class=\"modal-eyebrow\">A NOTE ABOUT COMPATIBILITY</p>\n      <h2>Coisas que você deve saber sobre a compatibilidade <br> MBTI</h2>\n      <h3>As diferenças não são necessariamente ruins.</h3>\n      <p>Preferências diferentes podem criar atritos, mas também podem introduzir perspectivas e pontos fortes que se complementam.</p>\n      <h3>Ser semelhante não garante compatibilidade.</h3>\n      <p>Preferências semelhantes podem facilitar a compreensão, mas as pessoas também podem partilhar limitações semelhantes em determinadas situações.</p>\n      <h3>A compreensão é mais importante do que a pontuação.</h3>\n      <p>A pontuação MBTI MATCH não é uma medida de sucesso de relacionamento.</p>\n      <h3>Existem diferenças individuais.</h3>\n      <p>Mesmo pessoas com o mesmo tipo de MBTI podem ter experiências, valores e estilos de relacionamento diferentes.</p>\n    ",
+    modalPrivacy: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>Política de Privacidade</h2>\n      <h3>1. Finalidade do serviço</h3>\n      <p>MBTI MATCH fornece conteúdo de referência e uma calculadora de compatibilidade baseada nas preferências MBTI de duas pessoas.</p>\n      <h3>2. Utilização do Serviço</h3>\n      <p>O serviço pode ser usado para referência pessoal e para fins informativos.</p>\n      <h3>3. Pontuações de compatibilidade</h3>\n      <p>As pontuações são indicadores de referência calculados de acordo com critérios próprios do serviço e não garantem nem predizem resultados de relacionamento.</p>\n      <h3>4. Direitos autorais</h3>\n      <p>O design, redação, estrutura de serviço e conteúdo original do site pertencem ao MBTI MATCH, salvo indicação em contrário.</p>\n      <h3>5. Mudanças no Serviço</h3>\n      <p>Os recursos ou conteúdos podem ser alterados ou descontinuados quando necessário para a operação do serviço.</p>\n    ",
+    modalTerms: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>Termos de Uso</h2>\n      <h3>1. Finalidade do serviço</h3>\n      <p>MBTI MATCH fornece conteúdo de referência e uma calculadora de compatibilidade baseada nas preferências MBTI de duas pessoas.</p>\n      <h3>2. Utilização do Serviço</h3>\n      <p>O serviço pode ser usado para referência pessoal e para fins informativos.</p>\n      <h3>3. Pontuações de compatibilidade</h3>\n      <p>As pontuações são indicadores de referência calculados de acordo com critérios próprios do serviço e não garantem nem predizem resultados de relacionamento.</p>\n      <h3>4. Direitos autorais</h3>\n      <p>O design, redação, estrutura de serviço e conteúdo original do site pertencem ao MBTI MATCH, salvo indicação em contrário.</p>\n      <h3>5. Mudanças no Serviço</h3>\n      <p>Os recursos ou conteúdos podem ser alterados ou descontinuados quando necessário para a operação do serviço.</p>\n    ",
     tags: {
       관계: "Relação",
       실행: "Ação",
@@ -1328,7 +1400,7 @@ const translations = {
     heroTitle: "हम दोनों<br>कितने मेल खाते हैं?",
     heroDescription: "दोनों के MBTI के आधार पर<br>रिश्ते में दिखाई देने वाली समानताओं और अंतर को देखें।",
     myMbti: "मेरा MBTI",
-    partnerMbti: "पार्टनर का MBTI",
+    partnerMbti: "साथी का MBTI",
     myPlaceholder: "मेरा MBTI चुनें",
     partnerPlaceholder: "पार्टनर का MBTI चुनें",
     analyze: "अनुकूलता देखें",
@@ -1405,6 +1477,14 @@ const translations = {
     relationshipComplementTitle: "विभिन्न प्रवृत्तियों से पूरकता की संभावना",
     relationshipComplementDescription: "विभिन्न प्राथमिकताएँ अपरिचित दृष्टिकोण या नए विकल्प प्रदान कर सकती हैं। मतभेद स्वचालित रूप से फायदे नहीं बनते हैं, लेकिन जैसे-जैसे आप एक-दूसरे के तरीकों को जानेंगे, संभावना है कि आप पूरकताओं की खोज करेंगे।",
 
+    methodDetail1: "हम बहिर्मुखता या अंतर्मुखता, संवेदन या अंतर्ज्ञान, सोच या भावना, और निर्णय या धारणा के लिए प्राथमिकताओं की तुलना करते हैं। यह स्कोर यह देखने के लिए एक संदर्भ है कि आप इन चार प्राथमिकताओं में कितने समान या भिन्न हैं।",
+    methodDetail2: "हम संचार, भावनात्मक अभिव्यक्ति, दैनिक लय और निर्णय लेने में संभावित अंतर पर विचार करते हैं। स्कोर यह नहीं दर्शाता कि कोई रिश्ता सफल होगा या विफल।",
+    methodDetail3: "समान प्राथमिकताएँ आरामदायक सामान्य आधार बना सकती हैं, जबकि विभिन्न प्राथमिकताएँ एक दूसरे के पूरक के लिए नए दृष्टिकोण या अवसर प्रदान कर सकती हैं।",
+    modalCalculation: "\n      <p class=\"modal-eyebrow\">HOW IT IS CALCULATED</p>\n      <h2>अनुकूलता <br> स्कोर की गणना कैसे की जाती है?</h2>\n      <p>एमबीटीआई मैच स्कोर चार एमबीटीआई वरीयता आयामों और कई संबंध-संबंधी विशेषताओं पर आधारित एक संदर्भ संकेतक है।</p>\n      <h3>01. वरीयता सद्भाव - 40 अंक</h3>\n      <p>हम बुनियादी प्राथमिकता अंतर का पता लगाने के लिए ई/आई, एस/एन, टी/एफ और जे/पी की तुलना करते हैं।</p>\n      <h3>02. संबंध समन्वय - 30 अंक</h3>\n      <p>हम संचार, भावनात्मक अभिव्यक्ति, दैनिक लय और निर्णय लेने की जांच करते हैं।</p>\n      <h3>03. रिलेशनशिप केमिस्ट्री - 30 अंक</h3>\n      <p>हम साझा प्रवृत्तियों और विभिन्न प्रवृत्तियों के माध्यम से एक-दूसरे के पूरक होने की संभावना पर विचार करते हैं।</p>\n      <p>स्कोर प्राथमिकताओं की खोज के लिए एक संदर्भ मूल्य है, रिश्ते की सफलता की भविष्यवाणी नहीं।</p>\n    ",
+    modalMbti: "\n      <p class=\"modal-eyebrow\">ABOUT MBTI</p>\n      <h2>एमबीटीआई क्या है?</h2>\n      <p>एमबीटीआई एक व्यक्तित्व प्रकार का उपकरण है जिसका उपयोग लोगों द्वारा जानकारी लेने, निर्णय लेने और जीवन के प्रति दृष्टिकोण की प्राथमिकताओं को समझने के लिए किया जाता है।</p>\n      <p>चार प्राथमिकता आयाम मिलकर 16 प्रकार बनाते हैं।</p>\n      <h3>ई/आई - ऊर्जा दिशा</h3>\n      <p>ई और मैं ऊर्जा और बाहरी दुनिया के साथ बातचीत से संबंधित प्राथमिकताओं का वर्णन करते हैं।</p>\n      <h3>एस/एन- सूचना</h3>\n      <p>एस और एन जानकारी को कैसे देखा और व्याख्या किया जाता है, इसकी प्राथमिकताओं का वर्णन करते हैं।</p>\n      <h3>टी/एफ - निर्णय मानदंड</h3>\n      <p>टी और एफ उन मानदंडों में प्राथमिकताओं का वर्णन करते हैं जिन पर लोग निर्णय लेते समय विचार करते हैं।</p>\n      <h3>जे/पी-जीवनशैली</h3>\n      <p>जे और पी लोगों की प्राथमिकताओं का वर्णन करते हैं कि लोग अपने बाहरी वातावरण को कैसे व्यवस्थित करते हैं और उस पर प्रतिक्रिया करते हैं।</p>\n      <h3>रिश्तों में एमबीटीआई का उपयोग करना</h3>\n      <p>एमबीटीआई कोई निश्चित नियम नहीं है जो किसी व्यक्ति का पूरी तरह से वर्णन करता हो। एक ही प्रकार के लोगों के अलग-अलग अनुभव और मूल्य हो सकते हैं।</p>\n    ",
+    modalNotice: "\n      <p class=\"modal-eyebrow\">A NOTE ABOUT COMPATIBILITY</p>\n      <h2><br> MBTI अनुकूलता के बारे में जानने योग्य बातें</h2>\n      <h3>मतभेद जरूरी नहीं कि बुरे हों.</h3>\n      <p>विभिन्न प्राथमिकताएँ घर्षण पैदा कर सकती हैं, लेकिन वे एक-दूसरे के पूरक परिप्रेक्ष्य और ताकत भी पेश कर सकती हैं।</p>\n      <h3>समान होना अनुकूलता की गारंटी नहीं देता.</h3>\n      <p>समान प्राथमिकताएँ समझ को आसान बना सकती हैं, लेकिन कुछ स्थितियों में लोगों की सीमाएँ भी समान हो सकती हैं।</p>\n      <h3>स्कोर से ज्यादा समझ मायने रखती है.</h3>\n      <p>MBTI MATCH स्कोर रिश्ते की सफलता का पैमाना नहीं है।</p>\n      <h3>व्यक्तिगत भिन्नताएँ विद्यमान हैं।</h3>\n      <p>यहां तक ​​कि एक ही एमबीटीआई प्रकार वाले लोगों के अनुभव, मूल्य और संबंध शैली अलग-अलग हो सकते हैं।</p>\n    ",
+    modalPrivacy: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>गोपनीयता नीति</h2>\n      <h3>1. सेवा प्रयोजन</h3>\n      <p>एमबीटीआई मैच दो लोगों की एमबीटीआई प्राथमिकताओं के आधार पर संदर्भ सामग्री और एक संगतता कैलकुलेटर प्रदान करता है।</p>\n      <h3>2. सेवा का उपयोग</h3>\n      <p>सेवा का उपयोग व्यक्तिगत संदर्भ और सूचनात्मक उद्देश्यों के लिए किया जा सकता है।</p>\n      <h3>3. अनुकूलता स्कोर</h3>\n      <p>स्कोर संदर्भ संकेतक हैं जिनकी गणना सेवा के अपने मानदंडों के अनुसार की जाती है और यह संबंध परिणामों की गारंटी या भविष्यवाणी नहीं करते हैं।</p>\n      <h3>4. कॉपीराइट</h3>\n      <p>साइट का डिज़ाइन, शब्दांकन, सेवा संरचना और मूल सामग्री MBTI MATCH से संबंधित है जब तक कि अन्यथा न कहा गया हो।</p>\n      <h3>5. सेवा में परिवर्तन</h3>\n      <p>सेवा संचालन के लिए आवश्यक होने पर सुविधाओं या सामग्री को बदला या बंद किया जा सकता है।</p>\n    ",
+    modalTerms: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>उपयोग की शर्तें</h2>\n      <h3>1. सेवा प्रयोजन</h3>\n      <p>एमबीटीआई मैच दो लोगों की एमबीटीआई प्राथमिकताओं के आधार पर संदर्भ सामग्री और एक संगतता कैलकुलेटर प्रदान करता है।</p>\n      <h3>2. सेवा का उपयोग</h3>\n      <p>सेवा का उपयोग व्यक्तिगत संदर्भ और सूचनात्मक उद्देश्यों के लिए किया जा सकता है।</p>\n      <h3>3. अनुकूलता स्कोर</h3>\n      <p>स्कोर संदर्भ संकेतक हैं जिनकी गणना सेवा के अपने मानदंडों के अनुसार की जाती है और यह संबंध परिणामों की गारंटी या भविष्यवाणी नहीं करते हैं।</p>\n      <h3>4. कॉपीराइट</h3>\n      <p>साइट का डिज़ाइन, शब्दांकन, सेवा संरचना और मूल सामग्री MBTI MATCH से संबंधित है जब तक कि अन्यथा न कहा गया हो।</p>\n      <h3>5. सेवा में परिवर्तन</h3>\n      <p>सेवा संचालन के लिए आवश्यक होने पर सुविधाओं या सामग्री को बदला या बंद किया जा सकता है।</p>\n    ",
     tags: {
       관계: "रिश्ता",
       실행: "कार्रवाई",
@@ -1427,8 +1507,8 @@ const translations = {
 
     heroTitle: "Seberapa cocok<br>kita berdua?",
     heroDescription: "Berdasarkan MBTI kalian,<br>lihat persamaan dan perbedaan yang mungkin muncul dalam hubungan.",
-    myMbti: "MBTI SAYA",
-    partnerMbti: "MBTI PASANGAN",
+    myMbti: "MBTI Saya",
+    partnerMbti: "MBTI Pasangan",
     myPlaceholder: "Pilih MBTI saya",
     partnerPlaceholder: "Pilih MBTI pasangan",
     analyze: "Lihat Kecocokan",
@@ -1505,6 +1585,14 @@ const translations = {
     relationshipComplementTitle: "Kemungkinan komplementasi dari kecenderungan yang berbeda",
     relationshipComplementDescription: "Preferensi yang berbeda dapat memberikan perspektif yang asing atau pilihan baru. Perbedaan tidak serta merta menjadi kelebihan, namun seiring dengan saling mengenal cara masing-masing, ada kemungkinan Anda akan menemukan saling melengkapi.",
 
+    methodDetail1: "Kami membandingkan preferensi terhadap ekstraversi atau introversi, penginderaan atau intuisi, pemikiran atau perasaan, dan penilaian atau persepsi. Skor ini menjadi acuan untuk melihat seberapa mirip atau berbedanya Anda di keempat preferensi tersebut.",
+    methodDetail2: "Kami mempertimbangkan kemungkinan perbedaan dalam komunikasi, ekspresi emosional, ritme harian, dan pengambilan keputusan. Skor tersebut tidak menunjukkan apakah suatu hubungan akan berhasil atau gagal.",
+    methodDetail3: "Preferensi serupa dapat menciptakan kesamaan yang nyaman, sementara preferensi yang berbeda mungkin menawarkan perspektif atau peluang baru untuk saling melengkapi.",
+    modalCalculation: "\n      <p class=\"modal-eyebrow\">HOW IT IS CALCULATED</p>\n      <h2>Bagaimana cara menghitung skor kompatibilitas <br>?</h2>\n      <p>Skor MBTI MATCH adalah indikator referensi berdasarkan empat dimensi preferensi MBTI dan beberapa karakteristik terkait hubungan.</p>\n      <h3>01. Preferensi Harmoni — 40 poin</h3>\n      <p>Kami membandingkan E/I, S/N, T/F dan J/P untuk mengeksplorasi perbedaan preferensi dasar.</p>\n      <h3>02. Koordinasi Hubungan — 30 poin</h3>\n      <p>Kami memeriksa komunikasi, ekspresi emosional, ritme harian, dan pengambilan keputusan.</p>\n      <h3>03. Hubungan Kimia - 30 poin</h3>\n      <p>Kami mempertimbangkan kecenderungan bersama dan kemungkinan saling melengkapi melalui kecenderungan yang berbeda.</p>\n      <p>Skor tersebut merupakan nilai referensi untuk mengeksplorasi preferensi, bukan prediksi keberhasilan hubungan.</p>\n    ",
+    modalMbti: "\n      <p class=\"modal-eyebrow\">ABOUT MBTI</p>\n      <h2>Apa itu MBTI?</h2>\n      <p>MBTI adalah alat tipe kepribadian yang digunakan untuk memahami preferensi cara orang menerima informasi, membuat penilaian, dan menjalani kehidupan.</p>\n      <p>Empat dimensi preferensi bergabung membentuk 16 tipe.</p>\n      <h3>E / I — Arah Energi</h3>\n      <p>E dan I menjelaskan preferensi terkait energi dan interaksi dengan dunia luar.</p>\n      <h3>S / N — Informasi</h3>\n      <p>S dan N menggambarkan preferensi dalam cara informasi diperhatikan dan ditafsirkan.</p>\n      <h3>T / F — Kriteria Keputusan</h3>\n      <p>T dan F menggambarkan preferensi dalam kriteria yang dipertimbangkan orang ketika mengambil keputusan.</p>\n      <h3>J / P — Gaya Hidup</h3>\n      <p>J dan P menggambarkan preferensi bagaimana orang mengatur dan merespons lingkungan eksternalnya.</p>\n      <h3>Menggunakan MBTI dalam hubungan</h3>\n      <p>MBTI bukanlah aturan baku yang menggambarkan seseorang secara lengkap. Orang dengan tipe yang sama dapat memiliki pengalaman dan nilai yang berbeda.</p>\n    ",
+    modalNotice: "\n      <p class=\"modal-eyebrow\">A NOTE ABOUT COMPATIBILITY</p>\n      <h2>Hal yang perlu diketahui tentang kompatibilitas <br> MBTI</h2>\n      <h3>Perbedaan belum tentu buruk.</h3>\n      <p>Preferensi yang berbeda dapat menimbulkan gesekan, namun hal tersebut juga dapat menimbulkan perspektif dan kekuatan yang saling melengkapi.</p>\n      <h3>Menjadi serupa tidak menjamin kompatibilitas.</h3>\n      <p>Preferensi serupa dapat membuat pemahaman menjadi lebih mudah, namun orang mungkin juga memiliki keterbatasan serupa dalam situasi tertentu.</p>\n      <h3>Pemahaman lebih penting daripada skor.</h3>\n      <p>Skor MBTI MATCH bukanlah ukuran keberhasilan suatu hubungan.</p>\n      <h3>Perbedaan individu memang ada.</h3>\n      <p>Bahkan orang dengan tipe MBTI yang sama pun dapat memiliki pengalaman, nilai, dan gaya hubungan yang berbeda.</p>\n    ",
+    modalPrivacy: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>Kebijakan Privasi</h2>\n      <h3>1. Tujuan Layanan</h3>\n      <p>MBTI MATCH menyediakan konten referensi dan kalkulator kompatibilitas berdasarkan preferensi MBTI dua orang.</p>\n      <h3>2. Penggunaan Layanan</h3>\n      <p>Layanan ini dapat digunakan untuk referensi pribadi dan tujuan informasi.</p>\n      <h3>3. Skor Kompatibilitas</h3>\n      <p>Skor adalah indikator referensi yang dihitung berdasarkan kriteria layanan itu sendiri dan tidak menjamin atau memprediksi hasil hubungan.</p>\n      <h3>4. Hak Cipta</h3>\n      <p>Desain situs, susunan kata, struktur layanan, dan konten asli adalah milik MBTI MATCH kecuali dinyatakan lain.</p>\n      <h3>5. Perubahan Layanan</h3>\n      <p>Fitur atau konten dapat diubah atau dihentikan bila diperlukan untuk pengoperasian layanan.</p>\n    ",
+    modalTerms: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>Ketentuan Penggunaan</h2>\n      <h3>1. Tujuan Layanan</h3>\n      <p>MBTI MATCH menyediakan konten referensi dan kalkulator kompatibilitas berdasarkan preferensi MBTI dua orang.</p>\n      <h3>2. Penggunaan Layanan</h3>\n      <p>Layanan ini dapat digunakan untuk referensi pribadi dan tujuan informasi.</p>\n      <h3>3. Skor Kompatibilitas</h3>\n      <p>Skor adalah indikator referensi yang dihitung berdasarkan kriteria layanan itu sendiri dan tidak menjamin atau memprediksi hasil hubungan.</p>\n      <h3>4. Hak Cipta</h3>\n      <p>Desain situs, susunan kata, struktur layanan, dan konten asli adalah milik MBTI MATCH kecuali dinyatakan lain.</p>\n      <h3>5. Perubahan Layanan</h3>\n      <p>Fitur atau konten dapat diubah atau dihentikan bila diperlukan untuk pengoperasian layanan.</p>\n    ",
     tags: {
       관계: "Hubungan",
       실행: "Aksi",
@@ -1527,8 +1615,8 @@ const translations = {
 
     heroTitle: "Hai chúng ta<br>hợp nhau đến đâu?",
     heroDescription: "Dựa trên MBTI của hai người,<br>khám phá những điểm giống và khác nhau có thể xuất hiện trong mối quan hệ.",
-    myMbti: "MBTI CỦA TÔI",
-    partnerMbti: "MBTI CỦA ĐỐI PHƯƠNG",
+    myMbti: "MBTI của tôi",
+    partnerMbti: "MBTI của đối phương",
     myPlaceholder: "Chọn MBTI của tôi",
     partnerPlaceholder: "Chọn MBTI của đối phương",
     analyze: "Xem độ tương hợp",
@@ -1605,6 +1693,14 @@ const translations = {
     relationshipComplementTitle: "Khả năng bổ sung từ các xu hướng khác nhau",
     relationshipComplementDescription: "Các sở thích khác nhau có thể mang lại những góc nhìn xa lạ hoặc những lựa chọn mới. Sự khác biệt không tự động trở thành lợi thế, nhưng khi bạn tìm hiểu phương pháp của nhau, có khả năng bạn sẽ phát hiện ra những điểm bổ sung cho nhau.",
 
+    methodDetail1: "Chúng ta so sánh sở thích hướng ngoại hay hướng nội, cảm giác hay trực giác, suy nghĩ hay cảm giác, và phán xét hay nhận thức. Điểm này là một tài liệu tham khảo để xem bạn giống hay khác nhau như thế nào trong bốn sở thích này.",
+    methodDetail2: "Chúng tôi xem xét những khác biệt có thể có trong giao tiếp, biểu hiện cảm xúc, nhịp điệu hàng ngày và việc ra quyết định. Điểm số không cho biết mối quan hệ sẽ thành công hay thất bại.",
+    methodDetail3: "Những sở thích tương tự có thể tạo ra điểm chung thoải mái, trong khi những sở thích khác nhau có thể mang đến những quan điểm hoặc cơ hội mới để bổ sung cho nhau.",
+    modalCalculation: "\n      <p class=\"modal-eyebrow\">HOW IT IS CALCULATED</p>\n      <h2>Điểm <br> tương thích được tính như thế nào?</h2>\n      <p>Điểm MBTI MATCH là một chỉ số tham chiếu dựa trên bốn khía cạnh ưu tiên của MBTI và một số đặc điểm liên quan đến mối quan hệ.</p>\n      <h3>01. Sự hài hòa ưu tiên - 40 điểm</h3>\n      <p>Chúng tôi so sánh E/I, S/N, T/F và J/P để khám phá những khác biệt cơ bản về sở thích.</p>\n      <h3>02. Điều phối mối quan hệ - 30 điểm</h3>\n      <p>Chúng tôi kiểm tra khả năng giao tiếp, biểu hiện cảm xúc, nhịp điệu hàng ngày và việc ra quyết định.</p>\n      <h3>03. Mối quan hệ Hóa học - 30 điểm</h3>\n      <p>Chúng tôi xem xét các xu hướng chung và khả năng bổ sung cho nhau thông qua các xu hướng khác nhau.</p>\n      <p>Điểm số là giá trị tham khảo để khám phá sở thích chứ không phải là dự đoán về sự thành công của mối quan hệ.</p>\n    ",
+    modalMbti: "\n      <p class=\"modal-eyebrow\">ABOUT MBTI</p>\n      <h2>MBTI là gì?</h2>\n      <p>MBTI là một công cụ phân loại tính cách được sử dụng để hiểu sở thích trong cách mọi người tiếp nhận thông tin, đưa ra đánh giá và tiếp cận cuộc sống.</p>\n      <p>Bốn chiều ưu tiên kết hợp lại tạo thành 16 loại.</p>\n      <h3>E/I – Hướng năng lượng</h3>\n      <p>E và tôi mô tả những sở thích liên quan đến năng lượng và sự tương tác với thế giới bên ngoài.</p>\n      <h3>S/N — Thông tin</h3>\n      <p>S và N mô tả các sở thích về cách thông tin được chú ý và diễn giải.</p>\n      <h3>T/F — Tiêu chí quyết định</h3>\n      <p>T và F mô tả sở thích trong các tiêu chí mà mọi người xem xét khi đưa ra quyết định.</p>\n      <h3>J/P — Phong Cách Sống</h3>\n      <p>J và P mô tả sở thích về cách mọi người tổ chức và phản ứng với môi trường bên ngoài của họ.</p>\n      <h3>Sử dụng MBTI trong các mối quan hệ</h3>\n      <p>MBTI không phải là một quy tắc cố định mô tả đầy đủ về một con người. Những người cùng loại có thể có những trải nghiệm và giá trị khác nhau.</p>\n    ",
+    modalNotice: "\n      <p class=\"modal-eyebrow\">A NOTE ABOUT COMPATIBILITY</p>\n      <h2>Những điều cần biết về khả năng tương thích <br> MBTI</h2>\n      <h3>Sự khác biệt không hẳn là xấu.</h3>\n      <p>Những sở thích khác nhau có thể tạo ra xích mích, nhưng chúng cũng có thể đưa ra những quan điểm và điểm mạnh bổ sung cho nhau.</p>\n      <h3>Giống nhau không đảm bảo khả năng tương thích.</h3>\n      <p>Những sở thích tương tự có thể giúp hiểu nhau dễ dàng hơn, nhưng mọi người cũng có thể chia sẻ những hạn chế tương tự trong một số trường hợp nhất định.</p>\n      <h3>Sự hiểu biết quan trọng hơn điểm số.</h3>\n      <p>Điểm MBTI MATCH không phải là thước đo sự thành công của mối quan hệ.</p>\n      <h3>Sự khác biệt cá nhân tồn tại.</h3>\n      <p>Ngay cả những người có cùng kiểu MBTI cũng có thể có những trải nghiệm, giá trị và phong cách quan hệ khác nhau.</p>\n    ",
+    modalPrivacy: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>Chính sách bảo mật</h2>\n      <h3>1. Mục đích dịch vụ</h3>\n      <p>MBTI MATCH cung cấp nội dung tham khảo và công cụ tính toán khả năng tương thích dựa trên sở thích MBTI của hai người.</p>\n      <h3>2. Sử dụng Dịch vụ</h3>\n      <p>Dịch vụ này có thể được sử dụng cho mục đích tham khảo cá nhân và thông tin.</p>\n      <h3>3. Điểm tương thích</h3>\n      <p>Điểm số là chỉ số tham chiếu được tính toán theo tiêu chí riêng của dịch vụ và không đảm bảo hay dự đoán kết quả của mối quan hệ.</p>\n      <h3>4. Bản quyền</h3>\n      <p>Thiết kế, từ ngữ, cấu trúc dịch vụ và nội dung gốc của trang web thuộc về MBTI MATCH trừ khi có quy định khác.</p>\n      <h3>5. Thay đổi dịch vụ</h3>\n      <p>Các tính năng hoặc nội dung có thể được thay đổi hoặc ngừng sử dụng khi cần thiết cho hoạt động dịch vụ.</p>\n    ",
+    modalTerms: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>Điều khoản sử dụng</h2>\n      <h3>1. Mục đích dịch vụ</h3>\n      <p>MBTI MATCH cung cấp nội dung tham khảo và công cụ tính toán khả năng tương thích dựa trên sở thích MBTI của hai người.</p>\n      <h3>2. Sử dụng Dịch vụ</h3>\n      <p>Dịch vụ này có thể được sử dụng cho mục đích tham khảo cá nhân và thông tin.</p>\n      <h3>3. Điểm tương thích</h3>\n      <p>Điểm số là chỉ số tham chiếu được tính toán theo tiêu chí riêng của dịch vụ và không đảm bảo hay dự đoán kết quả của mối quan hệ.</p>\n      <h3>4. Bản quyền</h3>\n      <p>Thiết kế, từ ngữ, cấu trúc dịch vụ và nội dung gốc của trang web thuộc về MBTI MATCH trừ khi có quy định khác.</p>\n      <h3>5. Thay đổi dịch vụ</h3>\n      <p>Các tính năng hoặc nội dung có thể được thay đổi hoặc ngừng sử dụng khi cần thiết cho hoạt động dịch vụ.</p>\n    ",
     tags: {
       관계: "Mối quan hệ",
       실행: "Hành động",
@@ -1627,8 +1723,8 @@ const translations = {
 
     heroTitle: "Biz ikimiz<br>ne kadar uyumluyuz?",
     heroDescription: "İki kişinin MBTI tiplerine göre,<br>ilişkide ortaya çıkabilecek benzerlikleri ve farklılıkları keşfedin.",
-    myMbti: "BENİM MBTI",
-    partnerMbti: "PARTNERİN MBTI",
+    myMbti: "Benim MBTI Tipim",
+    partnerMbti: "Partnerimin MBTI Tipi",
     myPlaceholder: "MBTI'mı seç",
     partnerPlaceholder: "Partnerin MBTI'sını seç",
     analyze: "Uyumluluğu Gör",
@@ -1705,6 +1801,14 @@ const translations = {
     relationshipComplementTitle: "Farklı eğilimlerden tamamlama imkanı",
     relationshipComplementDescription: "Farklı tercihler, alışılmadık bakış açıları veya yeni seçenekler sağlayabilir. Farklılıklar otomatik olarak avantaja dönüşmez, ancak birbirinizin yöntemlerini tanıdıkça tamamlayıcılıkları keşfetme olasılığınız da vardır.",
 
+    methodDetail1: "Dışa dönüklük veya içe dönüklük, algılama veya sezgi, düşünme veya hissetme ve yargılama veya algılama tercihlerini karşılaştırırız. Bu puan, bu dört tercihte ne kadar benzer veya farklı olduğunuzu görmek için bir referanstır.",
+    methodDetail2: "İletişim, duygusal ifade, günlük ritimler ve karar vermedeki olası farklılıkları göz önünde bulunduruyoruz. Puan bir ilişkinin başarılı mı yoksa başarısız mı olacağını göstermez.",
+    methodDetail3: "Benzer tercihler rahat bir ortak zemin oluşturabilirken, farklı tercihler birbirini tamamlayacak yeni bakış açıları veya fırsatlar sunabilir.",
+    modalCalculation: "\n      <p class=\"modal-eyebrow\">HOW IT IS CALCULATED</p>\n      <h2>Uyumluluk <br> puanı nasıl hesaplanır?</h2>\n      <p>MBTI MATCH puanı, dört MBTI tercih boyutuna ve ilişkiyle ilgili çeşitli özelliklere dayanan bir referans göstergesidir.</p>\n      <h3>01. Tercih Uyumu — 40 puan</h3>\n      <p>Temel tercih farklılıklarını keşfetmek için E/I, S/N, T/F ve J/P'yi karşılaştırıyoruz.</p>\n      <h3>02. İlişki Koordinasyonu - 30 puan</h3>\n      <p>İletişimi, duygusal ifadeyi, günlük ritmi ve karar vermeyi inceliyoruz.</p>\n      <h3>03. İlişki Kimyası – 30 puan</h3>\n      <p>Ortak eğilimleri ve farklı eğilimlerle birbirini tamamlama olasılığını değerlendiriyoruz.</p>\n      <p>Puan, ilişki başarısının bir tahmini değil, tercihleri ​​keşfetmeye yönelik bir referans değeridir.</p>\n    ",
+    modalMbti: "\n      <p class=\"modal-eyebrow\">ABOUT MBTI</p>\n      <h2>MBTI nedir?</h2>\n      <p>MBTI, insanların bilgiyi nasıl aldıklarına, nasıl yargıda bulunduklarına ve hayata nasıl yaklaştıklarına ilişkin tercihleri ​​anlamak için kullanılan bir kişilik tipi aracıdır.</p>\n      <p>Dört tercih boyutu birleşerek 16 tür oluşturur.</p>\n      <h3>E / I — Enerji Yönü</h3>\n      <p>E ve ben enerji ve dış dünyayla etkileşimle ilgili tercihleri açıklıyoruz.</p>\n      <h3>S/N — Bilgi</h3>\n      <p>S ve N, bilginin nasıl fark edildiği ve yorumlandığına ilişkin tercihleri ​​tanımlar.</p>\n      <h3>T / F — Karar Kriterleri</h3>\n      <p>T ve F, insanların karar verirken dikkate aldıkları kriterlerdeki tercihleri tanımlar.</p>\n      <h3>J / P — Yaşam Tarzı</h3>\n      <p>J ve P, insanların dış çevrelerini nasıl organize ettikleri ve bunlara nasıl tepki verdiklerine ilişkin tercihleri tanımlar.</p>\n      <h3>MBTI'yi ilişkilerde kullanma</h3>\n      <p>MBTI, bir kişiyi tamamen tanımlayan sabit bir kural değildir. Aynı türden insanlar farklı deneyimlere ve değerlere sahip olabilir.</p>\n    ",
+    modalNotice: "\n      <p class=\"modal-eyebrow\">A NOTE ABOUT COMPATIBILITY</p>\n      <h2><br> MBTI uyumluluğu hakkında bilinmesi gerekenler</h2>\n      <h3>Farklılıklar mutlaka kötü değildir.</h3>\n      <p>Farklı tercihler sürtüşme yaratabilir ancak aynı zamanda birbirini tamamlayan bakış açıları ve güçlü yönleri de ortaya çıkarabilir.</p>\n      <h3>Benzer olmak uyumluluğu garanti etmez.</h3>\n      <p>Benzer tercihler anlamayı kolaylaştırabilir ancak insanlar belirli durumlarda benzer sınırlamaları da paylaşabilirler.</p>\n      <h3>Anlamak puandan daha önemlidir.</h3>\n      <p>MBTI MATCH puanı ilişki başarısının bir ölçüsü değildir.</p>\n      <h3>Bireysel farklılıklar mevcuttur.</h3>\n      <p>Aynı MBTI tipine sahip kişiler bile farklı deneyimlere, değerlere ve ilişki tarzlarına sahip olabilir.</p>\n    ",
+    modalPrivacy: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>Gizlilik Politikası</h2>\n      <h3>1. Hizmetin Amacı</h3>\n      <p>MBTI MATCH, iki kişinin MBTI tercihlerine göre referans içeriği ve uyumluluk hesaplayıcısı sağlar.</p>\n      <h3>2. Hizmetin Kullanımı</h3>\n      <p>Hizmet kişisel referans ve bilgilendirme amacıyla kullanılabilir.</p>\n      <h3>3. Uyumluluk Puanları</h3>\n      <p>Puanlar, hizmetin kendi kriterlerine göre hesaplanan referans göstergeleridir ve ilişki sonuçlarını garanti etmez veya tahmin etmez.</p>\n      <h3>4. Telif Hakkı</h3>\n      <p>Sitenin tasarımı, üslubu, hizmet yapısı ve özgün içeriği aksi belirtilmedikçe MBTI MATCH'e aittir.</p>\n      <h3>5. Hizmetteki Değişiklikler</h3>\n      <p>Hizmetin çalışması için gerekli olduğunda özellikler veya içerik değiştirilebilir veya durdurulabilir.</p>\n    ",
+    modalTerms: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>Kullanım Koşulları</h2>\n      <h3>1. Hizmetin Amacı</h3>\n      <p>MBTI MATCH, iki kişinin MBTI tercihlerine göre referans içeriği ve uyumluluk hesaplayıcısı sağlar.</p>\n      <h3>2. Hizmetin Kullanımı</h3>\n      <p>Hizmet kişisel referans ve bilgilendirme amacıyla kullanılabilir.</p>\n      <h3>3. Uyumluluk Puanları</h3>\n      <p>Puanlar, hizmetin kendi kriterlerine göre hesaplanan referans göstergeleridir ve ilişki sonuçlarını garanti etmez veya tahmin etmez.</p>\n      <h3>4. Telif Hakkı</h3>\n      <p>Sitenin tasarımı, üslubu, hizmet yapısı ve özgün içeriği aksi belirtilmedikçe MBTI MATCH'e aittir.</p>\n      <h3>5. Hizmetteki Değişiklikler</h3>\n      <p>Hizmetin çalışması için gerekli olduğunda özellikler veya içerik değiştirilebilir veya durdurulabilir.</p>\n    ",
     tags: {
       관계: "İlişki",
       실행: "Eylem",
@@ -1727,8 +1831,8 @@ const translations = {
 
     heroTitle: "Quanto<br>siamo compatibili?",
     heroDescription: "In base ai vostri MBTI,<br>esplora somiglianze e differenze che possono emergere nella relazione.",
-    myMbti: "IL MIO MBTI",
-    partnerMbti: "MBTI DEL PARTNER",
+    myMbti: "Il mio MBTI",
+    partnerMbti: "MBTI del partner",
     myPlaceholder: "Seleziona il mio MBTI",
     partnerPlaceholder: "Seleziona l'MBTI del partner",
     analyze: "Vedi compatibilità",
@@ -1805,6 +1909,14 @@ const translations = {
     relationshipComplementTitle: "Possibilità di complementazione da diverse tendenze",
     relationshipComplementDescription: "Preferenze diverse possono fornire prospettive non familiari o nuove opzioni. Le differenze non diventano automaticamente vantaggi, ma man mano che conoscete i metodi degli altri, c'è la possibilità che scopriate delle complementarità.",
 
+    methodDetail1: "Confrontiamo le preferenze per estroversione o introversione, percezione o intuizione, pensiero o sentimento, giudizio o percezione. Questo punteggio è un riferimento per vedere quanto sei simile o diverso in queste quattro preferenze.",
+    methodDetail2: "Consideriamo le possibili differenze nella comunicazione, nell'espressione emotiva, nei ritmi quotidiani e nel processo decisionale. Il punteggio non indica se una relazione avrà successo o fallirà.",
+    methodDetail3: "Preferenze simili possono creare un comodo terreno comune, mentre preferenze diverse possono offrire nuove prospettive o opportunità per completarsi a vicenda.",
+    modalCalculation: "\n      <p class=\"modal-eyebrow\">HOW IT IS CALCULATED</p>\n      <h2>Come viene calcolato il punteggio di compatibilità <br>?</h2>\n      <p>Il punteggio MBTI MATCH è un indicatore di riferimento basato su quattro dimensioni di preferenza MBTI e diverse caratteristiche legate alle relazioni.</p>\n      <h3>01. Armonia preferenziale — 40 punti</h3>\n      <p>Confrontiamo E/I, S/N, T/F e J/P per esplorare le differenze di preferenza di base.</p>\n      <h3>02. Coordinazione delle relazioni - 30 punti</h3>\n      <p>Esaminiamo la comunicazione, l'espressione emotiva, il ritmo quotidiano e il processo decisionale.</p>\n      <h3>03. Chimica delle relazioni - 30 punti</h3>\n      <p>Consideriamo le tendenze condivise e la possibilità di completarsi a vicenda attraverso tendenze diverse.</p>\n      <p>Il punteggio è un valore di riferimento per esplorare le preferenze, non una previsione del successo della relazione.</p>\n    ",
+    modalMbti: "\n      <p class=\"modal-eyebrow\">ABOUT MBTI</p>\n      <h2>Cos'è l'MBTI?</h2>\n      <p>MBTI è uno strumento di tipo personalità utilizzato per comprendere le preferenze nel modo in cui le persone acquisiscono informazioni, esprimono giudizi e affrontano la vita.</p>\n      <p>Quattro dimensioni di preferenza si combinano per formare 16 tipi.</p>\n      <h3>E/I: Direzione dell'Energia</h3>\n      <p>E ed io descriviamo le preferenze legate all'energia e all'interazione con il mondo esterno.</p>\n      <h3>S/N: informazioni</h3>\n      <p>S e N descrivono le preferenze nel modo in cui le informazioni vengono notate e interpretate.</p>\n      <h3>T / F — Criteri decisionali</h3>\n      <p>T e F descrivono le preferenze nei criteri che le persone considerano quando prendono decisioni.</p>\n      <h3>J/P — Stile di vita</h3>\n      <p>J e P descrivono le preferenze nel modo in cui le persone si organizzano e rispondono al loro ambiente esterno.</p>\n      <h3>Utilizzo di MBTI nelle relazioni</h3>\n      <p>MBTI non è una regola fissa che descrive completamente una persona. Persone dello stesso tipo possono avere esperienze e valori diversi.</p>\n    ",
+    modalNotice: "\n      <p class=\"modal-eyebrow\">A NOTE ABOUT COMPATIBILITY</p>\n      <h2>Cose da sapere sulla compatibilità di <br> MBTI</h2>\n      <h3>Le differenze non sono necessariamente negative.</h3>\n      <p>Preferenze diverse possono creare attriti, ma possono anche introdurre prospettive e punti di forza che si completano a vicenda.</p>\n      <h3>Essere simili non garantisce la compatibilità.</h3>\n      <p>Preferenze simili possono facilitare la comprensione, ma le persone possono anche condividere limitazioni simili in determinate situazioni.</p>\n      <h3>La comprensione conta più del punteggio.</h3>\n      <p>Il punteggio MBTI MATCH non è una misura del successo della relazione.</p>\n      <h3>Esistono differenze individuali.</h3>\n      <p>Anche le persone con lo stesso tipo MBTI possono avere esperienze, valori e stili di relazione diversi.</p>\n    ",
+    modalPrivacy: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>Informativa sulla privacy</h2>\n      <h3>1. Scopo del servizio</h3>\n      <p>MBTI MATCH fornisce contenuti di riferimento e un calcolatore di compatibilità basato sulle preferenze MBTI di due persone.</p>\n      <h3>2. Utilizzo del Servizio</h3>\n      <p>Il servizio può essere utilizzato per riferimento personale e scopi informativi.</p>\n      <h3>3. Punteggi di compatibilità</h3>\n      <p>I punteggi sono indicatori di riferimento calcolati secondo i criteri propri del servizio e non garantiscono né prevedono l'esito della relazione.</p>\n      <h3>4. Diritto d'autore</h3>\n      <p>Il design, la formulazione, la struttura dei servizi e il contenuto originale del sito appartengono a MBTI MATCH se non diversamente specificato.</p>\n      <h3>5. Modifiche al Servizio</h3>\n      <p>Funzionalità o contenuti possono essere modificati o interrotti quando necessario per il funzionamento del servizio.</p>\n    ",
+    modalTerms: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>Condizioni d'uso</h2>\n      <h3>1. Scopo del servizio</h3>\n      <p>MBTI MATCH fornisce contenuti di riferimento e un calcolatore di compatibilità basato sulle preferenze MBTI di due persone.</p>\n      <h3>2. Utilizzo del Servizio</h3>\n      <p>Il servizio può essere utilizzato per riferimento personale e scopi informativi.</p>\n      <h3>3. Punteggi di compatibilità</h3>\n      <p>I punteggi sono indicatori di riferimento calcolati secondo i criteri propri del servizio e non garantiscono né prevedono l'esito della relazione.</p>\n      <h3>4. Diritto d'autore</h3>\n      <p>Il design, la formulazione, la struttura dei servizi e il contenuto originale del sito appartengono a MBTI MATCH se non diversamente specificato.</p>\n      <h3>5. Modifiche al Servizio</h3>\n      <p>Funzionalità o contenuti possono essere modificati o interrotti quando necessario per il funzionamento del servizio.</p>\n    ",
     tags: {
       관계: "Relazione",
       실행: "Azione",
@@ -1827,8 +1939,8 @@ const translations = {
 
     heroTitle: "Насколько<br>мы совместимы?",
     heroDescription: "На основе ваших MBTI<br>изучите возможные сходства и различия в отношениях.",
-    myMbti: "МОЙ MBTI",
-    partnerMbti: "MBTI ПАРТНЁРА",
+    myMbti: "Мой тип MBTI",
+    partnerMbti: "Тип MBTI партнёра",
     myPlaceholder: "Выберите мой MBTI",
     partnerPlaceholder: "Выберите MBTI партнёра",
     analyze: "Посмотреть совместимость",
@@ -1905,6 +2017,14 @@ const translations = {
     relationshipComplementTitle: "Возможность дополнения из разных тенденций",
     relationshipComplementDescription: "Различные предпочтения могут открыть незнакомые перспективы или новые возможности. Различия не становятся автоматически преимуществами, но по мере того, как вы знакомитесь с методами друг друга, есть вероятность, что вы обнаружите взаимодополняемость.",
 
+    methodDetail1: "Мы сравниваем предпочтения экстраверсии и интроверсии, ощущений и интуиции, мышления и чувств, суждения и восприятия. Этот балл позволяет увидеть, насколько вы похожи или различаетесь по этим четырем предпочтениям.",
+    methodDetail2: "Мы учитываем возможные различия в общении, эмоциональном выражении, ежедневных ритмах и принятии решений. Оценка не указывает, будут ли отношения успешными или неудачными.",
+    methodDetail3: "Сходные предпочтения могут создать удобную общую почву, в то время как разные предпочтения могут предлагать новые перспективы или возможности, дополняющие друг друга.",
+    modalCalculation: "\n      <p class=\"modal-eyebrow\">HOW IT IS CALCULATED</p>\n      <h2>Как рассчитывается оценка совместимости <br>?</h2>\n      <p>Показатель MBTI MATCH представляет собой эталонный показатель, основанный на четырех параметрах предпочтений MBTI и нескольких характеристиках, связанных с взаимоотношениями.</p>\n      <h3>01. Предпочтение Гармония — 40 баллов</h3>\n      <p>Мы сравниваем E/I, S/N, T/F и J/P, чтобы изучить основные различия в предпочтениях.</p>\n      <h3>02. Координация взаимоотношений — 30 баллов.</h3>\n      <p>Мы изучаем общение, эмоциональное выражение, ежедневный ритм и принятие решений.</p>\n      <h3>03. Химия отношений — 30 баллов.</h3>\n      <p>Мы рассматриваем общие тенденции и возможность дополнения друг друга посредством различных тенденций.</p>\n      <p>Оценка является эталонным значением для изучения предпочтений, а не прогнозом успеха отношений.</p>\n    ",
+    modalMbti: "\n      <p class=\"modal-eyebrow\">ABOUT MBTI</p>\n      <h2>Что такое МБТИ?</h2>\n      <p>MBTI — это инструмент типа личности, используемый для понимания предпочтений в том, как люди воспринимают информацию, выносят суждения и подходят к жизни.</p>\n      <p>Четыре параметра предпочтений в совокупности образуют 16 типов.</p>\n      <h3>Э/И — Энергетическое направление</h3>\n      <p>Мы с Э описываем предпочтения, связанные с энергетикой и взаимодействием с внешним миром.</p>\n      <h3>С/Н — Информация</h3>\n      <p>S и N описывают предпочтения в том, как информация воспринимается и интерпретируется.</p>\n      <h3>Т/Ф — Критерии принятия решения</h3>\n      <p>T и F описывают предпочтения в критериях, которые люди учитывают при принятии решений.</p>\n      <h3>Ж/П — Образ жизни</h3>\n      <p>J и P описывают предпочтения в том, как люди организуют свою внешнюю среду и реагируют на нее.</p>\n      <h3>Использование MBTI в отношениях</h3>\n      <p>MBTI не является фиксированным правилом, полностью описывающим человека. Люди одного и того же типа могут иметь разный опыт и ценности.</p>\n    ",
+    modalNotice: "\n      <p class=\"modal-eyebrow\">A NOTE ABOUT COMPATIBILITY</p>\n      <h2>Что нужно знать о совместимости <br> MBTI</h2>\n      <h3>Различия не обязательно плохи.</h3>\n      <p>Различные предпочтения могут создавать разногласия, но они также могут привнести точки зрения и сильные стороны, которые дополняют друг друга.</p>\n      <h3>Сходство не гарантирует совместимости.</h3>\n      <p>Сходные предпочтения могут облегчить понимание, но в определенных ситуациях люди также могут иметь схожие ограничения.</p>\n      <h3>Понимание важнее, чем оценка.</h3>\n      <p>Оценка MBTI MATCH не является показателем успеха отношений.</p>\n      <h3>Существуют индивидуальные различия.</h3>\n      <p>Даже люди с одним и тем же типом MBTI могут иметь разный опыт, ценности и стили отношений.</p>\n    ",
+    modalPrivacy: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>Политика конфиденциальности</h2>\n      <h3>1. Цель обслуживания</h3>\n      <p>MBTI MATCH предоставляет справочный контент и калькулятор совместимости, основанный на предпочтениях MBTI двух человек.</p>\n      <h3>2. Использование Сервиса</h3>\n      <p>Сервис может использоваться в личных справочных и информационных целях.</p>\n      <h3>3. Оценка совместимости</h3>\n      <p>Баллы являются эталонными показателями, рассчитываемыми в соответствии с собственными критериями службы и не гарантируют и не предсказывают результаты отношений.</p>\n      <h3>4. Авторские права</h3>\n      <p>Дизайн, формулировка, структура услуг и оригинальное содержание сайта принадлежат MBTI MATCH, если не указано иное.</p>\n      <h3>5. Изменения в Сервисе</h3>\n      <p>Функции или контент могут быть изменены или прекращены, когда это необходимо для работы службы.</p>\n    ",
+    modalTerms: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>Условия использования</h2>\n      <h3>1. Цель обслуживания</h3>\n      <p>MBTI MATCH предоставляет справочный контент и калькулятор совместимости, основанный на предпочтениях MBTI двух человек.</p>\n      <h3>2. Использование Сервиса</h3>\n      <p>Сервис может использоваться в личных справочных и информационных целях.</p>\n      <h3>3. Оценка совместимости</h3>\n      <p>Баллы являются эталонными показателями, рассчитываемыми в соответствии с собственными критериями службы и не гарантируют и не предсказывают результаты отношений.</p>\n      <h3>4. Авторские права</h3>\n      <p>Дизайн, формулировка, структура услуг и оригинальное содержание сайта принадлежат MBTI MATCH, если не указано иное.</p>\n      <h3>5. Изменения в Сервисе</h3>\n      <p>Функции или контент могут быть изменены или прекращены, когда это необходимо для работы службы.</p>\n    ",
     tags: {
       관계: "Отношения",
       실행: "Действие",
@@ -1927,8 +2047,8 @@ const translations = {
 
     heroTitle: "Hoe goed<br>passen wij bij elkaar?",
     heroDescription: "Bekijk op basis van jullie MBTI<br>welke overeenkomsten en verschillen in de relatie kunnen ontstaan.",
-    myMbti: "MIJN MBTI",
-    partnerMbti: "MBTI VAN PARTNER",
+    myMbti: "Mijn MBTI",
+    partnerMbti: "MBTI van mijn partner",
     myPlaceholder: "Kies mijn MBTI",
     partnerPlaceholder: "Kies MBTI van partner",
     analyze: "Compatibiliteit bekijken",
@@ -2005,6 +2125,14 @@ const translations = {
     relationshipComplementTitle: "Mogelijkheid tot aanvulling vanuit verschillende tendensen",
     relationshipComplementDescription: "Verschillende voorkeuren kunnen onbekende perspectieven of nieuwe opties bieden. Verschillen worden niet automatisch voordelen, maar naarmate je elkaars werkwijze leert kennen, bestaat de mogelijkheid dat je complementariteiten ontdekt.",
 
+    methodDetail1: "We vergelijken voorkeuren voor extraversie of introversie, voelen of intuïtie, denken of voelen, en oordelen of waarnemen. Deze score is een referentie om te zien hoe vergelijkbaar of verschillend u bent in deze vier voorkeuren.",
+    methodDetail2: "We houden rekening met mogelijke verschillen in communicatie, emotionele expressie, dagelijkse ritmes en besluitvorming. De score geeft niet aan of een relatie zal slagen of mislukken.",
+    methodDetail3: "Soortgelijke voorkeuren kunnen een comfortabele gemeenschappelijke basis creëren, terwijl verschillende voorkeuren nieuwe perspectieven of mogelijkheden kunnen bieden om elkaar aan te vullen.",
+    modalCalculation: "\n      <p class=\"modal-eyebrow\">HOW IT IS CALCULATED</p>\n      <h2>Hoe wordt de compatibiliteits-<br>-score berekend?</h2>\n      <p>De MBTI MATCH-score is een referentie-indicator gebaseerd op vier MBTI-voorkeursdimensies en verschillende relatiegerelateerde kenmerken.</p>\n      <h3>01. Voorkeur Harmonie — 40 punten</h3>\n      <p>We vergelijken E/I, S/N, T/F en J/P om fundamentele voorkeursverschillen te onderzoeken.</p>\n      <h3>02. Relatiecoördinatie — 30 punten</h3>\n      <p>We onderzoeken communicatie, emotionele expressie, dagritme en besluitvorming.</p>\n      <h3>03. Relatiechemie — 30 ptn</h3>\n      <p>We houden rekening met gedeelde tendensen en de mogelijkheid om elkaar via verschillende tendensen aan te vullen.</p>\n      <p>De score is een referentiewaarde voor het onderzoeken van voorkeuren, en geen voorspelling van het succes van een relatie.</p>\n    ",
+    modalMbti: "\n      <p class=\"modal-eyebrow\">ABOUT MBTI</p>\n      <h2>Wat is MBTI?</h2>\n      <p>MBTI is een persoonlijkheidsinstrument dat wordt gebruikt om voorkeuren te begrijpen in de manier waarop mensen informatie opnemen, oordelen vellen en het leven benaderen.</p>\n      <p>Vier voorkeursdimensies vormen samen 16 typen.</p>\n      <h3>E / I — Energierichting</h3>\n      <p>E en ik beschrijven voorkeuren met betrekking tot energie en interactie met de buitenwereld.</p>\n      <h3>S / N — Informatie</h3>\n      <p>S en N beschrijven voorkeuren in de manier waarop informatie wordt opgemerkt en geïnterpreteerd.</p>\n      <h3>T/F — Beslissingscriteria</h3>\n      <p>T en F beschrijven voorkeuren in de criteria die mensen in overweging nemen bij het nemen van beslissingen.</p>\n      <h3>J / P — Levensstijl</h3>\n      <p>J en P beschrijven voorkeuren in de manier waarop mensen hun externe omgeving organiseren en erop reageren.</p>\n      <h3>MBTI gebruiken in relaties</h3>\n      <p>MBTI is geen vaste regel die een persoon volledig beschrijft. Mensen van hetzelfde type kunnen verschillende ervaringen en waarden hebben.</p>\n    ",
+    modalNotice: "\n      <p class=\"modal-eyebrow\">A NOTE ABOUT COMPATIBILITY</p>\n      <h2>Dingen die u moet weten over <br> MBTI-compatibiliteit</h2>\n      <h3>Verschillen zijn niet noodzakelijk slecht.</h3>\n      <p>Verschillende voorkeuren kunnen wrijving veroorzaken, maar ze kunnen ook perspectieven en sterke punten introduceren die elkaar aanvullen.</p>\n      <h3>Gelijkaardig zijn garandeert geen compatibiliteit.</h3>\n      <p>Soortgelijke voorkeuren kunnen het begrip gemakkelijker maken, maar mensen kunnen in bepaalde situaties ook soortgelijke beperkingen delen.</p>\n      <h3>Begrip is belangrijker dan de score.</h3>\n      <p>De MBTI MATCH-score is geen maatstaf voor het succes van relaties.</p>\n      <h3>Er bestaan ​​individuele verschillen.</h3>\n      <p>Zelfs mensen met hetzelfde MBTI-type kunnen verschillende ervaringen, waarden en relatiestijlen hebben.</p>\n    ",
+    modalPrivacy: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>Privacybeleid</h2>\n      <h3>1. Dienstdoel</h3>\n      <p>MBTI MATCH biedt referentie-inhoud en een compatibiliteitscalculator op basis van de MBTI-voorkeuren van twee mensen.</p>\n      <h3>2. Gebruik van de Dienst</h3>\n      <p>De dienst kan worden gebruikt voor persoonlijke referentie en informatieve doeleinden.</p>\n      <h3>3. Compatibiliteitsscores</h3>\n      <p>Scores zijn referentie-indicatoren die worden berekend volgens de eigen criteria van de dienst en garanderen of voorspellen geen relatie-resultaten.</p>\n      <h3>4. Auteursrecht</h3>\n      <p>Het ontwerp, de tekst, de servicestructuur en de originele inhoud van de site zijn eigendom van MBTI MATCH, tenzij anders vermeld.</p>\n      <h3>5. Wijzigingen in de Dienst</h3>\n      <p>Functies of inhoud kunnen worden gewijzigd of stopgezet wanneer dit nodig is voor de werking van de service.</p>\n    ",
+    modalTerms: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>Gebruiksvoorwaarden</h2>\n      <h3>1. Dienstdoel</h3>\n      <p>MBTI MATCH biedt referentie-inhoud en een compatibiliteitscalculator op basis van de MBTI-voorkeuren van twee mensen.</p>\n      <h3>2. Gebruik van de Dienst</h3>\n      <p>De dienst kan worden gebruikt voor persoonlijke referentie en informatieve doeleinden.</p>\n      <h3>3. Compatibiliteitsscores</h3>\n      <p>Scores zijn referentie-indicatoren die worden berekend volgens de eigen criteria van de dienst en garanderen of voorspellen geen relatie-resultaten.</p>\n      <h3>4. Auteursrecht</h3>\n      <p>Het ontwerp, de tekst, de servicestructuur en de originele inhoud van de site zijn eigendom van MBTI MATCH, tenzij anders vermeld.</p>\n      <h3>5. Wijzigingen in de Dienst</h3>\n      <p>Functies of inhoud kunnen worden gewijzigd of stopgezet wanneer dit nodig is voor de werking van de service.</p>\n    ",
     tags: {
       관계: "Relatie",
       실행: "Actie",
@@ -2027,8 +2155,8 @@ const translations = {
 
     heroTitle: "Jak dobrze<br>do siebie pasujemy?",
     heroDescription: "Na podstawie MBTI poznajcie<br>podobieństwa i różnice, które mogą pojawić się w relacji.",
-    myMbti: "MOJE MBTI",
-    partnerMbti: "MBTI PARTNERA",
+    myMbti: "Moje MBTI",
+    partnerMbti: "MBTI drugiej osoby",
     myPlaceholder: "Wybierz moje MBTI",
     partnerPlaceholder: "Wybierz MBTI partnera",
     analyze: "Sprawdź zgodność",
@@ -2105,6 +2233,14 @@ const translations = {
     relationshipComplementTitle: "Możliwość uzupełnienia z różnych tendencji",
     relationshipComplementDescription: "Różne preferencje mogą zapewnić nieznane perspektywy lub nowe opcje. Różnice nie stają się automatycznie zaletami, ale gdy poznacie swoje metody, istnieje możliwość, że odkryjecie komplementarność.",
 
+    methodDetail1: "Porównujemy preferencje dotyczące ekstrawersji lub introwersji, odczuwania lub intuicji, myślenia lub odczuwania oraz osądzania lub postrzegania. Ten wynik jest punktem odniesienia pozwalającym sprawdzić, jak bardzo jesteś podobny lub inny w zakresie tych czterech preferencji.",
+    methodDetail2: "Rozważamy możliwe różnice w komunikacji, ekspresji emocjonalnej, rytmie dnia i podejmowaniu decyzji. Wynik nie wskazuje, czy związek zakończy się sukcesem, czy porażką.",
+    methodDetail3: "Podobne preferencje mogą stworzyć wygodną wspólną płaszczyznę, podczas gdy różne preferencje mogą oferować nowe perspektywy lub możliwości wzajemnego uzupełniania się.",
+    modalCalculation: "\n      <p class=\"modal-eyebrow\">HOW IT IS CALCULATED</p>\n      <h2>Jak obliczany jest wynik zgodności <br>?</h2>\n      <p>Wynik MBTI MATCH jest wskaźnikiem referencyjnym opartym na czterech wymiarach preferencji MBTI i kilku cechach związanych z relacjami.</p>\n      <h3>01. Harmonia preferencji — 40 pkt</h3>\n      <p>Porównujemy E/I, S/N, T/F i J/P, aby zbadać podstawowe różnice preferencji.</p>\n      <h3>02. Koordynacja relacji — 30 pkt</h3>\n      <p>Badamy komunikację, ekspresję emocjonalną, rytm dnia i podejmowanie decyzji.</p>\n      <h3>03. Chemia w związku — 30 pkt</h3>\n      <p>Rozważamy wspólne tendencje i możliwość wzajemnego uzupełniania się poprzez różne tendencje.</p>\n      <p>Wynik jest wartością referencyjną do badania preferencji, a nie przewidywaniem powodzenia związku.</p>\n    ",
+    modalMbti: "\n      <p class=\"modal-eyebrow\">ABOUT MBTI</p>\n      <h2>Co to jest MBTI?</h2>\n      <p>MBTI to narzędzie określające typ osobowości, służące do zrozumienia preferencji dotyczących sposobu, w jaki ludzie przyswajają informacje, oceniają i podchodzą do życia.</p>\n      <p>Cztery wymiary preferencji łączą się, tworząc 16 typów.</p>\n      <h3>E/I — Kierunek Energii</h3>\n      <p>E i ja opisujemy preferencje związane z energią i interakcją ze światem zewnętrznym.</p>\n      <h3>S/N — Informacje</h3>\n      <p>S i N opisują preferencje dotyczące sposobu zauważania i interpretacji informacji.</p>\n      <h3>T/F — kryteria decyzyjne</h3>\n      <p>T i F opisują preferencje w oparciu o kryteria, które ludzie biorą pod uwagę przy podejmowaniu decyzji.</p>\n      <h3>J/P — Styl życia</h3>\n      <p>J i P opisują preferencje dotyczące sposobu, w jaki ludzie organizują się i reagują na swoje środowisko zewnętrzne.</p>\n      <h3>Stosowanie MBTI w relacjach</h3>\n      <p>MBTI nie jest stałą regułą, która całkowicie opisuje osobę. Ludzie tego samego typu mogą mieć różne doświadczenia i wartości.</p>\n    ",
+    modalNotice: "\n      <p class=\"modal-eyebrow\">A NOTE ABOUT COMPATIBILITY</p>\n      <h2>Rzeczy, które warto wiedzieć o kompatybilności <br> MBTI</h2>\n      <h3>Różnice niekoniecznie są złe.</h3>\n      <p>Różne preferencje mogą powodować tarcia, ale mogą również wprowadzać perspektywy i mocne strony, które się uzupełniają.</p>\n      <h3>Podobieństwo nie gwarantuje kompatybilności.</h3>\n      <p>Podobne preferencje mogą ułatwić zrozumienie, ale w pewnych sytuacjach ludzie mogą również mieć podobne ograniczenia.</p>\n      <h3>Zrozumienie jest ważniejsze niż wynik.</h3>\n      <p>Wynik MBTI MATCH nie jest miarą sukcesu związku.</p>\n      <h3>Istnieją różnice indywidualne.</h3>\n      <p>Nawet osoby o tym samym typie MBTI mogą mieć różne doświadczenia, wartości i style relacji.</p>\n    ",
+    modalPrivacy: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>Polityka prywatności</h2>\n      <h3>1. Cel usługi</h3>\n      <p>MBTI MATCH zapewnia treść referencyjną i kalkulator kompatybilności oparty na preferencjach MBTI dwóch osób.</p>\n      <h3>2. Korzystanie z Usługi</h3>\n      <p>Usługa może być wykorzystywana do celów osobistych i informacyjnych.</p>\n      <h3>3. Wyniki zgodności</h3>\n      <p>Wyniki są wskaźnikami referencyjnymi obliczonymi według własnych kryteriów serwisu i nie gwarantują ani nie przewidują wyników relacji.</p>\n      <h3>4. Prawa autorskie</h3>\n      <p>Projekt witryny, jej treść, struktura usług i oryginalna treść stanowią własność MBTI MATCH, chyba że zaznaczono inaczej.</p>\n      <h3>5. Zmiany w Serwisie</h3>\n      <p>Funkcje lub treść mogą zostać zmienione lub wycofane, jeśli jest to konieczne do działania usługi.</p>\n    ",
+    modalTerms: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>Warunki użytkowania</h2>\n      <h3>1. Cel usługi</h3>\n      <p>MBTI MATCH zapewnia treść referencyjną i kalkulator kompatybilności oparty na preferencjach MBTI dwóch osób.</p>\n      <h3>2. Korzystanie z Usługi</h3>\n      <p>Usługa może być wykorzystywana do celów osobistych i informacyjnych.</p>\n      <h3>3. Wyniki zgodności</h3>\n      <p>Wyniki są wskaźnikami referencyjnymi obliczonymi według własnych kryteriów serwisu i nie gwarantują ani nie przewidują wyników relacji.</p>\n      <h3>4. Prawa autorskie</h3>\n      <p>Projekt witryny, jej treść, struktura usług i oryginalna treść stanowią własność MBTI MATCH, chyba że zaznaczono inaczej.</p>\n      <h3>5. Zmiany w Serwisie</h3>\n      <p>Funkcje lub treść mogą zostać zmienione lub wycofane, jeśli jest to konieczne do działania usługi.</p>\n    ",
     tags: {
       관계: "Relacja",
       실행: "Działanie",
@@ -2127,8 +2263,8 @@ const translations = {
 
     heroTitle: "إلى أي مدى<br>نحن متوافقان؟",
     heroDescription: "استنادًا إلى نمطي MBTI لديكما،<br>استكشفا أوجه التشابه والاختلاف التي قد تظهر في العلاقة.",
-    myMbti: "MBTI الخاص بي",
-    partnerMbti: "MBTI الخاص بالشريك",
+    myMbti: "نمط MBTI الخاص بي",
+    partnerMbti: "نمط MBTI للطرف الآخر",
     myPlaceholder: "اختر نمطي",
     partnerPlaceholder: "اختر نمط الشريك",
     analyze: "عرض التوافق",
@@ -2205,6 +2341,14 @@ const translations = {
     relationshipComplementTitle: "إمكانية التكامل من اتجاهات مختلفة",
     relationshipComplementDescription: "يمكن أن توفر التفضيلات المختلفة وجهات نظر غير مألوفة أو خيارات جديدة. لا تتحول الاختلافات إلى مزايا تلقائيًا، ولكن عندما تتعرفان على أساليب بعضكما البعض، هناك احتمال أن تكتشفا أوجه التكامل.",
 
+    methodDetail1: "نحن نقارن تفضيلات الانبساط أو الانطواء، والاستشعار أو الحدس، والتفكير أو الشعور، والحكم أو الإدراك. تعتبر هذه النتيجة مرجعًا لمعرفة مدى التشابه أو الاختلاف بينك وبين هذه التفضيلات الأربعة.",
+    methodDetail2: "نحن نأخذ في الاعتبار الاختلافات المحتملة في التواصل والتعبير العاطفي والإيقاعات اليومية وصنع القرار. لا تشير النتيجة إلى ما إذا كانت العلاقة ستنجح أم ستفشل.",
+    methodDetail3: "يمكن للتفضيلات المتشابهة أن تخلق أرضية مشتركة مريحة، في حين أن التفضيلات المختلفة قد تقدم وجهات نظر أو فرصًا جديدة لتكملة بعضها البعض.",
+    modalCalculation: "\n      <p class=\"modal-eyebrow\">HOW IT IS CALCULATED</p>\n      <h2>كيف يتم حساب<br>درجة التوافق؟</h2>\n      <p>تعتبر نتيجة MBTI MATCH مؤشرًا مرجعيًا يعتمد على أربعة أبعاد تفضيلية لـ MBTI والعديد من الخصائص المرتبطة بالعلاقات.</p>\n      <h3>01. تناغم التفضيلات – 40 نقطة</h3>\n      <p>نقوم بمقارنة E/I وS/N وT/F وJ/P لاستكشاف اختلافات التفضيلات الأساسية.</p>\n      <h3>02. تنسيق العلاقات – 30 نقطة</h3>\n      <p>نحن ندرس التواصل والتعبير العاطفي والإيقاع اليومي وصنع القرار.</p>\n      <h3>03. كيمياء العلاقات – 30 نقطة</h3>\n      <p>نحن نعتبر الميول المشتركة وإمكانية تكامل بعضها البعض من خلال ميول مختلفة.</p>\n      <p>النتيجة هي قيمة مرجعية لاستكشاف التفضيلات، وليست تنبؤًا بنجاح العلاقة.</p>\n    ",
+    modalMbti: "\n      <p class=\"modal-eyebrow\">ABOUT MBTI</p>\n      <h2>ما هو MBTI؟</h2>\n      <p>MBTI هي أداة لنوع الشخصية تُستخدم لفهم التفضيلات في كيفية تلقي الأشخاص للمعلومات وإصدار الأحكام والتعامل مع الحياة.</p>\n      <p>تتحد أربعة أبعاد مفضلة لتشكل 16 نوعًا.</p>\n      <h3>E / I — اتجاه الطاقة</h3>\n      <p>أصف أنا وE التفضيلات المتعلقة بالطاقة والتفاعل مع العالم الخارجي.</p>\n      <h3>س/ن — معلومات</h3>\n      <p>يصف S وN التفضيلات في كيفية ملاحظة المعلومات وتفسيرها.</p>\n      <h3>T / F — معايير القرار</h3>\n      <p>يصف T وF التفضيلات في المعايير التي يأخذها الأشخاص في الاعتبار عند اتخاذ القرارات.</p>\n      <h3>ي / ف - نمط الحياة</h3>\n      <p>يصف J وP التفضيلات في كيفية تنظيم الأشخاص لبيئتهم الخارجية والاستجابة لها.</p>\n      <h3>استخدام MBTI في العلاقات</h3>\n      <p>MBTI ليست قاعدة ثابتة تصف الشخص بشكل كامل. يمكن للأشخاص من نفس النوع أن يكون لديهم تجارب وقيم مختلفة.</p>\n    ",
+    modalNotice: "\n      <p class=\"modal-eyebrow\">A NOTE ABOUT COMPATIBILITY</p>\n      <h2>أشياء يجب معرفتها حول التوافق مع <br> MBTI</h2>\n      <h3>الاختلافات ليست سيئة بالضرورة.</h3>\n      <p>يمكن أن تؤدي التفضيلات المختلفة إلى خلق احتكاك، ولكنها يمكنها أيضًا تقديم وجهات نظر ونقاط قوة تكمل بعضها البعض.</p>\n      <h3>التشابه لا يضمن التوافق.</h3>\n      <p>يمكن لتفضيلات مماثلة أن تجعل الفهم أسهل، ولكن قد يشترك الأشخاص أيضًا في قيود مماثلة في مواقف معينة.</p>\n      <h3>الفهم يهم أكثر من النتيجة.</h3>\n      <p>إن نتيجة MBTI MATCH ليست مقياسًا لنجاح العلاقة.</p>\n      <h3>الفروق الفردية موجودة.</h3>\n      <p>حتى الأشخاص الذين لديهم نفس نوع MBTI يمكن أن يكون لديهم تجارب وقيم وأنماط علاقات مختلفة.</p>\n    ",
+    modalPrivacy: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>سياسة الخصوصية</h2>\n      <h3>1. الغرض من الخدمة</h3>\n      <p>يوفر MBTI MATCH محتوى مرجعيًا وآلة حاسبة للتوافق بناءً على تفضيلات MBTI لشخصين.</p>\n      <h3>2. استخدام الخدمة</h3>\n      <p>يمكن استخدام الخدمة لأغراض مرجعية شخصية وإعلامية.</p>\n      <h3>3. درجات التوافق</h3>\n      <p>النتائج هي مؤشرات مرجعية يتم حسابها وفقًا لمعايير الخدمة الخاصة ولا تضمن نتائج العلاقة أو تتنبأ بها.</p>\n      <h3>4. حقوق الطبع والنشر</h3>\n      <p>ينتمي تصميم الموقع وصياغته وهيكل الخدمة والمحتوى الأصلي إلى MBTI MATCH ما لم ينص على خلاف ذلك.</p>\n      <h3>5. التغييرات في الخدمة</h3>\n      <p>قد يتم تغيير الميزات أو المحتوى أو إيقافه عند الضرورة لتشغيل الخدمة.</p>\n    ",
+    modalTerms: "\n      <p class=\"modal-eyebrow\">TERMS OF USE</p>\n      <h2>شروط الاستخدام</h2>\n      <h3>1. الغرض من الخدمة</h3>\n      <p>يوفر MBTI MATCH محتوى مرجعيًا وآلة حاسبة للتوافق بناءً على تفضيلات MBTI لشخصين.</p>\n      <h3>2. استخدام الخدمة</h3>\n      <p>يمكن استخدام الخدمة لأغراض مرجعية شخصية وإعلامية.</p>\n      <h3>3. درجات التوافق</h3>\n      <p>النتائج هي مؤشرات مرجعية يتم حسابها وفقًا لمعايير الخدمة الخاصة ولا تضمن نتائج العلاقة أو تتنبأ بها.</p>\n      <h3>4. حقوق الطبع والنشر</h3>\n      <p>ينتمي تصميم الموقع وصياغته وهيكل الخدمة والمحتوى الأصلي إلى MBTI MATCH ما لم ينص على خلاف ذلك.</p>\n      <h3>5. التغييرات في الخدمة</h3>\n      <p>قد يتم تغيير الميزات أو المحتوى أو إيقافه عند الضرورة لتشغيل الخدمة.</p>\n    ",
     tags: {
       관계: "العلاقة",
       실행: "التنفيذ",
@@ -3243,11 +3387,16 @@ if (!translations[currentLanguage]) {
 
 function t(key) {
 
-  const language = translations[currentLanguage] || translations.ko;
+  const value =
+    translations[currentLanguage]?.[key];
 
-  return language[key] !== undefined
-    ? language[key]
-    : translations.ko[key] || key;
+  if (value === undefined) {
+    throw new Error(
+      `Missing translation for ${currentLanguage}.${key}`
+    );
+  }
+
+  return value;
 
 }
 
@@ -3264,7 +3413,9 @@ function translateTag(tag) {
     return language.tags[tag];
   }
 
-  return translations.ko.tags[tag] || tag;
+  throw new Error(
+    `Missing translated tag for ${currentLanguage}.${tag}`
+  );
 
 }
 
@@ -3573,6 +3724,28 @@ function updateStaticText() {
     "method-description-3"
   ).textContent = t("method3");
 
+  document.querySelectorAll(
+    ".method-detail"
+  ).forEach((element, index) => {
+    element.textContent =
+      t(`methodDetail${index + 1}`);
+  });
+
+  document.querySelectorAll(
+    ".method-weight"
+  ).forEach((element, index) => {
+    const points = [40, 30, 30][index];
+    const scoreUnit =
+      languageConfig[currentLanguage].scoreUnit;
+    const separator =
+      ["ko", "ja", "zh-CN", "zh-TW"].includes(currentLanguage)
+        ? ""
+        : " ";
+
+    element.textContent =
+      `${points}${separator}${scoreUnit}`;
+  });
+
 
   document.getElementById(
     "about-disclaimer-title"
@@ -3684,6 +3857,11 @@ function updateStaticText() {
       getPolicyLabel("terms");
   });
 
+  modalClose.setAttribute(
+    "aria-label",
+    t("modalClose")
+  );
+
   populateMbtiSelects();
 
 }
@@ -3789,10 +3967,16 @@ function getPolicyLabel(type) {
 
   };
 
-  return (
-    labels[currentLanguage] ||
-    labels.ko
-  )[type];
+  const label =
+    labels[currentLanguage]?.[type];
+
+  if (!label) {
+    throw new Error(
+      `Missing policy label for ${currentLanguage}.${type}`
+    );
+  }
+
+  return label;
 
 }
 
@@ -4541,10 +4725,16 @@ function getAlertMessage() {
 
   };
 
-  return (
-    messages[currentLanguage] ||
-    messages.ko
-  );
+  const message =
+    messages[currentLanguage];
+
+  if (!message) {
+    throw new Error(
+      `Missing validation message for ${currentLanguage}`
+    );
+  }
+
+  return message;
 
 }
 
@@ -4587,64 +4777,9 @@ brandLink.addEventListener(
 
 function getCalculationContent() {
 
-  const content = {
 
-    ko: `
-      <p class="modal-eyebrow">HOW IT IS CALCULATED</p>
-      <h2>궁합 점수는<br>어떻게 계산하나요?</h2>
-      <p>MBTI MATCH의 궁합 점수는 두 사람의 MBTI 네 가지 선호 지표와 관계에서 참고할 수 있는 몇 가지 성향을 바탕으로 만든 자체적인 참고 지표입니다.</p>
-      <h3>01. 성향 조화 — 40점</h3>
-      <p>E/I, S/N, T/F, J/P 네 가지 선호 지표를 각각 비교합니다. 같은 선호와 다른 선호를 구분해 기본적인 성향 차이를 살펴봅니다.</p>
-      <h3>02. 관계 조율 — 30점</h3>
-      <p>소통 방식, 감정 표현, 생활 리듬, 의사결정 네 가지 영역을 살펴봅니다.</p>
-      <h3>03. 관계 케미 — 30점</h3>
-      <p>두 사람에게 공통적으로 나타나는 성향과 서로 다른 성향이 만들어낼 수 있는 보완 가능성을 함께 살펴봅니다.</p>
-      <p>점수는 두 사람의 성향을 살펴보기 위한 하나의 참고값이며 관계의 성공 여부를 의미하지 않습니다.</p>
-    `,
 
-    en: `
-      <p class="modal-eyebrow">HOW IT IS CALCULATED</p>
-      <h2>How is the compatibility<br>score calculated?</h2>
-      <p>The MBTI MATCH score is a reference indicator based on four MBTI preference dimensions and several relationship-related characteristics.</p>
-      <h3>01. Preference Harmony — 40 pts</h3>
-      <p>We compare E/I, S/N, T/F and J/P to explore basic preference differences.</p>
-      <h3>02. Relationship Coordination — 30 pts</h3>
-      <p>We examine communication, emotional expression, daily rhythm and decision-making.</p>
-      <h3>03. Relationship Chemistry — 30 pts</h3>
-      <p>We consider shared tendencies and the possibility of complementing each other through different tendencies.</p>
-      <p>The score is a reference value for exploring preferences, not a prediction of relationship success.</p>
-    `,
-
-    ja: `
-      <p class="modal-eyebrow">HOW IT IS CALCULATED</p>
-      <h2>相性スコアは<br>どう計算されますか？</h2>
-      <p>MBTI MATCHのスコアは、4つのMBTI指標と関係で参考にできる特徴をもとに作った独自の参考指標です。</p>
-      <h3>01. 性向の調和 — 40点</h3>
-      <p>E/I、S/N、T/F、J/Pを比較して基本的な違いを見ます。</p>
-      <h3>02. 関係の調整 — 30点</h3>
-      <p>コミュニケーション、感情表現、生活リズム、意思決定を見ます。</p>
-      <h3>03. 関係のケミストリー — 30点</h3>
-      <p>共通する傾向と異なる傾向から生まれる補完の可能性を見ます。</p>
-      <p>スコアは関係の成功を予測するものではなく、二人の傾向を見るための参考値です。</p>
-    `,
-
-    "zh-CN": `
-      <p class="modal-eyebrow">HOW IT IS CALCULATED</p>
-      <h2>匹配分数<br>是如何计算的？</h2>
-      <p>MBTI MATCH分数是根据四个MBTI偏好指标以及关系中的相关倾向制作的参考指标。</p>
-      <h3>01. 性格协调 — 40分</h3>
-      <p>比较E/I、S/N、T/F、J/P，观察基本性格差异。</p>
-      <h3>02. 关系协调 — 30分</h3>
-      <p>观察沟通方式、情感表达、生活节奏和决策方式。</p>
-      <h3>03. 关系默契 — 30分</h3>
-      <p>同时观察共同倾向和不同倾向可能形成的互补性。</p>
-      <p>该分数只是了解两人倾向的参考值，并不是对关系成功与否的预测。</p>
-    `
-
-  };
-
-  return content[currentLanguage] ||
-    content.en;
+  return t("modalCalculation");
 
 }
 
@@ -4655,114 +4790,18 @@ function getCalculationContent() {
 
 function getMbtiContent() {
 
-  const content = {
 
-    ko: `
-      <p class="modal-eyebrow">ABOUT MBTI</p>
-      <h2>MBTI란 무엇인가요?</h2>
-      <p>MBTI는 사람들이 정보를 받아들이고 판단하며 생활하는 방식에서 나타나는 선호를 이해하기 위한 성격 유형 도구입니다.</p>
-      <p>네 가지 선호 지표의 조합으로 16가지 유형을 구성합니다.</p>
-      <h3>E / I — 에너지 방향</h3>
-      <p>E와 I는 에너지를 사용하는 방식과 외부 세계와 상호작용하는 선호를 살펴봅니다.</p>
-      <h3>S / N — 정보 인식</h3>
-      <p>S와 N은 정보를 받아들이고 바라보는 방식의 선호를 살펴봅니다.</p>
-      <h3>T / F — 판단 기준</h3>
-      <p>T와 F는 결정을 내릴 때 고려하는 기준과 관점을 살펴봅니다.</p>
-      <h3>J / P — 생활 방식</h3>
-      <p>J와 P는 외부 환경에 대응하고 생활을 구성하는 방식의 선호를 살펴봅니다.</p>
-      <h3>MBTI를 관계에 사용할 때</h3>
-      <p>MBTI 유형은 사람을 완전히 설명하는 고정된 규칙이 아닙니다. 같은 유형 안에서도 사람마다 경험과 가치관이 다를 수 있습니다.</p>
-    `,
 
-    en: `
-      <p class="modal-eyebrow">ABOUT MBTI</p>
-      <h2>What is MBTI?</h2>
-      <p>MBTI is a personality type tool used to understand preferences in how people take in information, make judgments and approach life.</p>
-      <p>Four preference dimensions combine to form 16 types.</p>
-      <h3>E / I — Energy Direction</h3>
-      <p>E and I describe preferences related to energy and interaction with the outside world.</p>
-      <h3>S / N — Information</h3>
-      <p>S and N describe preferences in how information is noticed and interpreted.</p>
-      <h3>T / F — Decision Criteria</h3>
-      <p>T and F describe preferences in the criteria people consider when making decisions.</p>
-      <h3>J / P — Lifestyle</h3>
-      <p>J and P describe preferences in how people organize and respond to their external environment.</p>
-      <h3>Using MBTI in relationships</h3>
-      <p>MBTI is not a fixed rule that completely describes a person. People of the same type can have different experiences and values.</p>
-    `,
-
-    ja: `
-      <p class="modal-eyebrow">ABOUT MBTI</p>
-      <h2>MBTIとは？</h2>
-      <p>MBTIは情報の受け取り方、判断、生活の仕方に表れる好みを理解するための性格タイプツールです。</p>
-      <p>4つの指標の組み合わせから16タイプが構成されます。</p>
-      <h3>E / I — エネルギーの方向</h3>
-      <p>EとIはエネルギーの使い方や外界との関わり方の好みを見ます。</p>
-      <h3>S / N — 情報の受け取り方</h3>
-      <p>SとNは情報を受け取り捉える方法の好みを見ます。</p>
-      <h3>T / F — 判断基準</h3>
-      <p>TとFは意思決定で重視する基準や視点を見ます。</p>
-      <h3>J / P — 生活スタイル</h3>
-      <p>JとPは外部環境への対応や生活の組み立て方の好みを見ます。</p>
-      <h3>関係でMBTIを使うとき</h3>
-      <p>MBTIは人を完全に説明する固定的なルールではありません。同じタイプでも経験や価値観は異なります。</p>
-    `
-
-  };
-
-  return content[currentLanguage] ||
-    content.en;
+  return t("modalMbti");
 
 }
 
 
 function getNoticeContent() {
 
-  const content = {
 
-    ko: `
-      <p class="modal-eyebrow">A NOTE ABOUT COMPATIBILITY</p>
-      <h2>MBTI 궁합에서<br>알아둘 점</h2>
-      <h3>차이가 반드시 나쁜 것은 아닙니다.</h3>
-      <p>서로 다른 성향은 관계에서 불편함을 만들 수도 있지만, 서로에게 없는 관점이나 강점을 보완하는 계기가 될 수도 있습니다.</p>
-      <h3>같다고 반드시 잘 맞는 것도 아닙니다.</h3>
-      <p>비슷한 성향은 서로를 이해하기 쉽게 만들 수 있지만 특정 상황에서는 비슷한 한계를 경험할 수도 있습니다.</p>
-      <h3>점수보다 중요한 것은 이해와 조율입니다.</h3>
-      <p>MBTI MATCH의 점수는 관계의 성공 여부를 판단하는 기준이 아닙니다.</p>
-      <h3>개인차가 존재합니다.</h3>
-      <p>같은 MBTI 유형이라도 성장 환경과 경험, 가치관과 관계 방식은 다를 수 있습니다.</p>
-    `,
 
-    en: `
-      <p class="modal-eyebrow">A NOTE ABOUT COMPATIBILITY</p>
-      <h2>Things to know about<br>MBTI compatibility</h2>
-      <h3>Differences are not necessarily bad.</h3>
-      <p>Different preferences can create friction, but they can also introduce perspectives and strengths that complement each other.</p>
-      <h3>Being similar does not guarantee compatibility.</h3>
-      <p>Similar preferences can make understanding easier, but people may also share similar limitations in certain situations.</p>
-      <h3>Understanding matters more than the score.</h3>
-      <p>The MBTI MATCH score is not a measure of relationship success.</p>
-      <h3>Individual differences exist.</h3>
-      <p>Even people with the same MBTI type can have different experiences, values and relationship styles.</p>
-    `,
-
-    ja: `
-      <p class="modal-eyebrow">A NOTE ABOUT COMPATIBILITY</p>
-      <h2>MBTI相性で<br>知っておきたいこと</h2>
-      <h3>違いが必ず悪いわけではありません。</h3>
-      <p>異なる性向は不便さを生むこともありますが、お互いにない視点や強みを補うきっかけにもなります。</p>
-      <h3>同じだから必ず合うわけでもありません。</h3>
-      <p>似た性向は理解しやすくしますが、特定の状況では似た弱点を経験することもあります。</p>
-      <h3>スコアより理解と調整が大切です。</h3>
-      <p>MBTI MATCHのスコアは関係の成功を判断する基準ではありません。</p>
-      <h3>個人差があります。</h3>
-      <p>同じタイプでも経験、価値観、関係の築き方は異なる場合があります。</p>
-    `
-
-  };
-
-  return content[currentLanguage] ||
-    content.en;
+  return t("modalNotice");
 
 }
 
@@ -4799,63 +4838,15 @@ function getTypesContent() {
   });
 
 
-  const headings = {
-
-    ko: "16가지 MBTI 유형",
-    en: "16 MBTI Personality Types",
-    ja: "16のMBTIタイプ",
-    "zh-CN": "16种MBTI类型",
-    "zh-TW": "16種MBTI類型",
-    es: "16 tipos de MBTI",
-    fr: "16 types MBTI",
-    de: "16 MBTI-Typen",
-    "pt-BR": "16 tipos de MBTI",
-    hi: "16 MBTI प्रकार",
-    id: "16 Tipe MBTI",
-    vi: "16 loại MBTI",
-    tr: "16 MBTI Tipi",
-    it: "16 tipi MBTI",
-    ru: "16 типов MBTI",
-    nl: "16 MBTI-types",
-    pl: "16 typów MBTI",
-    ar: "الأنواع الـ16 من MBTI"
-
-  };
-
-
-  const descriptions = {
-
-    ko: "각 MBTI 유형에서 참고할 수 있는 주요 성향을 간단하게 정리한 것입니다.",
-    en: "A brief overview of characteristics that may be associated with each MBTI type.",
-    ja: "各MBTIタイプで参考にできる主な傾向を簡単にまとめています。",
-    "zh-CN": "简要整理各MBTI类型中可以参考的主要倾向。",
-    "zh-TW": "簡要整理各MBTI類型中可以參考的主要傾向。",
-    es: "Un breve resumen de características asociadas a cada tipo MBTI.",
-    fr: "Un bref aperçu des caractéristiques associées à chaque type MBTI.",
-    de: "Eine kurze Übersicht über mögliche Merkmale jedes MBTI-Typs.",
-    "pt-BR": "Uma breve visão das características associadas a cada tipo MBTI.",
-    hi: "प्रत्येक MBTI प्रकार से जुड़ी प्रमुख विशेषताओं का संक्षिप्त परिचय।",
-    id: "Ringkasan singkat karakteristik yang dapat dikaitkan dengan setiap tipe MBTI.",
-    vi: "Tổng quan ngắn về những đặc điểm có thể liên quan đến từng loại MBTI.",
-    tr: "Her MBTI tipiyle ilişkilendirilebilecek özelliklerin kısa özeti.",
-    it: "Una breve panoramica delle caratteristiche associate a ciascun tipo MBTI.",
-    ru: "Краткий обзор характеристик, связанных с каждым типом MBTI.",
-    nl: "Een kort overzicht van kenmerken die bij elk MBTI-type kunnen horen.",
-    pl: "Krótki przegląd cech związanych z każdym typem MBTI.",
-    ar: "نظرة مختصرة على السمات المرتبطة بكل نوع من أنواع MBTI."
-
-  };
-
-
   return `
     <p class="modal-eyebrow">16 PERSONALITY TYPES</p>
 
     <h2>
-      ${headings[currentLanguage] || headings.en}
+      ${t("typesTitle")}
     </h2>
 
     <p>
-      ${descriptions[currentLanguage] || descriptions.en}
+      ${t("typesDescription")}
     </p>
 
     <div class="modal-type-grid">
@@ -4872,108 +4863,18 @@ function getTypesContent() {
 
 function getPrivacyContent() {
 
-  const content = {
 
-    ko: `
-      <p class="modal-eyebrow">PRIVACY POLICY</p>
-      <h2>개인정보처리방침</h2>
-      <h3>1. 개인정보 수집</h3>
-      <p>MBTI MATCH는 서비스 이용 과정에서 불필요한 개인정보를 직접 수집하지 않는 것을 원칙으로 합니다.</p>
-      <h3>2. 개인정보 이용 목적</h3>
-      <p>서비스 기능을 제공하고 궁합 결과를 표시하기 위한 목적으로만 사용합니다.</p>
-      <h3>3. 쿠키 및 광고 서비스</h3>
-      <p>서비스 운영 과정에서 Google AdSense 등 광고 서비스를 이용할 수 있습니다. 광고 서비스 제공 과정에서 쿠키가 사용될 수 있습니다.</p>
-      <h3>4. 제3자 제공</h3>
-      <p>법령에 따른 경우를 제외하고 이용자의 개인정보를 임의로 제3자에게 판매하거나 제공하지 않습니다.</p>
-    `,
 
-    en: `
-      <p class="modal-eyebrow">PRIVACY POLICY</p>
-      <h2>Privacy Policy</h2>
-      <h3>1. Personal Information</h3>
-      <p>MBTI MATCH aims not to directly collect unnecessary personal information during normal use.</p>
-      <h3>2. Use of Information</h3>
-      <p>Information selected during the test is used to provide the service and display compatibility results.</p>
-      <h3>3. Cookies and Advertising</h3>
-      <p>The service may use advertising services such as Google AdSense. Cookies may be used as part of advertising services.</p>
-      <h3>4. Third-Party Sharing</h3>
-      <p>Personal information is not sold or provided to third parties except where required by law.</p>
-    `,
-
-    ja: `
-      <p class="modal-eyebrow">PRIVACY POLICY</p>
-      <h2>プライバシーポリシー</h2>
-      <h3>1. 個人情報の収集</h3>
-      <p>MBTI MATCHはサービス利用中に不要な個人情報を直接収集しないことを原則とします。</p>
-      <h3>2. 情報の利用</h3>
-      <p>選択された情報はサービス提供と相性結果の表示のために使用されます。</p>
-      <h3>3. Cookieと広告</h3>
-      <p>Google AdSenseなどの広告サービスを利用する場合があります。広告サービスの過程でCookieが使用される場合があります。</p>
-      <h3>4. 第三者提供</h3>
-      <p>法令に基づく場合を除き、個人情報を第三者へ販売または提供しません。</p>
-    `
-
-  };
-
-  return content[currentLanguage] ||
-    content.en;
+  return t("modalPrivacy");
 
 }
 
 
 function getTermsContent() {
 
-  const content = {
 
-    ko: `
-      <p class="modal-eyebrow">TERMS OF USE</p>
-      <h2>이용약관</h2>
-      <h3>1. 서비스 목적</h3>
-      <p>MBTI MATCH는 두 사람의 MBTI 성향을 바탕으로 관계에서 나타날 수 있는 특징을 살펴볼 수 있도록 참고용 콘텐츠와 궁합 계산 기능을 제공합니다.</p>
-      <h3>2. 서비스 이용</h3>
-      <p>이용자는 본 서비스를 개인적인 참고 및 정보 확인의 목적으로 이용할 수 있습니다.</p>
-      <h3>3. 궁합 점수에 관한 안내</h3>
-      <p>궁합 점수는 서비스 자체 기준에 따라 계산되는 참고용 지표이며 실제 관계의 성공 여부를 보장하거나 예측하지 않습니다.</p>
-      <h3>4. 콘텐츠 저작권</h3>
-      <p>사이트의 디자인, 문구, 서비스 구성 및 자체 제작 콘텐츠는 별도의 표시가 없는 한 MBTI MATCH에 권리가 있습니다.</p>
-      <h3>5. 서비스 변경 및 중단</h3>
-      <p>서비스 운영상 필요한 경우 일부 기능이나 콘텐츠가 변경되거나 중단될 수 있습니다.</p>
-    `,
 
-    en: `
-      <p class="modal-eyebrow">TERMS OF USE</p>
-      <h2>Terms of Use</h2>
-      <h3>1. Service Purpose</h3>
-      <p>MBTI MATCH provides reference content and a compatibility calculator based on the MBTI preferences of two people.</p>
-      <h3>2. Use of the Service</h3>
-      <p>The service may be used for personal reference and informational purposes.</p>
-      <h3>3. Compatibility Scores</h3>
-      <p>Scores are reference indicators calculated according to the service's own criteria and do not guarantee or predict relationship outcomes.</p>
-      <h3>4. Copyright</h3>
-      <p>The site's design, wording, service structure and original content belong to MBTI MATCH unless otherwise stated.</p>
-      <h3>5. Changes to the Service</h3>
-      <p>Features or content may be changed or discontinued when necessary for service operation.</p>
-    `,
-
-    ja: `
-      <p class="modal-eyebrow">TERMS OF USE</p>
-      <h2>利用規約</h2>
-      <h3>1. サービス目的</h3>
-      <p>MBTI MATCHは二人のMBTI傾向をもとに関係の特徴を確認できる参考コンテンツと相性計算機能を提供します。</p>
-      <h3>2. サービス利用</h3>
-      <p>個人的な参考や情報確認の目的で利用できます。</p>
-      <h3>3. 相性スコア</h3>
-      <p>スコアはサービス独自の基準による参考指標であり、関係の結果を保証または予測するものではありません。</p>
-      <h3>4. 著作権</h3>
-      <p>サイトのデザイン、文章、サービス構成、オリジナルコンテンツは別途記載がない限りMBTI MATCHに帰属します。</p>
-      <h3>5. サービス変更</h3>
-      <p>サービス運営上必要な場合、機能やコンテンツが変更または停止される場合があります。</p>
-    `
-
-  };
-
-  return content[currentLanguage] ||
-    content.en;
+  return t("modalTerms");
 
 }
 
