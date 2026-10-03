@@ -391,6 +391,8 @@ const translations = {
     navMbti: "MBTI란?",
     navTypes: "16가지 유형",
     navNotice: "알아둘 점",
+    navLabel: "주요 정보",
+    languageLabel: "언어 선택",
 
     heroTitle: "우리 둘은<br>어떻게 맞을까?",
     heroDescription: "두 사람의 MBTI를 바탕으로<br>서로의 성향과 관계에서 나타날 수 있는 차이를 살펴보세요.",
@@ -520,6 +522,8 @@ const translations = {
     navMbti: "What Is MBTI?",
     navTypes: "16 Types",
     navNotice: "Things to Know",
+    navLabel: "Main navigation",
+    languageLabel: "Select language",
 
     heroTitle: "How well<br>do we match?",
     heroDescription: "Explore how your MBTI preferences may<br>shape similarities and differences in your relationship.",
@@ -589,6 +593,8 @@ const translations = {
     navMbti: "MBTIとは？",
     navTypes: "16タイプ",
     navNotice: "知っておきたいこと",
+    navLabel: "メインナビゲーション",
+    languageLabel: "言語を選択",
 
     heroTitle: "私たちは<br>どれくらい合う？",
     heroDescription: "二人のMBTIをもとに、<br>関係に表れやすい共通点や違いを見てみましょう。",
@@ -658,6 +664,8 @@ const translations = {
     navMbti: "什么是MBTI？",
     navTypes: "16种类型",
     navNotice: "注意事项",
+    navLabel: "主导航",
+    languageLabel: "选择语言",
 
     heroTitle: "我们两个<br>合得来吗？",
     heroDescription: "根据两人的MBTI，<br>了解关系中可能出现的相似点与差异。",
@@ -727,6 +735,8 @@ const translations = {
     navMbti: "什麼是MBTI？",
     navTypes: "16種人格類型",
     navNotice: "注意事項",
+    navLabel: "主導覽",
+    languageLabel: "選擇語言",
 
     heroTitle: "我們兩個<br>合得來嗎？",
     heroDescription: "根據兩人的MBTI，<br>了解關係中可能出現的相似點與差異。",
@@ -796,6 +806,8 @@ const translations = {
     navMbti: "¿Qué es MBTI?",
     navTypes: "16 tipos",
     navNotice: "Lo que debes saber",
+    navLabel: "Navegación principal",
+    languageLabel: "Seleccionar idioma",
 
     heroTitle: "¿Qué tan bien<br>combinamos?",
     heroDescription: "Explora, a partir de sus MBTI,<br>las similitudes y diferencias que pueden aparecer en la relación.",
@@ -865,6 +877,8 @@ const translations = {
     navMbti: "Qu'est-ce que le MBTI ?",
     navTypes: "16 types",
     navNotice: "À savoir",
+    navLabel: "Navigation principale",
+    languageLabel: "Choisir la langue",
 
     heroTitle: "À quel point<br>sommes-nous compatibles ?",
     heroDescription: "À partir de vos MBTI, explorez<br>les similitudes et différences possibles dans votre relation.",
@@ -934,6 +948,8 @@ const translations = {
     navMbti: "Was ist MBTI?",
     navTypes: "16 Typen",
     navNotice: "Wissenswertes",
+    navLabel: "Hauptnavigation",
+    languageLabel: "Sprache auswählen",
 
     heroTitle: "Wie gut<br>passen wir zusammen?",
     heroDescription: "Entdecke anhand eurer MBTI-Typen<br>mögliche Gemeinsamkeiten und Unterschiede in eurer Beziehung.",
@@ -1003,6 +1019,8 @@ const translations = {
     navMbti: "O que é MBTI?",
     navTypes: "16 tipos",
     navNotice: "O que saber",
+    navLabel: "Navegação principal",
+    languageLabel: "Selecionar idioma",
 
     heroTitle: "O quanto<br>combinamos?",
     heroDescription: "Com base nos MBTI de vocês,<br>explore semelhanças e diferenças que podem aparecer na relação.",
@@ -1072,6 +1090,8 @@ const translations = {
     navMbti: "MBTI क्या है?",
     navTypes: "16 प्रकार",
     navNotice: "ध्यान देने योग्य बातें",
+    navLabel: "मुख्य नेविगेशन",
+    languageLabel: "भाषा चुनें",
 
     heroTitle: "हम दोनों<br>कितने मेल खाते हैं?",
     heroDescription: "दोनों के MBTI के आधार पर<br>रिश्ते में दिखाई देने वाली समानताओं और अंतर को देखें।",
@@ -1141,6 +1161,8 @@ const translations = {
     navMbti: "Apa itu MBTI?",
     navTypes: "16 Tipe",
     navNotice: "Hal yang Perlu Diketahui",
+    navLabel: "Navigasi utama",
+    languageLabel: "Pilih bahasa",
 
     heroTitle: "Seberapa cocok<br>kita berdua?",
     heroDescription: "Berdasarkan MBTI kalian,<br>lihat persamaan dan perbedaan yang mungkin muncul dalam hubungan.",
@@ -1210,6 +1232,8 @@ const translations = {
     navMbti: "MBTI là gì?",
     navTypes: "16 loại",
     navNotice: "Điều cần biết",
+    navLabel: "Điều hướng chính",
+    languageLabel: "Chọn ngôn ngữ",
 
     heroTitle: "Hai chúng ta<br>hợp nhau đến đâu?",
     heroDescription: "Dựa trên MBTI của hai người,<br>khám phá những điểm giống và khác nhau có thể xuất hiện trong mối quan hệ.",
@@ -1279,6 +1303,8 @@ const translations = {
     navMbti: "MBTI Nedir?",
     navTypes: "16 Tip",
     navNotice: "Bilinmesi Gerekenler",
+    navLabel: "Ana menü",
+    languageLabel: "Dil seçin",
 
     heroTitle: "Biz ikimiz<br>ne kadar uyumluyuz?",
     heroDescription: "İki kişinin MBTI tiplerine göre,<br>ilişkide ortaya çıkabilecek benzerlikleri ve farklılıkları keşfedin.",
@@ -1348,6 +1374,8 @@ const translations = {
     navMbti: "Cos'è l'MBTI?",
     navTypes: "16 tipi",
     navNotice: "Da sapere",
+    navLabel: "Navigazione principale",
+    languageLabel: "Seleziona la lingua",
 
     heroTitle: "Quanto<br>siamo compatibili?",
     heroDescription: "In base ai vostri MBTI,<br>esplora somiglianze e differenze che possono emergere nella relazione.",
@@ -1417,6 +1445,8 @@ const translations = {
     navMbti: "Что такое MBTI?",
     navTypes: "16 типов",
     navNotice: "Что важно знать",
+    navLabel: "Основная навигация",
+    languageLabel: "Выберите язык",
 
     heroTitle: "Насколько<br>мы совместимы?",
     heroDescription: "На основе ваших MBTI<br>изучите возможные сходства и различия в отношениях.",
@@ -1486,6 +1516,8 @@ const translations = {
     navMbti: "Wat is MBTI?",
     navTypes: "16 types",
     navNotice: "Goed om te weten",
+    navLabel: "Hoofdnavigatie",
+    languageLabel: "Taal selecteren",
 
     heroTitle: "Hoe goed<br>passen wij bij elkaar?",
     heroDescription: "Bekijk op basis van jullie MBTI<br>welke overeenkomsten en verschillen in de relatie kunnen ontstaan.",
@@ -1555,6 +1587,8 @@ const translations = {
     navMbti: "Czym jest MBTI?",
     navTypes: "16 typów",
     navNotice: "Warto wiedzieć",
+    navLabel: "Główna nawigacja",
+    languageLabel: "Wybierz język",
 
     heroTitle: "Jak dobrze<br>do siebie pasujemy?",
     heroDescription: "Na podstawie MBTI poznajcie<br>podobieństwa i różnice, które mogą pojawić się w relacji.",
@@ -1624,6 +1658,8 @@ const translations = {
     navMbti: "ما هو MBTI؟",
     navTypes: "الأنواع الـ16",
     navNotice: "أمور يجب معرفتها",
+    navLabel: "التنقل الرئيسي",
+    languageLabel: "اختر اللغة",
 
     heroTitle: "إلى أي مدى<br>نحن متوافقان؟",
     heroDescription: "استنادًا إلى نمطي MBTI لديكما،<br>استكشفا أوجه التشابه والاختلاف التي قد تظهر في العلاقة.",
@@ -2699,6 +2735,15 @@ function updateStaticText() {
   document.querySelectorAll("[data-i18n]").forEach(element => {
     element.textContent = t(element.dataset.i18n);
   });
+
+  document
+    .querySelector(".main-nav")
+    .setAttribute("aria-label", t("navLabel"));
+
+  languageSelector.setAttribute(
+    "aria-label",
+    t("languageLabel")
+  );
 
   document.querySelectorAll("[data-type-traits]").forEach(element => {
     renderTraits(element, element.dataset.typeTraits);
