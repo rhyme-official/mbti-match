@@ -435,6 +435,16 @@ ul {
   letter-spacing: -0.04em;
 }
 
+.method-weight {
+  display: inline-block;
+  margin: 0 0 14px;
+
+  color: var(--accent);
+
+  font-size: 10px;
+  font-weight: 800;
+}
+
 .method-item p {
   margin: 0;
 
@@ -442,6 +452,188 @@ ul {
 
   font-size: 12px;
   line-height: 1.85;
+}
+
+.method-item .method-detail {
+  margin-top: 12px;
+}
+
+
+/* ================================
+   RELATIONSHIP CONTENT
+================================ */
+
+.content-section {
+  padding: 100px 0;
+  border-top: 1px solid var(--border);
+}
+
+.content-section-inner {
+  width: min(calc(100% - 48px), 1000px);
+  margin: 0 auto;
+}
+
+.content-section-heading {
+  max-width: 720px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.content-section-label {
+  display: block;
+  margin-bottom: 16px;
+
+  color: var(--accent);
+
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 0.16em;
+}
+
+.content-section-heading h2 {
+  margin: 0;
+
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 850;
+  letter-spacing: -0.05em;
+}
+
+.content-section-heading p {
+  margin: 18px 0 0;
+
+  color: var(--text-soft);
+
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.content-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.content-card {
+  min-width: 0;
+  padding: 28px;
+
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.content-card h3 {
+  margin: 0 0 12px;
+
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.content-card h3 span {
+  margin-left: 5px;
+
+  color: var(--text-muted);
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.content-card p {
+  margin: 0;
+
+  color: var(--text-soft);
+
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+.type-library {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.type-entry {
+  min-width: 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.type-entry summary {
+  position: relative;
+  padding: 17px 42px 17px 18px;
+
+  font-size: 14px;
+  font-weight: 850;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  list-style: none;
+}
+
+.type-entry summary::-webkit-details-marker {
+  display: none;
+}
+
+.type-entry summary::after {
+  content: "+";
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  transform: translateY(-50%);
+
+  color: var(--accent);
+
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.type-entry[open] summary {
+  border-bottom: 1px solid var(--border);
+}
+
+.type-entry[open] summary::after {
+  content: "−";
+}
+
+.type-entry ul {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 17px 18px 20px;
+}
+
+.type-entry li {
+  position: relative;
+  padding-left: 13px;
+
+  color: var(--text-soft);
+
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+.type-entry li::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 0;
+
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.type-entry summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.relationship-section {
+  padding-bottom: 120px;
 }
 
 
@@ -1279,6 +1471,18 @@ html[dir="rtl"] .modal-close {
     border-top: 1px solid var(--border);
   }
 
+  .content-section {
+    padding: 75px 0;
+  }
+
+  .content-section-inner {
+    width: min(calc(100% - 40px), 1000px);
+  }
+
+  .content-card {
+    padding: 23px;
+  }
+
   .analysis-grid {
     grid-template-columns: 1fr;
   }
@@ -1415,6 +1619,56 @@ html[dir="rtl"] .modal-close {
 
   .method-item p {
     font-size: 11px;
+  }
+
+  .content-section {
+    padding: 65px 0;
+  }
+
+  .content-section-inner {
+    width: calc(100% - 32px);
+  }
+
+  .content-section-heading {
+    margin-bottom: 30px;
+  }
+
+  .content-section-heading h2 {
+    font-size: 28px;
+  }
+
+  .content-section-heading p {
+    font-size: 11px;
+  }
+
+  .content-card-grid,
+  .type-library {
+    grid-template-columns: 1fr;
+  }
+
+  .content-card {
+    padding: 21px;
+  }
+
+  .content-card h3 {
+    font-size: 14px;
+  }
+
+  .content-card p,
+  .type-entry li {
+    font-size: 10px;
+  }
+
+  .type-entry summary {
+    padding: 16px 40px 16px 16px;
+  }
+
+  .type-entry ul {
+    padding: 16px;
+  }
+
+  .relationship-section {
+    padding-bottom: 80px;
   }
 
 

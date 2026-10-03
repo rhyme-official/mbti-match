@@ -376,6 +376,38 @@ const translations = {
     method2: "소통 방식, 감정 표현, 생활 리듬, 의사결정에서 서로 어떤 차이를 보일 수 있는지 살펴봅니다.",
     method3: "비슷한 성향에서 생기는 공통점과 서로 다른 성향에서 만들어지는 보완 가능성을 함께 살펴봅니다.",
 
+    preferencesEyebrow: "선호 지표",
+    preferencesTitle: "MBTI 4가지 선호 차이",
+    preferencesDescription: "각 선호는 사람을 단정하는 기준이 아니라, 관계에서 서로 다르게 나타날 수 있는 경향을 살펴보는 관점입니다.",
+    preferenceEIName: "외향 ↔ 내향",
+    preferenceEIDescription: "외향을 선호하는 사람은 대화하며 생각을 정리하고 에너지를 얻는 경향이 있을 수 있고, 내향을 선호하는 사람은 혼자 생각할 시간을 가진 뒤 이야기하는 편일 수 있습니다. 함께 대화하는 시간과 각자 쉬는 시간을 어떻게 두는지에 차이가 나타날 수 있습니다.",
+    preferenceSNName: "감각 ↔ 직관",
+    preferenceSNDescription: "감각을 선호하는 사람은 구체적인 사실과 현재의 경험을 중심으로 이야기하는 편일 수 있고, 직관을 선호하는 사람은 가능성이나 아이디어, 앞으로의 의미를 다루는 편일 수 있습니다. 같은 대화에서도 주목하는 정보가 다를 수 있습니다.",
+    preferenceTFName: "사고 ↔ 감정",
+    preferenceTFDescription: "사고를 선호하는 사람은 의사결정이나 갈등 상황에서 논리와 일관된 기준을 우선하는 경향이 있을 수 있습니다. 감정을 선호하는 사람은 사람에게 미치는 영향이나 관계의 맥락을 중요하게 고려할 수 있으며, 서로 중요하게 보는 기준이 다를 수 있습니다.",
+    preferenceJPName: "판단 ↔ 인식",
+    preferenceJPDescription: "판단을 선호하는 사람은 계획과 일정이 정해져 있을 때 편안함을 느끼는 편일 수 있고, 인식을 선호하는 사람은 상황에 맞춰 선택지를 열어두는 편일 수 있습니다. 생활 방식과 일정 관리에서 서로 다른 선호가 나타날 수 있습니다.",
+
+    typesEyebrow: "16가지 MBTI 유형",
+    typesTitle: "16가지 MBTI 유형",
+    typesDescription: "유형을 펼쳐 각 유형의 성향을 살펴보세요. 아래 문장은 개인을 모두 설명하거나 규정하기보다, 나타날 수 있는 선호의 경향을 소개합니다.",
+
+    relationshipEyebrow: "관계의 관점",
+    relationshipTitle: "관계에서 나타날 수 있는 MBTI 차이",
+    relationshipDescription: "선호의 차이는 관계를 단정하는 답이 아니라, 서로의 경험을 물어보고 이해하는 출발점이 될 수 있습니다.",
+    relationshipConversationTitle: "대화 방식의 차이",
+    relationshipConversationDescription: "한 사람은 대화를 이어가며 생각을 정리할 수 있고, 다른 사람은 혼자 생각한 뒤 이야기하는 편일 수 있습니다. 대화의 속도나 잠시 생각할 시간이 필요한 정도가 다를 수 있습니다.",
+    relationshipEmotionTitle: "감정 표현의 차이",
+    relationshipEmotionDescription: "감정을 말이나 표정으로 표현하는 방식과 빈도는 사람마다 다를 수 있습니다. 표현이 적다고 해서 감정이 적다고 단정하기보다, 서로 편안하게 느끼는 표현 방식을 알아갈 수 있습니다.",
+    relationshipRhythmTitle: "생활 리듬의 차이",
+    relationshipRhythmDescription: "미리 계획하고 일정을 관리하는 방식, 즉흥적인 선택을 편하게 느끼는 정도에 차이가 나타날 수 있습니다. 함께 정할 일과 각자 선택할 일을 나누는 방법을 찾아볼 수 있습니다.",
+    relationshipDecisionTitle: "의사결정 방식의 차이",
+    relationshipDecisionDescription: "한 사람은 논리나 일관된 기준을 우선할 수 있고, 다른 사람은 감정과 관계에 미치는 영향을 더 고려할 수 있습니다. 두 관점을 함께 놓고 결정하는 방식도 가능합니다.",
+    relationshipCommonTitle: "비슷한 성향에서 오는 공통점",
+    relationshipCommonDescription: "비슷한 선호를 공유하면 익숙한 대화 방식이나 생활 리듬을 편안하게 느끼고, 서로를 이해하기 쉬울 수 있습니다. 다만 같은 선호라도 개인의 경험과 필요는 다를 수 있습니다.",
+    relationshipComplementTitle: "다른 성향에서 오는 보완 가능성",
+    relationshipComplementDescription: "서로 다른 선호는 익숙하지 않은 관점이나 새로운 선택지를 제공할 수 있습니다. 차이가 자동으로 장점이 되는 것은 아니지만, 서로의 방식을 알아가며 보완점을 발견할 가능성이 있습니다.",
+
     reference: "참고 안내",
     aboutDisclaimer: "이 궁합 점수는 MBTI 성향을 바탕으로 두 사람의 관계 특성을 참고하기 위해 만든 MBTI MATCH 자체 지표입니다. MBTI만으로 실제 관계의 성공 여부나 두 사람의 궁합을 예측할 수는 없습니다.",
 
@@ -1759,8 +1791,8 @@ const localizedTraits = {
 
 
 /* Fallback:
-   For languages without a dedicated full trait table,
-   use English localized traits rather than leaving Korean text.
+   Korean uses the original Korean traits; other languages without
+   a dedicated table use English localized traits.
 */
 
 const traitFallback = localizedTraits.en;
@@ -1834,6 +1866,10 @@ function translateTag(tag) {
 
 
 function getLocalizedTraits(type) {
+
+  if (currentLanguage === "ko") {
+    return mbtiData[type].traits;
+  }
 
   if (
     localizedTraits[currentLanguage] &&
@@ -2043,6 +2079,15 @@ function updateMetaTags() {
 ========================================================= */
 
 function updateStaticText() {
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    element.textContent = t(element.dataset.i18n);
+  });
+
+  document.querySelectorAll("[data-type-traits]").forEach(element => {
+    renderTraits(element, element.dataset.typeTraits);
+  });
+
 
   document.getElementById(
     "header-info-button"
@@ -3409,8 +3454,6 @@ function getPrivacyContent() {
       <p>서비스 운영 과정에서 Google AdSense 등 광고 서비스를 이용할 수 있습니다. 광고 서비스 제공 과정에서 쿠키가 사용될 수 있습니다.</p>
       <h3>4. 제3자 제공</h3>
       <p>법령에 따른 경우를 제외하고 이용자의 개인정보를 임의로 제3자에게 판매하거나 제공하지 않습니다.</p>
-      <h3>5. 문의</h3>
-      <p><strong>rhymeofficial@naver.com</strong></p>
     `,
 
     en: `
@@ -3424,8 +3467,6 @@ function getPrivacyContent() {
       <p>The service may use advertising services such as Google AdSense. Cookies may be used as part of advertising services.</p>
       <h3>4. Third-Party Sharing</h3>
       <p>Personal information is not sold or provided to third parties except where required by law.</p>
-      <h3>5. Contact</h3>
-      <p><strong>rhymeofficial@naver.com</strong></p>
     `,
 
     ja: `
@@ -3439,8 +3480,6 @@ function getPrivacyContent() {
       <p>Google AdSenseなどの広告サービスを利用する場合があります。広告サービスの過程でCookieが使用される場合があります。</p>
       <h3>4. 第三者提供</h3>
       <p>法令に基づく場合を除き、個人情報を第三者へ販売または提供しません。</p>
-      <h3>5. お問い合わせ</h3>
-      <p><strong>rhymeofficial@naver.com</strong></p>
     `
 
   };
@@ -3468,8 +3507,6 @@ function getTermsContent() {
       <p>사이트의 디자인, 문구, 서비스 구성 및 자체 제작 콘텐츠는 별도의 표시가 없는 한 MBTI MATCH에 권리가 있습니다.</p>
       <h3>5. 서비스 변경 및 중단</h3>
       <p>서비스 운영상 필요한 경우 일부 기능이나 콘텐츠가 변경되거나 중단될 수 있습니다.</p>
-      <h3>문의</h3>
-      <p><strong>rhymeofficial@naver.com</strong></p>
     `,
 
     en: `
@@ -3485,8 +3522,6 @@ function getTermsContent() {
       <p>The site's design, wording, service structure and original content belong to MBTI MATCH unless otherwise stated.</p>
       <h3>5. Changes to the Service</h3>
       <p>Features or content may be changed or discontinued when necessary for service operation.</p>
-      <h3>Contact</h3>
-      <p><strong>rhymeofficial@naver.com</strong></p>
     `,
 
     ja: `
@@ -3502,8 +3537,6 @@ function getTermsContent() {
       <p>サイトのデザイン、文章、サービス構成、オリジナルコンテンツは別途記載がない限りMBTI MATCHに帰属します。</p>
       <h3>5. サービス変更</h3>
       <p>サービス運営上必要な場合、機能やコンテンツが変更または停止される場合があります。</p>
-      <h3>お問い合わせ</h3>
-      <p><strong>rhymeofficial@naver.com</strong></p>
     `
 
   };
@@ -3521,9 +3554,7 @@ function getContactContent() {
     ko: `
       <p class="modal-eyebrow">CONTACT</p>
       <h2>문의하기</h2>
-      <p>MBTI MATCH 이용 중 궁금한 점이나 오류를 발견하셨다면 아래 이메일로 문의해주세요.</p>
-      <h3>이메일</h3>
-      <p><strong><a href="mailto:rhymeofficial@naver.com" style="text-decoration: underline;">rhymeofficial@naver.com</a></strong></p>
+      <p>MBTI MATCH 이용 중 오류를 발견하셨다면 아래 내용을 확인해 주세요.</p>
       <h3>오류를 문의할 때</h3>
       <p>사용 중인 기기와 브라우저, 문제가 발생한 화면이나 상황을 함께 알려주시면 확인하는 데 도움이 됩니다.</p>
     `,
@@ -3531,9 +3562,7 @@ function getContactContent() {
     en: `
       <p class="modal-eyebrow">CONTACT</p>
       <h2>Contact</h2>
-      <p>If you have questions or find an error while using MBTI MATCH, please contact us by email.</p>
-      <h3>Email</h3>
-      <p><strong><a href="mailto:rhymeofficial@naver.com" style="text-decoration: underline;">rhymeofficial@naver.com</a></strong></p>
+      <p>If you find an error while using MBTI MATCH, the details below may help identify it.</p>
       <h3>Reporting an Error</h3>
       <p>Please include your device, browser and the screen or situation where the problem occurred.</p>
     `,
@@ -3541,9 +3570,7 @@ function getContactContent() {
     ja: `
       <p class="modal-eyebrow">CONTACT</p>
       <h2>お問い合わせ</h2>
-      <p>MBTI MATCHについての質問やエラーを発見した場合は、以下のメールまでご連絡ください。</p>
-      <h3>メール</h3>
-      <p><strong><a href="mailto:rhymeofficial@naver.com" style="text-decoration: underline;">rhymeofficial@naver.com</a></strong></p>
+      <p>MBTI MATCHの利用中にエラーを見つけた場合は、以下の情報が確認に役立ちます。</p>
       <h3>エラーについて</h3>
       <p>使用している端末やブラウザ、問題が発生した画面や状況を記載していただくと確認に役立ちます。</p>
     `
