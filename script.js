@@ -4627,26 +4627,7 @@ function renderDeepAnalysis(typeA, typeB) {
     document.getElementById("deep-analysis-section");
 
   const pairKey =
-    typeA === "ENFP"
-      ? `ENFP_${typeB}`
-      : typeB === "ENFP"
-        ? `ENFP_${typeA}`
-        : "";
-
-  const overview =
-    deepRelationshipContent[currentLanguage]?.[pairKey];
-
-  if (!overview) {
-    section.classList.add("hidden");
-    document.getElementById(
-      "analysis-section-number"
-    ).textContent = "03";
-    document.getElementById("common-title").textContent = t("common");
-    document.getElementById("difference-title").textContent = t("difference");
-    document.getElementById("coordination-title").textContent =
-      t("coordinationTitle");
-    return;
-  }
+    [typeA, typeB].sort().join("_");
 
   const labels =
     deepAnalysisLabels[currentLanguage];
@@ -4676,53 +4657,142 @@ function renderDeepAnalysis(typeA, typeB) {
       axis => first.axes[axis] !== second.axes[axis]
     );
 
-  const sharedAxisText = axis =>
-    t(`sharedAxis${axis}`).replace(
-      "{preference}",
-      translatePreference(axis, first.axes[axis])
+  const analysis =
+    buildRelationshipAnalysis(typeA, typeB);
+
+  const tagInteraction = relevantTags => {
+    const sharedTags =
+      relevantTags.filter(
+        tag => first.tags.includes(tag) && second.tags.includes(tag)
+      );
+
+    const distinctTags =
+      relevantTags.filter(
+        tag => first.tags.includes(tag) !== second.tags.includes(tag)
+      );
+
+    if (distinctTags.length > 0) {
+      return t("differentTagsInsight").replace(
+        "{tags}",
+        distinctTags.slice(0, 3).map(translateTag).join("·")
+      );
+    }
+
+    if (sharedTags.length > 0) {
+      return t(sharedTagAnalysisKeys[sharedTags[0]]);
+    }
+
+    return analysis.commonPoints[0];
+  };
+
+  const overview =
+    deepRelationshipContent[currentLanguage]?.[pairKey] ||
+    [
+      analysis.commonPoints[0],
+      analysis.differencePoints[0],
+      analysis.coordinationPoints[0],
+      tagInteraction(Object.keys(sharedTagAnalysisKeys))
+    ]
+      .filter(Boolean)
+      .join(" ");
+
+  if (!overview) {
+    throw new Error(
+      `Unable to build deep analysis overview for ${currentLanguage}.${pairKey}`
     );
+  }
+
+  const axisObservation = axis =>
+    sharedAxes.includes(axis)
+      ? t(`sharedAxis${axis}`).replace(
+        "{preference}",
+        translatePreference(axis, first.axes[axis])
+      )
+      : t(`differentAxis${axis}`);
 
   const conversation =
-    sharedAxes.includes("EI")
-      ? `${sharedAxisText("EI")} ${t("coordinationPoint2")}`
-      : t("differentAxisEI");
+    [
+      axisObservation("EI"),
+      axisObservation("SN"),
+      tagInteraction(["아이디어", "관계", "논리", "실행"]),
+      t(
+        differentAxes.includes("EI")
+          ? "coordinationAxisEI"
+          : differentAxes.includes("SN")
+            ? "coordinationAxisSN"
+            : differentAxes.length > 0
+              ? "coordinationPoint2"
+              : "coordinationShared"
+      )
+    ].join(" ");
+
+  const emotionAxisObservation =
+    axisObservation("TF");
+
+  const emotionTagInteraction =
+    tagInteraction(["배려", "관계", "논리", "실행"]);
+
+  const emotionContext =
+    analysis.differencePoints.find(
+      point =>
+        point !== emotionAxisObservation &&
+        point !== emotionTagInteraction
+    ) || t("coordinationAxisTF");
 
   const emotions =
-    sharedAxes.includes("TF")
-      ? t("sharedTagCare")
-      : t("differentAxisTF");
+    [
+      emotionAxisObservation,
+      emotionTagInteraction,
+      emotionContext
+    ].join(" ");
 
   let conflict;
 
   if (differentAxes.length === 0) {
     conflict =
-      `${t("coordinationShared")} ${t("coordinationPoint1")}`;
+      [
+        t("sharedDifferentAxes"),
+        tagInteraction(["논리", "구조", "유연성", "실행"]),
+        t("coordinationShared")
+      ].join(" ");
   } else {
     const conflictAxis =
       differentAxes.includes("TF")
         ? "TF"
-        : differentAxes[0];
+        : differentAxes.includes("EI")
+          ? "EI"
+          : differentAxes.includes("SN")
+            ? "SN"
+            : "JP";
 
     conflict =
-      `${t(`differentAxis${conflictAxis}`)} ${t(`coordinationAxis${conflictAxis}`)}`;
+      [
+        axisObservation(conflictAxis),
+        tagInteraction(["논리", "구조", "유연성", "실행"]),
+        t(`coordinationAxis${conflictAxis}`)
+      ].join(" ");
   }
 
   const lifestyleParts = [
-    sharedAxes.includes("JP")
-      ? sharedAxisText("JP")
-      : t("differentAxisJP")
+    axisObservation("JP"),
+    axisObservation("SN"),
+    tagInteraction(["구조", "유연성", "현실", "실행"])
   ];
 
-  if (differentAxes.includes("SN")) {
-    lifestyleParts.push(t("differentAxisSN"));
-  }
+  const lifestyleCoordinationAxis =
+    differentAxes.includes("JP")
+      ? "JP"
+      : differentAxes.includes("SN")
+        ? "SN"
+        : differentAxes.includes("EI")
+          ? "EI"
+          : "";
 
-  if (differentAxes.includes("JP")) {
-    lifestyleParts.push(t("coordinationAxisJP"));
-  }
-
-  const analysis =
-    buildRelationshipAnalysis(typeA, typeB);
+  lifestyleParts.push(
+    lifestyleCoordinationAxis
+      ? t(`coordinationAxis${lifestyleCoordinationAxis}`)
+      : t("coordinationShared")
+  );
 
   const strengthPoints =
     [...analysis.commonPoints];
@@ -4751,7 +4821,11 @@ function renderDeepAnalysis(typeA, typeB) {
     [...analysis.differencePoints];
 
   if (cautionPoints.length < 2) {
-    cautionPoints.push(t("coordinationShared"));
+    cautionPoints.push(
+      differentAxes.length > 0
+        ? t(`coordinationAxis${differentAxes[0]}`)
+        : t("coordinationShared")
+    );
   }
 
   if (cautionPoints.length < 2) {
