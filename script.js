@@ -243,13 +243,6 @@ const complementaryPairs = [
   ["관계", "실행"]
 ];
 
-const axisPreferenceNames = {
-  EI: { E: "외향", I: "내향" },
-  SN: { S: "감각", N: "직관" },
-  TF: { T: "사고", F: "감정" },
-  JP: { J: "판단", P: "인식" }
-};
-
 const complementaryAnalysisKeys = {
   "아이디어|현실": "complementaryIdeasReality",
   "논리|배려": "complementaryLogicCare",
@@ -2915,6 +2908,138 @@ Object.entries(relationshipAnalysisTranslations).forEach(
   }
 );
 
+const deepAnalysisLabels = {
+  ko: ["관계 심층 분석", "한눈에 보는 관계", "💬 대화에서는", "❤️ 감정 표현에서는", "⚡ 갈등 상황에서는", "🏠 생활 방식에서는", "🤝 이 조합의 강점", "⚠️ 조율이 필요한 차이", "💡 관계를 더 좋게 만드는 방법"],
+  en: ["A Closer Look at Your Dynamic", "Your Relationship at a Glance", "💬 In Conversation", "❤️ Expressing Emotions", "⚡ When Tensions Arise", "🏠 Everyday Life", "🤝 Strengths of This Pairing", "⚠️ Differences to Navigate", "💡 Ways to Build a Better Dynamic"],
+  ja: ["関係を深く見る", "二人の関係をひと目で", "💬 会話では", "❤️ 感情表現では", "⚡ 意見がぶつかったとき", "🏠 日々の過ごし方", "🤝 この組み合わせの強み", "⚠️ 調整したい違い", "💡 関係をよりよくする工夫"],
+  "zh-CN": ["深入了解你们的关系", "关系一览", "💬 对话时", "❤️ 表达情感时", "⚡ 出现分歧时", "🏠 日常生活中", "🤝 这组搭配的优势", "⚠️ 值得协调的差异", "💡 让相处更顺畅的方法"],
+  "zh-TW": ["深入了解你們的關係", "關係一覽", "💬 對話時", "❤️ 表達情感時", "⚡ 出現分歧時", "🏠 日常生活中", "🤝 這組搭配的優勢", "⚠️ 值得協調的差異", "💡 讓相處更順暢的方法"],
+  es: ["Una mirada más profunda a su relación", "La relación en pocas palabras", "💬 Al conversar", "❤️ Al expresar emociones", "⚡ Cuando surge un desacuerdo", "🏠 En la vida cotidiana", "🤝 Fortalezas de esta combinación", "⚠️ Diferencias que conviene coordinar", "💡 Ideas para mejorar la relación"],
+  fr: ["Mieux comprendre votre dynamique", "Votre relation en bref", "💬 Dans vos échanges", "❤️ Dans l'expression des émotions", "⚡ En cas de désaccord", "🏠 Au quotidien", "🤝 Les atouts de ce duo", "⚠️ Des différences à harmoniser", "💡 Des pistes pour mieux avancer ensemble"],
+  de: ["Eure Beziehung genauer betrachtet", "Eure Dynamik auf einen Blick", "💬 Im Gespräch", "❤️ Beim Zeigen von Gefühlen", "⚡ Bei Meinungsverschiedenheiten", "🏠 Im Alltag", "🤝 Stärken dieser Kombination", "⚠️ Unterschiede, die Abstimmung brauchen", "💡 So gestaltet ihr das Miteinander besser"],
+  "pt-BR": ["Um olhar mais profundo sobre a relação", "A relação em poucas palavras", "💬 Nas conversas", "❤️ Ao expressar emoções", "⚡ Quando surgem divergências", "🏠 No dia a dia", "🤝 Pontos fortes desta combinação", "⚠️ Diferenças que pedem alinhamento", "💡 Maneiras de melhorar a convivência"],
+  hi: ["रिश्ते की गहरी समझ", "रिश्ते की एक झलक", "💬 बातचीत में", "❤️ भावनाएँ व्यक्त करते समय", "⚡ मतभेद के समय", "🏠 रोज़मर्रा की ज़िंदगी में", "🤝 इस जोड़ी की खूबियाँ", "⚠️ तालमेल की ज़रूरत वाले अंतर", "💡 रिश्ते को बेहतर बनाने के तरीके"],
+  id: ["Memahami Dinamika Hubungan Lebih Dalam", "Gambaran Singkat Hubungan", "💬 Saat Berkomunikasi", "❤️ Saat Mengungkapkan Perasaan", "⚡ Saat Terjadi Perbedaan Pendapat", "🏠 Dalam Keseharian", "🤝 Kekuatan Kombinasi Ini", "⚠️ Perbedaan yang Perlu Diselaraskan", "💡 Cara Membangun Hubungan yang Lebih Baik"],
+  vi: ["Tìm hiểu sâu hơn về mối quan hệ", "Tổng quan về mối quan hệ", "💬 Khi trò chuyện", "❤️ Khi thể hiện cảm xúc", "⚡ Khi bất đồng", "🏠 Trong sinh hoạt hằng ngày", "🤝 Điểm mạnh của sự kết hợp này", "⚠️ Những khác biệt cần điều chỉnh", "💡 Cách cải thiện sự gắn kết"],
+  tr: ["İlişki Dinamiğine Daha Yakından Bakış", "İlişkiye Genel Bakış", "💬 Sohbet ederken", "❤️ Duyguları ifade ederken", "⚡ Fikir ayrılığı yaşandığında", "🏠 Günlük yaşamda", "🤝 Bu eşleşmenin güçlü yanları", "⚠️ Uyum gerektiren farklılıklar", "💡 İlişkiyi güçlendirecek öneriler"],
+  it: ["Uno sguardo più approfondito alla relazione", "La relazione in breve", "💬 Nella conversazione", "❤️ Nell'espressione delle emozioni", "⚡ Quando emerge un disaccordo", "🏠 Nella vita quotidiana", "🤝 I punti di forza di questa coppia", "⚠️ Differenze da armonizzare", "💡 Idee per stare meglio insieme"],
+  ru: ["Более глубокий взгляд на отношения", "Кратко о вашей динамике", "💬 В общении", "❤️ В выражении чувств", "⚡ При разногласиях", "🏠 В повседневной жизни", "🤝 Сильные стороны этой пары", "⚠️ Различия, требующие согласования", "💡 Как сделать отношения комфортнее"],
+  nl: ["Een diepere blik op jullie dynamiek", "Jullie relatie in het kort", "💬 In gesprekken", "❤️ Bij het uiten van gevoelens", "⚡ Bij meningsverschillen", "🏠 In het dagelijks leven", "🤝 Sterke punten van deze combinatie", "⚠️ Verschillen om op af te stemmen", "💡 Zo versterken jullie de band"],
+  pl: ["Bliższe spojrzenie na waszą relację", "Wasza relacja w skrócie", "💬 W rozmowie", "❤️ W wyrażaniu emocji", "⚡ Gdy pojawia się niezgoda", "🏠 W codziennym życiu", "🤝 Mocne strony tego połączenia", "⚠️ Różnice wymagające uzgodnienia", "💡 Jak budować lepszą relację"],
+  ar: ["نظرة أعمق إلى ديناميكية العلاقة", "لمحة عن علاقتكما", "💬 في الحوار", "❤️ في التعبير عن المشاعر", "⚡ عند الاختلاف", "🏠 في تفاصيل الحياة اليومية", "🤝 نقاط قوة هذا التوافق", "⚠️ اختلافات تحتاج إلى تنسيق", "💡 طرق لتعزيز العلاقة"]
+};
+
+const deepRelationshipContent = {
+  ko: {
+    ENFP_ENFP: "두 사람 모두 호기심과 표현 에너지가 높아 대화와 관심사를 함께 확장하기 쉽습니다. 아이디어가 많아질수록 실행 순서와 일상의 약속을 함께 정하면 균형을 잡는 데 도움이 됩니다.",
+    ENFP_INFP: "가치와 상상력을 공유해 서로의 관심사에 깊이 공감할 수 있습니다. 생각을 말로 풀어가는 속도와 혼자 정리하는 시간의 차이를 존중하면 가까움과 여유를 함께 지킬 수 있습니다.",
+    ENFP_ENTJ: "두 사람 모두 가능성을 발견하고 앞으로 나아가는 데 관심이 있어 함께 일을 벌이고 추진할 수 있습니다. ENFP가 관계와 사람에게 미치는 영향을 살피고 ENTJ가 방향과 실행을 챙기는 차이를 피드백과 결정에서 조율하는 것이 중요합니다.",
+    ENFP_ISTJ: "ENFP는 가능성과 의미를 먼저 보고 ISTJ는 확인된 정보와 꾸준한 실행을 중시할 수 있어, 같은 문제를 서로 다른 각도에서 보완할 여지가 있습니다. 계획의 유연성과 세부 확인의 필요를 구체적으로 맞추면 차이가 협력으로 이어질 수 있습니다."
+  },
+  en: {
+    ENFP_ENFP: "Both may bring curiosity and expressive energy, making it easy to build on ideas and share interests. When possibilities multiply, agreeing on next steps and everyday commitments can help turn enthusiasm into progress.",
+    ENFP_INFP: "Shared values and imagination can create room for deep mutual understanding. Respecting the difference between thinking out loud and needing quiet time to process can preserve both closeness and space.",
+    ENFP_ENTJ: "Both may enjoy spotting possibilities and moving toward a goal, so ideas can gain momentum quickly. Aligning ENFP's attention to people and impact with ENTJ's focus on direction and execution can make feedback and decisions feel more constructive.",
+    ENFP_ISTJ: "ENFP may start with possibilities and meaning, while ISTJ may look first for verified details and reliable follow-through; together, they can view a problem from complementary angles. Agreeing on how much flexibility and checking a plan needs can turn those differences into coordination."
+  },
+  ja: {
+    ENFP_ENFP: "二人とも好奇心と表現するエネルギーがあり、アイデアや関心を一緒に広げやすい組み合わせです。可能性が次々に生まれるときは、次の一歩や日々の約束を決めると、楽しさを行動につなげやすくなります。",
+    ENFP_INFP: "価値観や想像力を共有し、互いの関心に深く共感できることがあります。話しながら考えるペースと、一人で気持ちを整理する時間の違いを尊重すると、親しさと自分の時間を両立しやすくなります。",
+    ENFP_ENTJ: "二人とも可能性を見つけて目標に向かうことに関心があり、アイデアを素早く形にできることがあります。人への影響を気にかけるENFPと、方向性や実行を重視するENTJの違いを、意見や決定の場面で調整することが大切です。",
+    ENFP_ISTJ: "可能性や意味から考えるENFPと、確かな情報や着実な実行を重視するISTJは、同じ問題を異なる視点から補い合えることがあります。計画にどれほど柔軟性を持たせるか、どこまで確認するかを具体的に話すと協力しやすくなります。"
+  },
+  "zh-CN": {
+    ENFP_ENFP: "两人都可能充满好奇、乐于表达，容易一起延伸想法、分享兴趣。点子越来越多时，一起明确下一步和日常约定，有助于把热情转化为行动。",
+    ENFP_INFP: "共同的价值观和想象力，可能让彼此更容易深入理解。尊重一方倾向于边说边整理思路、另一方需要独处消化的差异，可以兼顾亲近与个人空间。",
+    ENFP_ENTJ: "两人都可能乐于发现可能性并朝目标前进，因此想法容易迅速转化为行动。讨论反馈和做决定时，协调 ENFP 对人的感受与影响的关注，以及 ENTJ 对方向和执行的重视，会更顺畅。",
+    ENFP_ISTJ: "ENFP 可能先关注可能性和意义，ISTJ 则可能先确认事实和落实细节；两人因此能从不同角度补充对问题的理解。具体商量计划需要多大弹性、哪些细节需要核实，有助于把差异转化为配合。"
+  },
+  "zh-TW": {
+    ENFP_ENFP: "兩人都可能充滿好奇、樂於表達，容易一起延伸想法、分享興趣。點子愈來愈多時，一起明確下一步和日常約定，有助於把熱情化為行動。",
+    ENFP_INFP: "共同的價值觀和想像力，可能讓彼此更容易深入理解。尊重一方傾向邊說邊整理思緒、另一方需要獨處消化的差異，可以兼顧親近與個人空間。",
+    ENFP_ENTJ: "兩人都可能樂於發現可能性並朝目標前進，因此想法容易迅速化為行動。討論回饋和做決定時，協調 ENFP 對人的感受與影響的關注，以及 ENTJ 對方向和執行的重視，會更順暢。",
+    ENFP_ISTJ: "ENFP 可能先關注可能性和意義，ISTJ 則可能先確認事實並落實細節；兩人因此能從不同角度補充對問題的理解。具體商量計畫需要多少彈性、哪些細節需要確認，有助於把差異轉化為配合。"
+  },
+  es: {
+    ENFP_ENFP: "Ambos pueden aportar curiosidad y facilidad para expresarse, y así ampliar ideas e intereses en común. Cuando surgen muchas posibilidades, acordar los próximos pasos y algunos compromisos cotidianos ayuda a convertir el entusiasmo en acciones.",
+    ENFP_INFP: "Compartir valores e imaginación puede facilitar una comprensión profunda. Respetar que una persona piensa hablando y la otra quizá necesite silencio para procesar permite cuidar tanto la cercanía como el espacio personal.",
+    ENFP_ENTJ: "A ambos puede motivarles descubrir posibilidades y avanzar hacia una meta, por lo que las ideas pueden tomar impulso rápidamente. Coordinar la atención de ENFP al impacto en las personas con el foco de ENTJ en la dirección y la ejecución ayuda al dar opiniones y decidir.",
+    ENFP_ISTJ: "ENFP puede empezar por las posibilidades y el significado, mientras ISTJ puede buscar primero datos comprobables y una ejecución constante; juntos pueden ampliar la perspectiva sobre un problema. Acordar cuánta flexibilidad admite un plan y qué detalles conviene comprobar facilita la cooperación."
+  },
+  fr: {
+    ENFP_ENFP: "Tous deux peuvent apporter curiosité et aisance d'expression, et faire grandir leurs idées et intérêts communs. Quand les possibilités se multiplient, définir les prochaines étapes et quelques repères quotidiens aide à transformer l'enthousiasme en actions.",
+    ENFP_INFP: "Des valeurs et une imagination partagées peuvent favoriser une compréhension profonde. Respecter le besoin de parler pour réfléchir de l'un et le temps de recul de l'autre permet de préserver la proximité comme l'espace personnel.",
+    ENFP_ENTJ: "Tous deux peuvent aimer repérer des possibilités et avancer vers un objectif, donnant rapidement de l'élan aux idées. Concilier l'attention d'ENFP aux personnes et aux effets d'une décision avec le souci d'ENTJ de la direction et de l'action facilite les retours et les choix.",
+    ENFP_ISTJ: "ENFP peut partir des possibilités et du sens, tandis qu'ISTJ peut d'abord vérifier les faits et assurer le suivi; leurs angles de vue peuvent se compléter. Se mettre d'accord sur la souplesse du plan et les détails à vérifier aide à coopérer."
+  },
+  de: {
+    ENFP_ENFP: "Beide können Neugier und viel Ausdrucksenergie einbringen und gemeinsame Ideen und Interessen weiterentwickeln. Wenn immer mehr Möglichkeiten entstehen, helfen klare nächste Schritte und alltagstaugliche Absprachen, die Begeisterung in Umsetzung zu bringen.",
+    ENFP_INFP: "Gemeinsame Werte und Fantasie können ein tiefes gegenseitiges Verständnis fördern. Wenn ihr respektiert, dass eine Person beim Sprechen denkt und die andere Ruhe zum Verarbeiten braucht, bleiben Nähe und Freiraum möglich.",
+    ENFP_ENTJ: "Beide entdecken gern Möglichkeiten und bewegen sich auf Ziele zu, sodass Ideen schnell Fahrt aufnehmen können. ENFPs Blick auf Menschen und Auswirkungen mit ENTJs Fokus auf Richtung und Umsetzung abzustimmen, macht Rückmeldungen und Entscheidungen oft leichter.",
+    ENFP_ISTJ: "ENFP denkt vielleicht zuerst an Möglichkeiten und Bedeutung, während ISTJ zunächst verlässliche Informationen und konsequente Umsetzung sucht; so ergänzen sich verschiedene Blickwinkel. Sprecht konkret darüber, wie flexibel ein Plan sein darf und welche Details geprüft werden sollen."
+  },
+  "pt-BR": {
+    ENFP_ENFP: "Ambos podem trazer curiosidade e muita vontade de se expressar, ampliando ideias e interesses em conjunto. Quando surgirem muitas possibilidades, combinar próximos passos e compromissos do dia a dia ajuda a transformar entusiasmo em ação.",
+    ENFP_INFP: "Valores e imaginação em comum podem favorecer uma compreensão profunda. Respeitar que uma pessoa organiza as ideias conversando e a outra talvez precise de silêncio para processar ajuda a preservar proximidade e espaço pessoal.",
+    ENFP_ENTJ: "Ambos podem gostar de descobrir possibilidades e avançar rumo a objetivos, dando impulso às ideias. Alinhar a atenção do ENFP às pessoas e aos impactos com o foco do ENTJ em direção e execução pode tornar conversas e decisões mais construtivas.",
+    ENFP_ISTJ: "O ENFP pode começar pelas possibilidades e significados, enquanto o ISTJ pode buscar primeiro fatos confirmados e continuidade; juntos, podem ampliar a perspectiva sobre um problema. Combinar quanta flexibilidade um plano terá e quais detalhes precisam ser conferidos favorece a cooperação."
+  },
+  hi: {
+    ENFP_ENFP: "दोनों में जिज्ञासा और खुलकर बात करने की ऊर्जा हो सकती है, जिससे विचार और रुचियाँ साथ बढ़ती हैं। जब विकल्प बहुत बढ़ जाएँ, तो अगले कदम और रोज़मर्रा की ज़िम्मेदारियाँ तय करना उत्साह को काम में बदलने में मदद करता है।",
+    ENFP_INFP: "साझा मूल्य और कल्पनाशीलता गहरी आपसी समझ बना सकते हैं। एक व्यक्ति का बात करते हुए सोचना और दूसरे का अकेले समय लेकर विचार करना—इस अंतर का सम्मान करने से निकटता और निजी समय दोनों बने रहते हैं।",
+    ENFP_ENTJ: "दोनों को संभावनाएँ पहचानना और लक्ष्य की ओर बढ़ना पसंद हो सकता है, इसलिए विचार जल्दी गति पकड़ते हैं। लोगों पर असर को देखने वाले ENFP और दिशा व काम पूरा करने पर ध्यान देने वाले ENTJ के तरीकों में तालमेल से निर्णय और सुझाव अधिक सहज हो सकते हैं।",
+    ENFP_ISTJ: "ENFP पहले संभावनाएँ और अर्थ देख सकता है, जबकि ISTJ पहले प्रमाणित जानकारी और भरोसेमंद काम पर ध्यान दे सकता है; दोनों समस्या को अलग दृष्टि से समझते हैं। योजना में कितनी लचीलापन हो और किन बातों की पुष्टि करनी है, यह तय करने से सहयोग बढ़ता है।"
+  },
+  id: {
+    ENFP_ENFP: "Keduanya dapat membawa rasa ingin tahu dan energi untuk berekspresi, sehingga ide dan minat bersama mudah berkembang. Saat kemungkinan makin banyak, menyepakati langkah berikutnya dan komitmen sehari-hari membantu mengubah antusiasme menjadi tindakan.",
+    ENFP_INFP: "Kesamaan nilai dan imajinasi dapat membuka pemahaman yang mendalam. Menghargai satu pihak yang berpikir sambil berbicara dan pihak lain yang perlu waktu tenang untuk memproses menjaga kedekatan sekaligus ruang pribadi.",
+    ENFP_ENTJ: "Keduanya mungkin senang melihat peluang dan bergerak menuju tujuan, sehingga gagasan cepat mendapat dorongan. Menyelaraskan perhatian ENFP pada orang dan dampak dengan fokus ENTJ pada arah dan pelaksanaan membantu percakapan serta keputusan terasa lebih membangun.",
+    ENFP_ISTJ: "ENFP mungkin mulai dari kemungkinan dan makna, sementara ISTJ lebih dulu mencari fakta yang teruji dan tindak lanjut yang konsisten; sudut pandang mereka dapat saling melengkapi. Sepakati seberapa fleksibel rencana dan detail mana yang perlu diperiksa agar kerja sama lebih lancar."
+  },
+  vi: {
+    ENFP_ENFP: "Cả hai có thể mang đến sự tò mò và năng lượng biểu đạt, giúp ý tưởng và sở thích chung được mở rộng. Khi có quá nhiều khả năng, thống nhất bước tiếp theo và những cam kết hằng ngày sẽ giúp biến nhiệt huyết thành hành động.",
+    ENFP_INFP: "Giá trị và trí tưởng tượng chung có thể giúp hai người thấu hiểu sâu sắc. Tôn trọng việc một người suy nghĩ bằng cách trò chuyện còn người kia cần yên tĩnh để nghiền ngẫm sẽ giữ được cả sự gần gũi lẫn không gian riêng.",
+    ENFP_ENTJ: "Cả hai có thể thích khám phá khả năng và tiến tới mục tiêu, giúp ý tưởng nhanh chóng có đà. Kết hợp sự quan tâm của ENFP đến con người và tác động với trọng tâm của ENTJ vào định hướng và thực hiện sẽ giúp góp ý, quyết định tích cực hơn.",
+    ENFP_ISTJ: "ENFP có thể bắt đầu từ khả năng và ý nghĩa, còn ISTJ thường muốn xác nhận thông tin và bảo đảm việc thực hiện; hai góc nhìn có thể bổ sung cho nhau. Thống nhất kế hoạch linh hoạt đến đâu và chi tiết nào cần kiểm tra sẽ giúp phối hợp tốt hơn."
+  },
+  tr: {
+    ENFP_ENFP: "İkiniz de merak ve kendini ifade etme enerjisi taşıyabilir, böylece fikirleri ve ortak ilgi alanlarını birlikte geliştirebilirsiniz. Olasılıklar çoğaldığında sonraki adımları ve günlük sorumlulukları netleştirmek heyecanı eyleme dönüştürür.",
+    ENFP_INFP: "Ortak değerler ve hayal gücü derin bir karşılıklı anlayış sağlayabilir. Birinin konuşarak düşünmesine, diğerinin ise düşüncelerini toparlamak için sessiz zamana ihtiyaç duymasına saygı göstermek yakınlıkla kişisel alanı dengeler.",
+    ENFP_ENTJ: "İkiniz de olasılıkları keşfetmekten ve hedefe ilerlemekten hoşlanabilirsiniz; bu yüzden fikirler hızla ivme kazanabilir. ENFP'nin insanlara ve etkilere verdiği önemle ENTJ'nin yön ve uygulama odağını uzlaştırmak, geri bildirimleri ve kararları daha yapıcı kılar.",
+    ENFP_ISTJ: "ENFP önce olasılıkları ve anlamı, ISTJ ise doğrulanmış bilgileri ve güvenilir takibi önemseyebilir; böylece konuya farklı açılardan katkı sunabilirsiniz. Planın ne kadar esnek olacağını ve hangi ayrıntıların doğrulanacağını birlikte belirlemek iş birliğini kolaylaştırır."
+  },
+  it: {
+    ENFP_ENFP: "Entrambi potete portare curiosità ed energia espressiva, sviluppando insieme idee e interessi. Quando le possibilità diventano tante, concordare i prossimi passi e gli impegni quotidiani aiuta a trasformare l'entusiasmo in azione.",
+    ENFP_INFP: "Valori e immaginazione condivisi possono favorire una comprensione profonda. Rispettare chi pensa parlando e chi ha bisogno di tranquillità per elaborare permette di mantenere sia la vicinanza sia uno spazio personale.",
+    ENFP_ENTJ: "Entrambi potete amare l'esplorazione delle possibilità e il raggiungimento degli obiettivi, dando rapidamente slancio alle idee. Conciliare l'attenzione di ENFP alle persone e agli effetti con il focus di ENTJ su direzione e realizzazione rende più costruttivi feedback e decisioni.",
+    ENFP_ISTJ: "ENFP può partire dalle possibilità e dal significato, mentre ISTJ può cercare prima dati verificabili e continuità; gli sguardi diversi possono completarsi. Stabilire quanta flessibilità lasciare nei piani e quali dettagli controllare aiuta a collaborare."
+  },
+  ru: {
+    ENFP_ENFP: "Оба могут привносить любознательность и открытость, вместе развивая идеи и интересы. Когда вариантов становится слишком много, договорённость о следующих шагах и повседневных обязательствах помогает перейти от энтузиазма к делу.",
+    ENFP_INFP: "Общие ценности и воображение могут способствовать глубокому взаимопониманию. Если уважать потребность одного думать вслух, а другого — побыть в тишине и всё обдумать, близость будет сочетаться с личным пространством.",
+    ENFP_ENTJ: "Обоим может нравиться искать возможности и двигаться к цели, поэтому идеи быстро набирают обороты. Сочетание внимания ENFP к людям и последствиям с фокусом ENTJ на направлении и реализации делает обратную связь и решения конструктивнее.",
+    ENFP_ISTJ: "ENFP может сначала увидеть возможности и смысл, а ISTJ — проверить факты и продумать надёжное выполнение; так взгляды дополняют друг друга. Обсудите, насколько гибким будет план и какие детали важно проверить, чтобы легче действовать вместе."
+  },
+  nl: {
+    ENFP_ENFP: "Beiden kunnen nieuwsgierigheid en veel expressie meebrengen, waardoor ideeën en gedeelde interesses groeien. Als de mogelijkheden zich opstapelen, helpen duidelijke vervolgstappen en afspraken in het dagelijks leven om enthousiasme om te zetten in actie.",
+    ENFP_INFP: "Gedeelde waarden en verbeeldingskracht kunnen voor diep begrip zorgen. Respecteer dat de een hardop denkt en de ander stilte nodig kan hebben om dingen te verwerken; zo blijft er ruimte voor zowel nabijheid als tijd voor jezelf.",
+    ENFP_ENTJ: "Beiden kunnen graag mogelijkheden ontdekken en naar een doel toewerken, waardoor ideeën snel vaart krijgen. De aandacht van ENFP voor mensen en gevolgen afstemmen op de focus van ENTJ op richting en uitvoering maakt feedback en keuzes constructiever.",
+    ENFP_ISTJ: "ENFP kan beginnen bij mogelijkheden en betekenis, terwijl ISTJ eerst controleerbare feiten en betrouwbare opvolging zoekt; zo vullen perspectieven elkaar aan. Spreek af hoeveel ruimte een plan laat en welke details gecontroleerd moeten worden om beter samen te werken."
+  },
+  pl: {
+    ENFP_ENFP: "Oboje możecie wnosić ciekawość i swobodę wyrażania siebie, wspólnie rozwijając pomysły i zainteresowania. Gdy możliwości jest coraz więcej, ustalenie kolejnych kroków i codziennych zobowiązań pomaga przekuć entuzjazm w działanie.",
+    ENFP_INFP: "Wspólne wartości i wyobraźnia mogą sprzyjać głębokiemu zrozumieniu. Uszanowanie tego, że jedna osoba myśli na głos, a druga potrzebuje ciszy, by wszystko przemyśleć, pozwala zachować bliskość i własną przestrzeń.",
+    ENFP_ENTJ: "Oboje możecie lubić dostrzegać możliwości i dążyć do celu, dzięki czemu pomysły szybko nabierają tempa. Połączenie wrażliwości ENFP na ludzi i skutki działań z koncentracją ENTJ na kierunku i realizacji ułatwia konstruktywną rozmowę i decyzje.",
+    ENFP_ISTJ: "ENFP może zaczynać od możliwości i znaczeń, a ISTJ najpierw szukać potwierdzonych informacji i rzetelnej realizacji; różne perspektywy mogą się uzupełniać. Uzgodnienie elastyczności planu i szczegółów do sprawdzenia ułatwia współpracę."
+  },
+  ar: {
+    ENFP_ENFP: "قد يجلب كلاكما الفضول والطاقة في التعبير، فتتسع الأفكار والاهتمامات المشتركة. وعندما تكثر الاحتمالات، يساعد تحديد الخطوات التالية والالتزامات اليومية على تحويل الحماس إلى عمل.",
+    ENFP_INFP: "قد تسهم القيم والخيال المشتركان في فهم عميق متبادل. واحترام حاجة أحدكما إلى التفكير بالحوار وحاجة الآخر إلى الهدوء لمعالجة أفكاره يساعد على الحفاظ على القرب والمساحة الشخصية معًا.",
+    ENFP_ENTJ: "قد يستمتع كلاكما باكتشاف الإمكانات والتقدم نحو هدف، فتكتسب الأفكار زخمًا سريعًا. ويساعد التنسيق بين اهتمام ENFP بالأشخاص والأثر واهتمام ENTJ بالاتجاه والتنفيذ على جعل الملاحظات والقرارات أكثر بنّاءة.",
+    ENFP_ISTJ: "قد يبدأ ENFP بالاحتمالات والمعاني، بينما يتحقق ISTJ أولًا من المعلومات الموثوقة ويتابع التنفيذ؛ ويمكن للمنظورين أن يكمّل أحدهما الآخر. اتفقا على مقدار المرونة في الخطة والتفاصيل التي تحتاج إلى تحقق لتسهيل التعاون."
+  }
+};
+
 
 /* =========================================================
    MBTI TRAIT TRANSLATIONS
@@ -3416,6 +3541,27 @@ function translateTag(tag) {
   throw new Error(
     `Missing translated tag for ${currentLanguage}.${tag}`
   );
+
+}
+
+
+function translatePreference(axis, letter) {
+
+  const preferenceIndex =
+    axisNames[axis].indexOf(letter);
+
+  const localizedPreference =
+    t(`preference${axis}Name`)
+      .split("↔")[preferenceIndex]
+      ?.trim();
+
+  if (preferenceIndex < 0 || !localizedPreference) {
+    throw new Error(
+      `Missing translated preference for ${currentLanguage}.${axis}.${letter}`
+    );
+  }
+
+  return localizedPreference;
 
 }
 
@@ -4370,7 +4516,7 @@ function buildRelationshipAnalysis(typeA, typeB) {
     commonPoints.push(
       t(`sharedAxis${axis}`).replace(
         "{preference}",
-        axisPreferenceNames[axis][first.axes[axis]]
+        translatePreference(axis, first.axes[axis])
       )
     );
   });
@@ -4471,6 +4617,213 @@ function renderAnalysis(typeA, typeB) {
   analysis.coordinationPoints.forEach(text => {
     addAnalysisPoint(coordinationPointsElement, text);
   });
+
+}
+
+
+function renderDeepAnalysis(typeA, typeB) {
+
+  const section =
+    document.getElementById("deep-analysis-section");
+
+  const pairKey =
+    typeA === "ENFP"
+      ? `ENFP_${typeB}`
+      : typeB === "ENFP"
+        ? `ENFP_${typeA}`
+        : "";
+
+  const overview =
+    deepRelationshipContent[currentLanguage]?.[pairKey];
+
+  if (!overview) {
+    section.classList.add("hidden");
+    document.getElementById(
+      "analysis-section-number"
+    ).textContent = "03";
+    document.getElementById("common-title").textContent = t("common");
+    document.getElementById("difference-title").textContent = t("difference");
+    document.getElementById("coordination-title").textContent =
+      t("coordinationTitle");
+    return;
+  }
+
+  const labels =
+    deepAnalysisLabels[currentLanguage];
+
+  if (!labels || labels.length !== 9) {
+    throw new Error(
+      `Missing deep analysis labels for ${currentLanguage}`
+    );
+  }
+
+  const [firstType, secondType] =
+    [typeA, typeB].sort();
+
+  const first =
+    mbtiData[firstType];
+
+  const second =
+    mbtiData[secondType];
+
+  const sharedAxes =
+    Object.keys(axisNames).filter(
+      axis => first.axes[axis] === second.axes[axis]
+    );
+
+  const differentAxes =
+    Object.keys(axisNames).filter(
+      axis => first.axes[axis] !== second.axes[axis]
+    );
+
+  const sharedAxisText = axis =>
+    t(`sharedAxis${axis}`).replace(
+      "{preference}",
+      translatePreference(axis, first.axes[axis])
+    );
+
+  const conversation =
+    sharedAxes.includes("EI")
+      ? `${sharedAxisText("EI")} ${t("coordinationPoint2")}`
+      : t("differentAxisEI");
+
+  const emotions =
+    sharedAxes.includes("TF")
+      ? t("sharedTagCare")
+      : t("differentAxisTF");
+
+  let conflict;
+
+  if (differentAxes.length === 0) {
+    conflict =
+      `${t("coordinationShared")} ${t("coordinationPoint1")}`;
+  } else {
+    const conflictAxis =
+      differentAxes.includes("TF")
+        ? "TF"
+        : differentAxes[0];
+
+    conflict =
+      `${t(`differentAxis${conflictAxis}`)} ${t(`coordinationAxis${conflictAxis}`)}`;
+  }
+
+  const lifestyleParts = [
+    sharedAxes.includes("JP")
+      ? sharedAxisText("JP")
+      : t("differentAxisJP")
+  ];
+
+  if (differentAxes.includes("SN")) {
+    lifestyleParts.push(t("differentAxisSN"));
+  }
+
+  if (differentAxes.includes("JP")) {
+    lifestyleParts.push(t("coordinationAxisJP"));
+  }
+
+  const analysis =
+    buildRelationshipAnalysis(typeA, typeB);
+
+  const strengthPoints =
+    [...analysis.commonPoints];
+
+  complementaryPairs.forEach(pair => {
+    const hasComplementaryTags =
+      (first.tags.includes(pair[0]) && second.tags.includes(pair[1])) ||
+      (first.tags.includes(pair[1]) && second.tags.includes(pair[0]));
+
+    if (hasComplementaryTags) {
+      const pairKey =
+        [...pair].sort().join("|");
+
+      strengthPoints.push(
+        t(complementaryAnalysisKeys[pairKey])
+      );
+    }
+  });
+
+  const strengths =
+    strengthPoints
+      .filter((item, index, items) => items.indexOf(item) === index)
+      .slice(0, 3);
+
+  const cautionPoints =
+    [...analysis.differencePoints];
+
+  if (cautionPoints.length < 2) {
+    cautionPoints.push(t("coordinationShared"));
+  }
+
+  if (cautionPoints.length < 2) {
+    cautionPoints.push(t("coordinationPoint1"));
+  }
+
+  const cautions =
+    cautionPoints.slice(0, 3);
+
+  const advice =
+    [
+      ...analysis.coordinationPoints,
+      t("coordinationPoint1"),
+      t("coordinationPoint2")
+    ]
+      .filter((item, index, items) => items.indexOf(item) === index)
+      .slice(0, 3);
+
+  const analysisLists = [
+    ["common-points", strengths],
+    ["difference-points", cautions],
+    ["coordination-points", advice]
+  ];
+
+  analysisLists.forEach(([id, items]) => {
+    const list =
+      document.getElementById(id);
+
+    list.innerHTML = "";
+
+    items.forEach(text => {
+      addAnalysisPoint(list, text);
+    });
+  });
+
+  const paragraphs = {
+    "deep-analysis-overview": overview,
+    "deep-analysis-conversation": conversation,
+    "deep-analysis-emotions": emotions,
+    "deep-analysis-conflict": conflict,
+    "deep-analysis-lifestyle": lifestyleParts.join(" ")
+  };
+
+  Object.entries(paragraphs).forEach(([id, text]) => {
+    document.getElementById(id).textContent = text;
+  });
+
+  const titles = [
+    ["deep-analysis-title", labels[0]],
+    ["deep-analysis-overview-title", labels[1]],
+    ["deep-analysis-conversation-title", labels[2]],
+    ["deep-analysis-emotions-title", labels[3]],
+    ["deep-analysis-conflict-title", labels[4]],
+    ["deep-analysis-lifestyle-title", labels[5]],
+    ["common-title", labels[6]],
+    ["difference-title", labels[7]],
+    ["coordination-title", labels[8]]
+  ];
+
+  titles.forEach(([id, text]) => {
+    document.getElementById(id).textContent = text;
+  });
+
+  document.getElementById(
+    "deep-analysis-section-number"
+  ).textContent = "03";
+
+  document.getElementById(
+    "analysis-section-number"
+  ).textContent = "04";
+
+  section.classList.remove("hidden");
 
 }
 
@@ -4606,6 +4959,8 @@ function renderResult(typeA, typeB) {
     typeA,
     typeB
   );
+
+  renderDeepAnalysis(typeA, typeB);
 
 }
 
