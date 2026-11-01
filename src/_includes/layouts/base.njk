@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="{{ language or 'ko' }}" dir="{% if language == 'ar' %}rtl{% else %}ltr{% endif %}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title | escape }}</title>
+    <meta name="description" content="{{ description | escape }}">
+    {% if noindex %}
+      <meta name="robots" content="noindex, nofollow">
+    {% else %}
+      <meta name="robots" content="index, follow">
+    {% endif %}
+    <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+    {% if articleId %}
+      {% set translations = collections.publishedArticles | translationsFor(articleId) %}
+      {% if translations.length > 1 %}
+        {% for translation in translations %}
+          <link rel="alternate" hreflang="{{ translation.data.language }}" href="{{ site.url }}{{ translation.url }}">
+        {% endfor %}
+      {% endif %}
+    {% endif %}
+    <meta property="og:type" content="{% if articleId %}article{% else %}website{% endif %}">
+    <meta property="og:title" content="{{ title | escape }}">
+    <meta property="og:description" content="{{ description | escape }}">
+    <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body class="editorial-site">
+    <header class="site-header editorial-header">
+      <div class="header-inner">
+        <a href="/" class="brand" aria-label="MBTI MATCH 홈">
+          <span class="brand-mark">M</span>
+          <span class="brand-name">MBTI MATCH</span>
+        </a>
+        <nav class="editorial-nav" aria-label="주요 메뉴">
+          <a href="/">궁합 계산기</a>
+          <a href="/blog/">콘텐츠 허브</a>
+          <a href="/blog/types/">16개 유형</a>
+          <a href="/blog/love-compatibility/">연애와 궁합</a>
+          <a href="/blog/relationships/">인간관계</a>
+          <a href="/blog/mbti-guide/">MBTI 가이드</a>
+        </nav>
+      </div>
+    </header>
+    <main class="editorial-main">
+      {{ content | safe }}
+    </main>
+    <footer class="site-footer editorial-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="brand-mark">M</span>
+          <span>MBTI MATCH</span>
+        </div>
+        <p>MBTI를 관계를 이해하는 참고 자료로 활용해보세요.</p>
+        <div class="footer-links">
+          <a href="/blog/">콘텐츠 허브</a>
+          <a href="/about/">About</a>
+          <a href="/privacy-policy/">개인정보 처리방침</a>
+          <a href="/terms/">이용약관</a>
+          <a href="/contact/">Contact</a>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 MBTI MATCH</span>
+          <span>궁합 점수는 관계의 결과를 예측하지 않는 참고 지표입니다.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

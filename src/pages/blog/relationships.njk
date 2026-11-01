@@ -1,0 +1,34 @@
+---
+layout: layouts/base.njk
+permalink: /blog/relationships/index.html
+title: 인간관계와 소통 | MBTI MATCH
+description: 대화와 감정 표현, 생활 방식에서 나타날 수 있는 차이를 이해하는 콘텐츠를 확인하세요.
+pageTitle: 인간관계와 소통
+categorySlug: relationships
+sitemap: true
+---
+{% set category = categories | categoryBySlug(categorySlug) %}
+{% set articles = collections.koreanArticles | articlesByCategory(categorySlug) %}
+<section class="editorial-page">
+  <header class="editorial-page-header">
+    <p class="eyebrow">{{ category.eyebrow }}</p>
+    <h1>{{ category.pageTitle }}</h1>
+    <p>{{ category.intro }}</p>
+  </header>
+  <nav class="editorial-category-list" aria-label="다른 카테고리">
+    {% for item in categories %}
+      {% if item.slug != categorySlug %}
+        <a href="/blog/{{ item.slug }}/">{{ item.title }}</a>
+      {% endif %}
+    {% endfor %}
+  </nav>
+  {% if articles.length %}
+    <div class="editorial-article-grid">
+      {% for article in articles %}
+        {% include "partials/article-card.njk" %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="editorial-empty">이 카테고리의 콘텐츠를 준비하고 있습니다.</p>
+  {% endif %}
+</section>

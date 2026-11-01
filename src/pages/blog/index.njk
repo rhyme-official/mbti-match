@@ -1,0 +1,70 @@
+---
+layout: layouts/base.njk
+permalink: /blog/index.html
+title: MBTI MATCH 블로그 | MBTI와 관계 콘텐츠
+description: MBTI 유형과 연애 궁합, 인간관계와 소통에 관한 콘텐츠를 살펴보세요.
+pageTitle: MBTI MATCH 콘텐츠 허브
+sitemap: true
+---
+<section class="editorial-page">
+  <header class="editorial-page-header">
+    <p class="eyebrow">MBTI MATCH JOURNAL</p>
+    <h1>MBTI와 관계를 알아가는 콘텐츠</h1>
+    <p>유형을 정답이나 평가 기준으로 삼기보다, 서로의 차이를 이해하고 대화하는 데 도움이 되는 자료를 모았습니다.</p>
+  </header>
+
+  <section aria-labelledby="blog-categories-title">
+    <div class="editorial-section-heading">
+      <div class="content-section-heading">
+        <span class="content-section-label">EXPLORE</span>
+        <h2 id="blog-categories-title">카테고리별로 살펴보기</h2>
+      </div>
+    </div>
+    <div class="editorial-category-grid">
+      {% for category in categories %}
+        <a class="editorial-category-card" href="/blog/{{ category.slug }}/">
+          <span>{{ category.eyebrow }}</span>
+          <h3>{{ category.title }}</h3>
+          <p>{{ category.description }}</p>
+          <span class="editorial-card-arrow" aria-hidden="true">→</span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="editorial-home-section">
+    <div class="editorial-section-heading">
+      <div class="content-section-heading">
+        <span class="content-section-label">EDITOR'S PICK</span>
+        <h2>편집자 추천</h2>
+      </div>
+    </div>
+    {% if collections.featuredArticles.length %}
+      <div class="editorial-article-grid">
+        {% for article in collections.featuredArticles %}
+          {% include "partials/article-card.njk" %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="editorial-empty">현재 편집자 추천 콘텐츠가 없습니다.</p>
+    {% endif %}
+  </section>
+
+  <section class="editorial-home-section">
+    <div class="editorial-section-heading">
+      <div class="content-section-heading">
+        <span class="content-section-label">LATEST ARTICLES</span>
+        <h2>최신 콘텐츠</h2>
+      </div>
+    </div>
+    {% if collections.latestArticles.length %}
+      <div class="editorial-article-grid">
+        {% for article in collections.latestArticles %}
+          {% include "partials/article-card.njk" %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="editorial-empty">게시된 콘텐츠를 준비하고 있습니다.</p>
+    {% endif %}
+  </section>
+</section>

@@ -1,0 +1,102 @@
+---
+layout: layouts/base.njk
+---
+{% set articleCategory = categories | categoryBySlug(category) %}
+<article class="editorial-page article-layout">
+  <div class="article-main">
+    <header class="editorial-page-header">
+      <p class="eyebrow">{{ articleCategory.title }}</p>
+      <h1>{{ title }}</h1>
+      <p>{{ summary }}</p>
+      <div class="article-meta">
+        <span>{{ author }}</span>
+        <span>게시일 {{ date | formatDate }}</span>
+        {% if updated and updated != date %}
+          <span>수정일 {{ updated | formatDate }}</span>
+        {% endif %}
+        <span>읽는 시간 약 {{ content | readingTime }}분</span>
+      </div>
+    </header>
+
+    {% if image %}
+      <figure class="article-hero-image">
+        <img src="{{ image }}" alt="{{ imageAlt | escape }}" loading="lazy">
+      </figure>
+    {% endif %}
+
+    <div class="article-summary">
+      <p>{{ summary }}</p>
+    </div>
+
+    {% if toc and toc.length %}
+      <nav class="article-toc" aria-label="목차">
+        <h2>목차</h2>
+        <ol>
+          {% for item in toc %}
+            <li><a href="#{{ item.id }}">{{ item.title }}</a></li>
+          {% endfor %}
+        </ol>
+      </nav>
+    {% endif %}
+
+    <div class="article-body">
+      {{ content | safe }}
+    </div>
+
+    {% if keyPoints and keyPoints.length %}
+      <section class="article-key-points" aria-labelledby="key-points-title">
+        <h2 id="key-points-title">핵심 내용 정리</h2>
+        <ul>
+          {% for point in keyPoints %}
+            <li>{{ point }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    {% if references and references.length %}
+      <section class="article-references" aria-labelledby="references-title">
+        <h2 id="references-title">참고 자료</h2>
+        <ol>
+          {% for reference in references %}
+            <li>
+              {% if reference.url %}
+                <a href="{{ reference.url }}" rel="noopener noreferrer">{{ reference.title }}</a>
+              {% else %}
+                {{ reference.title }}
+              {% endif %}
+              {% if reference.publisher %} — {{ reference.publisher }}{% endif %}
+              {% if reference.accessed %} (확인일: {{ reference.accessed }}){% endif %}
+            </li>
+          {% endfor %}
+        </ol>
+      </section>
+    {% endif %}
+
+    {% set relatedArticles = collections.publishedArticles | articlesByIds(related, articleId, language) %}
+    {% if relatedArticles.length %}
+      <section class="article-related" aria-labelledby="related-title">
+        <h2 id="related-title">관련 콘텐츠</h2>
+        <div class="editorial-article-grid">
+          {% for article in relatedArticles %}
+            {% include "partials/article-card.njk" %}
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    {% if calculatorCta %}
+      <p class="article-related"><a class="editorial-text-link" href="/#selection-screen">MBTI 궁합 계산기에서 두 유형을 살펴보기 →</a></p>
+    {% endif %}
+  </div>
+  {% if toc and toc.length %}
+    <aside class="article-sidebar">
+      <h2>이 글의 목차</h2>
+      <ul>
+        {% for item in toc %}
+          <li><a href="#{{ item.id }}">{{ item.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </aside>
+  {% endif %}
+</article>

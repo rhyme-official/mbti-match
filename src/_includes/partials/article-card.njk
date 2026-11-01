@@ -1,0 +1,7 @@
+{% set articleCategory = categories | categoryBySlug(article.data.category) %}
+<a class="article-card" href="{{ article.url }}">
+  <span class="article-card-category">{{ articleCategory.title }}</span>
+  <h3>{{ article.data.title }}</h3>
+  <p>{{ article.data.summary }}</p>
+  <span class="article-card-meta">{{ article.data.date | formatDate }} · {{ article.data.author }}</span>
+</a>

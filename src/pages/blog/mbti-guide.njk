@@ -1,0 +1,34 @@
+---
+layout: layouts/base.njk
+permalink: /blog/mbti-guide/index.html
+title: MBTI 가이드 | MBTI MATCH
+description: MBTI의 네 가지 선호 지표와 유형을 참고 자료로 활용하는 방법을 알아보세요.
+pageTitle: MBTI 가이드
+categorySlug: mbti-guide
+sitemap: true
+---
+{% set category = categories | categoryBySlug(categorySlug) %}
+{% set articles = collections.koreanArticles | articlesByCategory(categorySlug) %}
+<section class="editorial-page">
+  <header class="editorial-page-header">
+    <p class="eyebrow">{{ category.eyebrow }}</p>
+    <h1>{{ category.pageTitle }}</h1>
+    <p>{{ category.intro }}</p>
+  </header>
+  <nav class="editorial-category-list" aria-label="다른 카테고리">
+    {% for item in categories %}
+      {% if item.slug != categorySlug %}
+        <a href="/blog/{{ item.slug }}/">{{ item.title }}</a>
+      {% endif %}
+    {% endfor %}
+  </nav>
+  {% if articles.length %}
+    <div class="editorial-article-grid">
+      {% for article in articles %}
+        {% include "partials/article-card.njk" %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="editorial-empty">이 카테고리의 콘텐츠를 준비하고 있습니다.</p>
+  {% endif %}
+</section>
