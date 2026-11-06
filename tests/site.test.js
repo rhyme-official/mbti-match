@@ -7,6 +7,35 @@ const editorialLocales = require("../src/_data/editorial");
 
 const root = path.resolve(__dirname, "..");
 const output = path.join(root, "dist");
+const newArticleSlugs = [
+  "reconnect-after-conflict",
+  "contact-frequency-expectations",
+  "alone-time-together-time",
+  "date-planning-differences",
+  "comfort-or-solutions",
+  "money-conversations-together",
+  "household-tasks-fairly",
+  "long-distance-relationship-rhythm",
+  "first-conversation-questions",
+  "when-mbti-result-feels-wrong",
+];
+const newArticleCategories = {
+  types: [],
+  "love-compatibility": [
+    "date-planning-differences",
+    "money-conversations-together",
+    "long-distance-relationship-rhythm",
+  ],
+  relationships: [
+    "reconnect-after-conflict",
+    "contact-frequency-expectations",
+    "alone-time-together-time",
+    "comfort-or-solutions",
+    "household-tasks-fairly",
+    "first-conversation-questions",
+  ],
+  "mbti-guide": ["when-mbti-result-feels-wrong"],
+};
 const readOutput = (relativePath) =>
   readFileSync(path.join(output, relativePath), "utf8");
 
@@ -241,6 +270,47 @@ test("publishes fully localized article pages with translated body language", ()
       assert.match(
         article,
         new RegExp(`rel="alternate" hreflang="${language.replace("-", "\\-")}"`),
+      );
+    }
+  }
+});
+
+test("publishes all ten new columns at stable URLs in every supported language", () => {
+  for (const slug of newArticleSlugs) {
+    const koreanArticle = readOutput(`blog/${slug}/index.html`);
+    assert.match(koreanArticle, /<html lang="ko"/);
+
+    for (const language of Object.keys(editorialLocales.languages)) {
+      const pathPrefix = language === "ko" ? "" : `${language}/`;
+      const article = readOutput(`${pathPrefix}blog/${slug}/index.html`);
+      const body = article.match(
+        /<div class="article-body"[^>]*>([\s\S]*?)<\/div>/,
+      )?.[1];
+      assert.ok(body, `missing article body for ${language}/${slug}`);
+      if (language !== "ko") {
+        assert.doesNotMatch(
+          body,
+          /[\uAC00-\uD7AF]/,
+          `untranslated Korean in ${language}/${slug}`,
+        );
+      }
+      assert.match(article, /<meta name="description" content="[^"]+">/);
+      assert.equal(
+        (article.match(/rel="alternate" hreflang=/g) || []).length,
+        Object.keys(editorialLocales.languages).length,
+        `missing language alternates for ${language}/${slug}`,
+      );
+    }
+  }
+});
+
+test("lists every new column in its matching category", () => {
+  for (const [category, slugs] of Object.entries(newArticleCategories)) {
+    const page = readOutput(`blog/${category}/index.html`);
+    for (const slug of slugs) {
+      assert.ok(
+        page.includes(`href="/blog/${slug}/"`),
+        `missing ${slug} from ${category}`,
       );
     }
   }
