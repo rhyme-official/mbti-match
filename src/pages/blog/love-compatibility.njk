@@ -11,14 +11,14 @@ sitemap: true
 {% set articles = collections.koreanArticles | articlesByCategory(categorySlug) %}
 <section class="editorial-page">
   <header class="editorial-page-header">
-    <p class="eyebrow">{{ category.eyebrow }}</p>
-    <h1>{{ category.pageTitle }}</h1>
-    <p>{{ category.intro }}</p>
+    <h1 data-i18n="categoryLove">{{ category.pageTitle }}</h1>
+    <p lang="ko" dir="ltr">{{ category.intro }}</p>
   </header>
-  <nav class="editorial-category-list" aria-label="다른 카테고리">
+  <p class="editorial-source-notice" data-source-language="ko">번역이 제공되지 않는 칼럼은 원문 언어로 표시됩니다.</p>
+  <nav class="editorial-category-list" aria-label="다른 주제" data-i18n-attr="aria-label:otherCategories">
     {% for item in categories %}
       {% if item.slug != categorySlug %}
-        <a href="/blog/{{ item.slug }}/">{{ item.title }}</a>
+        <a href="/blog/{{ item.slug }}/" data-i18n="{{ item.translationKey }}">{{ item.title }}</a>
       {% endif %}
     {% endfor %}
   </nav>
@@ -29,6 +29,6 @@ sitemap: true
       {% endfor %}
     </div>
   {% else %}
-    <p class="editorial-empty">이 카테고리의 칼럼을 준비하고 있습니다.</p>
+    <p class="editorial-empty" data-i18n="noCategory">이 카테고리의 칼럼을 준비하고 있습니다.</p>
   {% endif %}
 </section>

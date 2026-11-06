@@ -28,17 +28,25 @@
   <body class="editorial-site">
     <header class="site-header editorial-header">
       <div class="header-inner">
-        <a href="/" class="brand" aria-label="MBTI MATCH 홈">
+        <a href="/" class="brand" aria-label="MBTI MATCH 홈" data-i18n-attr="aria-label:homeLabel">
           <span class="brand-mark">M</span>
           <span class="brand-name">MBTI MATCH</span>
         </a>
-        <nav class="editorial-nav" aria-label="{% if language == 'ko' or not language %}주요 메뉴{% else %}Main navigation{% endif %}">
-          <a href="/">궁합 계산기</a>
-          <a href="/blog/">{% if language == "ko" or not language %}칼럼 허브{% else %}Columns{% endif %}</a>
-          <a href="/blog/types/">16개 유형</a>
-          <a href="/blog/love-compatibility/">연애와 궁합</a>
-          <a href="/blog/relationships/">인간관계</a>
-          <a href="/blog/mbti-guide/">MBTI 가이드</a>
+        <nav class="editorial-nav" aria-label="주요 메뉴" data-i18n-attr="aria-label:mainNav">
+          <a href="/" data-i18n="calculator">궁합 계산기</a>
+          <a href="/blog/" data-i18n="columns">칼럼 허브</a>
+          <a href="/blog/types/" data-i18n="types">16개 유형</a>
+          <a href="/blog/love-compatibility/" data-i18n="love">연애와 궁합</a>
+          <a href="/blog/relationships/" data-i18n="relationships">인간관계</a>
+          <a href="/blog/mbti-guide/" data-i18n="guide">MBTI 가이드</a>
+          <label class="editorial-language-control">
+            <span class="visually-hidden" data-i18n="language">언어 선택</span>
+            <select id="language-selector" class="language-selector" aria-label="언어 선택" data-i18n-attr="aria-label:language">
+              {% for code in supportedLanguages %}
+                <option value="{{ code }}">{{ editorial.languages[code].label }}</option>
+              {% endfor %}
+            </select>
+          </label>
         </nav>
       </div>
     </header>
@@ -51,19 +59,20 @@
           <span class="brand-mark">M</span>
           <span>MBTI MATCH</span>
         </div>
-        <p>MBTI를 관계를 이해하는 참고 자료로 활용해보세요.</p>
+        <p data-i18n="footerDescription">MBTI를 관계를 이해하는 참고 자료로 활용해보세요.</p>
         <div class="footer-links">
-          <a href="/blog/">{% if language == "ko" or not language %}칼럼 허브{% else %}Columns{% endif %}</a>
-          <a href="/about/">About</a>
-          <a href="/privacy-policy/">개인정보 처리방침</a>
-          <a href="/terms/">이용약관</a>
-          <a href="/contact/">Contact</a>
+          <a href="/blog/" data-i18n="columns">칼럼 허브</a>
+          <a href="/about/" data-i18n="about">서비스 소개</a>
+          <a href="/privacy-policy/" data-i18n="privacy">개인정보 처리방침</a>
+          <a href="/terms/" data-i18n="terms">이용약관</a>
+          <a href="/contact/" data-i18n="contact">문의하기</a>
         </div>
         <div class="footer-bottom">
           <span>© 2026 MBTI MATCH</span>
-          <span>궁합 점수는 관계의 결과를 예측하지 않는 참고 지표입니다.</span>
+          <span data-i18n="footerDisclaimer">궁합 점수는 관계의 결과를 예측하지 않는 참고 지표입니다.</span>
         </div>
       </div>
     </footer>
+    <script src="/assets/editorial-language.js" defer></script>
   </body>
 </html>

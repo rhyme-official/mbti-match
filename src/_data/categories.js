@@ -1,6 +1,7 @@
 module.exports = [
   {
     slug: "types",
+    translationKey: "categoryTypes",
     eyebrow: "16 PERSONALITY TYPES",
     title: "16개 MBTI 유형",
     pageTitle: "16개 MBTI 유형",
@@ -11,6 +12,7 @@ module.exports = [
   },
   {
     slug: "love-compatibility",
+    translationKey: "categoryLove",
     eyebrow: "LOVE & COMPATIBILITY",
     title: "연애와 궁합",
     pageTitle: "연애와 MBTI 궁합",
@@ -21,6 +23,7 @@ module.exports = [
   },
   {
     slug: "relationships",
+    translationKey: "categoryRelationships",
     eyebrow: "RELATIONSHIPS & COMMUNICATION",
     title: "인간관계와 소통",
     pageTitle: "인간관계와 소통",
@@ -31,6 +34,7 @@ module.exports = [
   },
   {
     slug: "mbti-guide",
+    translationKey: "categoryGuide",
     eyebrow: "MBTI GUIDE",
     title: "MBTI 가이드",
     pageTitle: "MBTI 가이드",

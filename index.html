@@ -69,7 +69,7 @@
 
       <nav class="main-nav" aria-label="주요 정보">
 
-        <a class="main-nav-link" href="/blog/" lang="ko">칼럼</a>
+        <a class="main-nav-link" href="/blog/" data-editorial-i18n="columns">칼럼</a>
 
         <button class="main-nav-link" id="header-info-button" data-content="calculation">
           궁합 계산 방법
@@ -413,19 +413,18 @@
       </div>
     </section>
 
-    <section class="content-section editorial-home-section" lang="ko" dir="ltr">
+    <section class="content-section editorial-home-section">
       <div class="content-section-inner">
         <div class="content-section-heading">
-          <span class="content-section-label">MBTI MATCH GUIDE</span>
-          <h2>관계와 MBTI를 더 알아보기</h2>
-          <p>유형을 단정적인 답으로 보기보다, 서로의 차이를 이해하는 참고 자료로 활용해보세요.</p>
+          <h2 data-editorial-i18n="hubTitle">관계와 MBTI를 더 알아보기</h2>
+          <p data-editorial-i18n="hubIntro">유형을 단정적인 답으로 보기보다, 서로의 차이를 이해하는 참고 자료로 활용해보세요.</p>
         </div>
+        <p class="editorial-source-notice" data-source-language="ko">번역이 제공되지 않는 칼럼은 원문 언어로 표시됩니다.</p>
         <div class="editorial-category-grid">
           {% for category in categories %}
             <a class="editorial-category-card" href="/blog/{{ category.slug }}/">
-              <span>{{ category.eyebrow }}</span>
-              <h3>{{ category.title }}</h3>
-              <p>{{ category.description }}</p>
+              <h3 data-editorial-i18n="{{ category.translationKey }}">{{ category.title }}</h3>
+              <p lang="ko" dir="ltr">{{ category.description }}</p>
               <span class="editorial-card-arrow" aria-hidden="true">→</span>
             </a>
           {% endfor %}
@@ -433,14 +432,13 @@
       </div>
     </section>
 
-    <section class="content-section editorial-home-section editorial-featured-section" lang="ko" dir="ltr">
+    <section class="content-section editorial-home-section editorial-featured-section">
       <div class="content-section-inner">
         <div class="editorial-section-heading">
           <div class="content-section-heading">
-            <span class="content-section-label">EDITOR'S PICK</span>
-            <h2>편집자 추천</h2>
+            <h2 data-editorial-i18n="editorPick">편집자 추천</h2>
           </div>
-          <a class="editorial-text-link" href="/blog/">칼럼 모두 보기 <span aria-hidden="true">→</span></a>
+          <a class="editorial-text-link" href="/blog/"><span data-editorial-i18n="columns">칼럼 모두 보기</span> <span aria-hidden="true">→</span></a>
         </div>
         <div class="editorial-article-grid">
           {% for article in collections.featuredArticles %}
@@ -450,14 +448,13 @@
       </div>
     </section>
 
-    <section class="content-section editorial-home-section" lang="ko" dir="ltr">
+    <section class="content-section editorial-home-section">
       <div class="content-section-inner">
         <div class="editorial-section-heading">
           <div class="content-section-heading">
-            <span class="content-section-label">LATEST ARTICLES</span>
-            <h2>최신 칼럼</h2>
+            <h2 data-editorial-i18n="latest">최신 칼럼</h2>
           </div>
-          <a class="editorial-text-link" href="/blog/">칼럼 허브 <span aria-hidden="true">→</span></a>
+          <a class="editorial-text-link" href="/blog/"><span data-editorial-i18n="columns">칼럼 허브</span> <span aria-hidden="true">→</span></a>
         </div>
         <div class="editorial-article-grid">
           {% for article in collections.latestArticles %}
@@ -859,6 +856,7 @@
 
 
   <script src="script.js"></script>
+  <script src="/assets/editorial-language.js" defer></script>
 
 </body>
 </html>

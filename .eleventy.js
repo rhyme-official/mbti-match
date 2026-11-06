@@ -1,3 +1,5 @@
+const editorialLocales = require("./src/_data/editorial");
+
 const supportedCategories = new Set([
   "types",
   "love-compatibility",
@@ -32,6 +34,11 @@ const textDirection = (language) => {
 };
 
 module.exports = function (eleventyConfig) {
+  eleventyConfig.addGlobalData(
+    "supportedLanguages",
+    Object.keys(editorialLocales.languages),
+  );
+
   eleventyConfig.addPassthroughCopy({
     "script.js": "script.js",
     "style.css": "style.css",
@@ -187,7 +194,7 @@ module.exports = function (eleventyConfig) {
       data: "src/_data",
       output: "dist",
     },
-    templateFormats: ["html", "md", "njk"],
+    templateFormats: ["html", "md", "njk", "11ty.js"],
     htmlTemplateEngine: "njk",
     markdownTemplateEngine: "njk",
     passthroughFileCopy: true,

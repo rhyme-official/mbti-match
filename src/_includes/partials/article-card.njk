@@ -1,7 +1,7 @@
 {% set articleCategory = categories | categoryBySlug(article.data.category) %}
 <a class="article-card" href="{{ article.url }}">
-  <span class="article-card-category">{{ articleCategory.title }}</span>
-  <h3>{{ article.data.title }}</h3>
-  <p>{{ article.data.summary }}</p>
-  <span class="article-card-meta">{{ article.data.date | formatDate(article.data.language or "ko-KR") }} · {{ article.data.author }}</span>
+  <span class="article-card-category" data-editorial-i18n="{{ articleCategory.translationKey }}">{{ articleCategory.title }}</span>
+  <h3 lang="{{ article.data.language }}" dir="{{ article.data.language | textDirection }}">{{ article.data.title }}</h3>
+  <p lang="{{ article.data.language }}" dir="{{ article.data.language | textDirection }}">{{ article.data.summary }}</p>
+  <span class="article-card-meta"><time datetime="{{ article.data.date }}" data-localized-date>{{ article.data.date | formatDate(article.data.language or "ko-KR") }}</time> · <span lang="{{ article.data.language }}">{{ article.data.author }}</span></span>
 </a>

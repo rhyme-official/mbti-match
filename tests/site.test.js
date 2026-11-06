@@ -2,6 +2,8 @@ const assert = require("node:assert/strict");
 const { readFileSync, existsSync, readdirSync } = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
+const vm = require("node:vm");
+const editorialLocales = require("../src/_data/editorial");
 
 const root = path.resolve(__dirname, "..");
 const output = path.join(root, "dist");
@@ -90,6 +92,10 @@ test("copies the existing calculator and advertising files unchanged", () => {
       `${file} should be passed through without modification`,
     );
   }
+  assert.equal(
+    readOutput("assets/editorial-language.js"),
+    readFileSync(path.join(root, "src/assets/editorial-language.js"), "utf8"),
+  );
 });
 
 test("all generated HTML pages have unique titles, descriptions, and canonicals", () => {
@@ -140,20 +146,23 @@ test("internal links in generated pages resolve to built files", () => {
 test("renders article navigation, reading metadata, and internal links", () => {
   const article = readOutput("blog/relationship-conversation-start/index.html");
 
-  assert.match(article, /<h1>MBTI를 관계를 이해하는 대화의 출발점으로 활용하는 법<\/h1>/);
+  assert.match(article, /<h1 lang="ko" dir="ltr">MBTI를 관계를 이해하는 대화의 출발점으로 활용하는 법<\/h1>/);
   assert.match(article, /aria-label="목차"/);
-  assert.match(article, /읽는 시간 약 \d+분/);
+  assert.match(article, /data-i18n="readTime" data-i18n-minutes="\d+"/);
+  assert.match(article, /class="article-body" lang="ko" dir="ltr"/);
+  assert.match(article, /data-source-language="ko"/);
   assert.match(article, /href="\/blog\/mbti-preferences-four-pairs\/"/);
   assert.match(article, /href="\/#selection-screen"/);
   assert.equal((article.match(/class="article-summary"/g) || []).length, 1);
   assert.match(readOutput("blog/index.html"), /최신 칼럼/);
-  assert.match(readOutput("index.html"), />칼럼<\/a>/);
+  assert.match(readOutput("index.html"), /data-editorial-i18n="columns">칼럼<\/a>/);
 });
 
 test("accepts valid language tags and assigns right-to-left direction", () => {
   const collections = {};
   const filters = {};
   require("../.eleventy.js")({
+    addGlobalData() {},
     addPassthroughCopy() {},
     addCollection(name, callback) {
       collections[name] = callback;
@@ -204,4 +213,143 @@ test("accepts valid language tags and assigns right-to-left direction", () => {
   ]) {
     assert.ok(filters.formatDate("2026-10-25", locale), `date locale ${locale}`);
   }
+});
+
+test("shares all homepage languages with the editorial UI translations", () => {
+  const homepage = readOutput("index.html");
+  const blog = readOutput("blog/index.html");
+  const localeData = JSON.parse(readOutput("assets/editorial-locales.json"));
+  const homepageLanguages = Array.from(
+    homepage.matchAll(/<option value="([^"]+)">/g),
+    (match) => match[1],
+  );
+
+  assert.deepEqual(localeData, editorialLocales);
+  assert.deepEqual(Object.keys(localeData.languages), homepageLanguages);
+  assert.deepEqual(Object.keys(localeData.messages), homepageLanguages);
+  const koreanKeys = Object.keys(localeData.messages.ko).sort();
+  for (const [language, messages] of Object.entries(localeData.messages)) {
+    assert.deepEqual(
+      Object.keys(messages).sort(),
+      koreanKeys,
+      `editorial UI strings should be complete for ${language}`,
+    );
+  }
+  assert.equal(localeData.languages.ar.dir, "rtl");
+  assert.match(homepage, /data-editorial-i18n="columns"/);
+  assert.match(blog, /id="language-selector"/);
+  assert.doesNotMatch(homepage, /id="editorial-locale-data"/);
+});
+
+test("restores the selected editorial language and applies RTL without changing routes", async () => {
+  const localeData = JSON.parse(readOutput("assets/editorial-locales.json"));
+  const source = readFileSync(
+    path.join(root, "src/assets/editorial-language.js"),
+    "utf8",
+  );
+
+  async function loadEditorialPage(savedLanguage, editorialSite = true) {
+    const storedValues = new Map(savedLanguage ? [["mbti-match-language", savedLanguage]] : []);
+    const heading = editorialSite
+      ? { dataset: { i18n: "calculator" }, textContent: "궁합 계산기" }
+      : { dataset: { editorialI18n: "editorPick" }, textContent: "편집자 추천" };
+    const notice = {
+      dataset: { sourceLanguage: "ko" },
+      hidden: false,
+      textContent: "",
+    };
+    const localizedDate = {
+      dateTime: "2026-10-25",
+      textContent: "original date",
+    };
+    const listeners = {};
+    const languageSelector = {
+      value: "",
+      addEventListener(eventName, listener) {
+        listeners[eventName] = listener;
+      },
+    };
+    const document = {
+      body: { classList: { contains: () => editorialSite } },
+      documentElement: { lang: "ko", dir: "ltr" },
+      getElementById(id) {
+        return languageSelector;
+      },
+      querySelectorAll(selector) {
+        if (
+          selector === "[data-i18n], [data-editorial-i18n]" ||
+          selector === "[data-editorial-i18n]"
+        ) return [heading];
+        if (selector === "[data-source-language]") return [notice];
+        if (selector === "time[data-localized-date]") return [localizedDate];
+        return [];
+      },
+    };
+    const localStorage = {
+      getItem: (key) => storedValues.get(key) || null,
+      setItem: (key, value) => storedValues.set(key, value),
+    };
+
+    const fetch = async () => ({ ok: true, json: async () => localeData });
+    vm.runInNewContext(source, { document, localStorage, fetch });
+    await new Promise((resolve) => setImmediate(resolve));
+    return {
+      document,
+      heading,
+      languageSelector,
+      listeners,
+      localStorage,
+      localizedDate,
+      notice,
+    };
+  }
+
+  for (const language of [
+    "ko",
+    "en",
+    "ja",
+    "zh-CN",
+    "zh-TW",
+    "es",
+    "fr",
+    "de",
+    "ar",
+    "hi",
+  ]) {
+    const page = await loadEditorialPage(language);
+    const locale = localeData.languages[language];
+    const expectedDate = new Intl.DateTimeFormat(locale.locale, {
+      dateStyle: "long",
+      timeZone: "UTC",
+    }).format(new Date("2026-10-25T00:00:00Z"));
+
+    assert.equal(page.languageSelector.value, language);
+    assert.equal(page.document.documentElement.lang, locale.locale);
+    assert.equal(page.document.documentElement.dir, locale.dir);
+    assert.equal(page.heading.textContent, localeData.messages[language].calculator);
+    assert.equal(page.localizedDate.textContent, expectedDate);
+    assert.equal(page.notice.hidden, language === "ko");
+  }
+
+  const page = await loadEditorialPage("en");
+  assert.equal(page.languageSelector.value, "en");
+  assert.equal(page.document.documentElement.lang, "en-US");
+  assert.equal(page.heading.textContent, "Compatibility calculator");
+  assert.equal(page.notice.hidden, false);
+
+  page.languageSelector.value = "ar";
+  page.listeners.change();
+  assert.equal(page.document.documentElement.dir, "rtl");
+  assert.equal(page.localStorage.getItem("mbti-match-language"), "ar");
+
+  const restoredPage = await loadEditorialPage(
+    page.localStorage.getItem("mbti-match-language"),
+  );
+  assert.equal(restoredPage.languageSelector.value, "ar");
+  assert.equal(restoredPage.document.documentElement.dir, "rtl");
+  assert.equal(restoredPage.heading.textContent, "حاسبة التوافق");
+
+  const homepage = await loadEditorialPage("en", false);
+  assert.equal(homepage.document.documentElement.lang, "en-US");
+  assert.equal(homepage.heading.textContent, "Editor's picks");
 });
