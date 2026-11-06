@@ -145,4 +145,63 @@ test("renders article navigation, reading metadata, and internal links", () => {
   assert.match(article, /읽는 시간 약 \d+분/);
   assert.match(article, /href="\/blog\/mbti-preferences-four-pairs\/"/);
   assert.match(article, /href="\/#selection-screen"/);
+  assert.equal((article.match(/class="article-summary"/g) || []).length, 1);
+  assert.match(readOutput("blog/index.html"), /최신 칼럼/);
+  assert.match(readOutput("index.html"), />칼럼<\/a>/);
+});
+
+test("accepts valid language tags and assigns right-to-left direction", () => {
+  const collections = {};
+  const filters = {};
+  require("../.eleventy.js")({
+    addPassthroughCopy() {},
+    addCollection(name, callback) {
+      collections[name] = callback;
+    },
+    addFilter(name, callback) {
+      filters[name] = callback;
+    },
+  });
+
+  assert.deepEqual(
+    collections.publishedArticles({
+      getFilteredByGlob: () => [
+        {
+          inputPath: "src/content/articles/test.md",
+          data: {
+            articleId: "test",
+            language: "bn-IN",
+            slug: "test",
+            title: "Test",
+            description: "Test article",
+            summary: "Summary",
+            category: "relationships",
+            date: "2026-01-01",
+            status: "draft",
+            author: "Test",
+            image: "",
+          },
+        },
+      ],
+    }),
+    [],
+  );
+  assert.equal(filters.textDirection("ar-EG"), "rtl");
+  assert.equal(filters.textDirection("fa"), "rtl");
+  assert.equal(filters.textDirection("ja"), "ltr");
+  for (const locale of [
+    "ko",
+    "en",
+    "ja",
+    "zh-CN",
+    "zh-TW",
+    "es",
+    "fr",
+    "de",
+    "ar",
+    "hi",
+    "bn-IN",
+  ]) {
+    assert.ok(filters.formatDate("2026-10-25", locale), `date locale ${locale}`);
+  }
 });

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ language or 'ko' }}" dir="{% if language == 'ar' %}rtl{% else %}ltr{% endif %}">
+<html lang="{{ language or 'ko' }}" dir="{{ language | textDirection }}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,9 +32,9 @@
           <span class="brand-mark">M</span>
           <span class="brand-name">MBTI MATCH</span>
         </a>
-        <nav class="editorial-nav" aria-label="주요 메뉴">
+        <nav class="editorial-nav" aria-label="{% if language == 'ko' or not language %}주요 메뉴{% else %}Main navigation{% endif %}">
           <a href="/">궁합 계산기</a>
-          <a href="/blog/">콘텐츠 허브</a>
+          <a href="/blog/">{% if language == "ko" or not language %}칼럼 허브{% else %}Columns{% endif %}</a>
           <a href="/blog/types/">16개 유형</a>
           <a href="/blog/love-compatibility/">연애와 궁합</a>
           <a href="/blog/relationships/">인간관계</a>
@@ -53,7 +53,7 @@
         </div>
         <p>MBTI를 관계를 이해하는 참고 자료로 활용해보세요.</p>
         <div class="footer-links">
-          <a href="/blog/">콘텐츠 허브</a>
+          <a href="/blog/">{% if language == "ko" or not language %}칼럼 허브{% else %}Columns{% endif %}</a>
           <a href="/about/">About</a>
           <a href="/privacy-policy/">개인정보 처리방침</a>
           <a href="/terms/">이용약관</a>

@@ -1,24 +1,3 @@
-const supportedLanguages = new Set([
-  "ko",
-  "en",
-  "ja",
-  "zh-CN",
-  "zh-TW",
-  "es",
-  "fr",
-  "de",
-  "pt-BR",
-  "hi",
-  "id",
-  "vi",
-  "tr",
-  "it",
-  "ru",
-  "nl",
-  "pl",
-  "ar",
-]);
-
 const supportedCategories = new Set([
   "types",
   "love-compatibility",
@@ -31,6 +10,26 @@ const getArticles = (collectionApi) =>
 
 const sortByDate = (articles) =>
   articles.sort((a, b) => new Date(b.data.date) - new Date(a.data.date));
+
+const isValidLanguageTag = (language) => {
+  if (typeof language !== "string") {
+    return false;
+  }
+  try {
+    return Intl.getCanonicalLocales(language).length === 1;
+  } catch {
+    return false;
+  }
+};
+
+const textDirection = (language) => {
+  const primaryLanguage = String(language || "ko").toLowerCase().split("-")[0];
+  return ["ar", "ckb", "dv", "fa", "he", "ur", "ps", "sd", "ug", "yi"].includes(
+    primaryLanguage,
+  )
+    ? "rtl"
+    : "ltr";
+};
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({
@@ -80,7 +79,7 @@ module.exports = function (eleventyConfig) {
         Number.isNaN(new Date(date).valueOf()) ||
         !author ||
         (image && !imageAlt) ||
-        !supportedLanguages.has(language)
+        !isValidLanguageTag(language)
       ) {
         throw new Error(
           `Article is missing required metadata or has an unsupported status, language, or category: ${article.inputPath}`,
@@ -160,12 +159,14 @@ module.exports = function (eleventyConfig) {
     categories.find((category) => category.slug === slug),
   );
 
-  eleventyConfig.addFilter("formatDate", (value) => {
+  eleventyConfig.addFilter("textDirection", textDirection);
+
+  eleventyConfig.addFilter("formatDate", (value, locale = "ko-KR") => {
     const date = new Date(`${value}T00:00:00Z`);
     if (Number.isNaN(date.valueOf())) {
       throw new Error(`Invalid article date: ${value}`);
     }
-    return new Intl.DateTimeFormat("ko-KR", {
+    return new Intl.DateTimeFormat(locale, {
       dateStyle: "long",
       timeZone: "UTC",
     }).format(date);
