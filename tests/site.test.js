@@ -40,12 +40,18 @@ test("builds the requested pages at their stable public URLs", () => {
     assert.ok(existsSync(path.join(output, page)), `missing ${page}`);
   }
 
-  assert.ok(
-    !existsSync(
-      path.join(output, "en/blog/relationship-conversation-start/index.html"),
-    ),
-    "unreviewed translation drafts must not be published",
-  );
+  for (const language of Object.keys(editorialLocales.languages)) {
+    if (language === "ko") continue;
+    for (const slug of [
+      "relationship-conversation-start",
+      "mbti-preferences-four-pairs",
+    ]) {
+      assert.ok(
+        existsSync(path.join(output, language, "blog", slug, "index.html")),
+        `missing ${language} translation for ${slug}`,
+      );
+    }
+  }
 });
 
 test("emits canonical metadata and keeps unfinished policy pages out of indexing", () => {
@@ -61,10 +67,13 @@ test("emits canonical metadata and keeps unfinished policy pages out of indexing
   assert.match(privacy, /<meta name="robots" content="noindex, nofollow">/);
   assert.match(terms, /<meta name="robots" content="noindex, nofollow">/);
   assert.match(contact, /<meta name="robots" content="noindex, nofollow">/);
-  assert.doesNotMatch(article, /rel="alternate" hreflang=/);
+  assert.equal(
+    (article.match(/rel="alternate" hreflang=/g) || []).length,
+    Object.keys(editorialLocales.languages).length,
+  );
 });
 
-test("sitemap lists indexable pages and only published Korean articles", () => {
+test("sitemap lists indexable pages and all published article translations", () => {
   const sitemap = readOutput("sitemap.xml");
 
   for (const path of [
@@ -81,7 +90,12 @@ test("sitemap lists indexable pages and only published Korean articles", () => {
     assert.ok(sitemap.includes(`https://mbtimatchtest.com${path}`));
   }
 
-  assert.doesNotMatch(sitemap, /privacy-policy|\/terms\/|\/contact\/|\/en\//);
+  assert.doesNotMatch(sitemap, /privacy-policy|\/terms\/|\/contact\//);
+  for (const language of Object.keys(editorialLocales.languages)) {
+    if (language !== "ko") {
+      assert.ok(sitemap.includes(`https://mbtimatchtest.com/${language}/blog/`));
+    }
+  }
 });
 
 test("copies the existing calculator and advertising files unchanged", () => {
@@ -121,6 +135,52 @@ test("all generated HTML pages have unique titles, descriptions, and canonicals"
   }
 });
 
+test("localizes category descriptions and intros in every editorial locale", () => {
+  const categoryKeys = [
+    "categoryTypesDescription",
+    "categoryTypesIntro",
+    "categoryLoveDescription",
+    "categoryLoveIntro",
+    "categoryRelationshipsDescription",
+    "categoryRelationshipsIntro",
+    "categoryGuideDescription",
+    "categoryGuideIntro",
+  ];
+
+  for (const language of Object.keys(editorialLocales.languages)) {
+    for (const key of categoryKeys) {
+      assert.equal(
+        typeof editorialLocales.messages[language][key],
+        "string",
+        `missing ${key} for ${language}`,
+      );
+      assert.ok(editorialLocales.messages[language][key].trim(), `empty ${key} for ${language}`);
+    }
+  }
+
+  const hub = readOutput("blog/index.html");
+  for (const key of [
+    "categoryTypesDescription",
+    "categoryLoveDescription",
+    "categoryRelationshipsDescription",
+    "categoryGuideDescription",
+  ]) {
+    assert.ok(hub.includes(`data-i18n="${key}"`), `category card missing ${key}`);
+  }
+
+  for (const [page, key] of [
+    ["blog/types/index.html", "categoryTypesIntro"],
+    ["blog/love-compatibility/index.html", "categoryLoveIntro"],
+    ["blog/relationships/index.html", "categoryRelationshipsIntro"],
+    ["blog/mbti-guide/index.html", "categoryGuideIntro"],
+  ]) {
+    assert.ok(
+      readOutput(page).includes(`data-i18n="${key}"`),
+      `${page} missing localized intro key ${key}`,
+    );
+  }
+});
+
 test("internal links in generated pages resolve to built files", () => {
   for (const file of findHtmlFiles()) {
     const html = readFileSync(file, "utf8");
@@ -147,6 +207,8 @@ test("renders article navigation, reading metadata, and internal links", () => {
   const article = readOutput("blog/relationship-conversation-start/index.html");
 
   assert.match(article, /<h1 lang="ko" dir="ltr">MBTI를 관계를 이해하는 대화의 출발점으로 활용하는 법<\/h1>/);
+  assert.match(readFileSync(path.join(root, "style.css"), "utf8"), /grid-template-columns: minmax\(0, var\(--reading-width\)\) minmax\(0, 240px\)/);
+  assert.match(readFileSync(path.join(root, "style.css"), "utf8"), /radial-gradient\(ellipse at 50% 20%/);
   assert.match(article, /aria-label="목차"/);
   assert.match(article, /data-i18n="readTime" data-i18n-minutes="\d+"/);
   assert.match(article, /class="article-body" lang="ko" dir="ltr"/);
@@ -154,8 +216,34 @@ test("renders article navigation, reading metadata, and internal links", () => {
   assert.match(article, /href="\/blog\/mbti-preferences-four-pairs\/"/);
   assert.match(article, /href="\/#selection-screen"/);
   assert.equal((article.match(/class="article-summary"/g) || []).length, 1);
+  assert.match(readOutput("blog/index.html"), /data-article-translation="en"/);
   assert.match(readOutput("blog/index.html"), /최신 칼럼/);
   assert.match(readOutput("index.html"), /data-editorial-i18n="columns">칼럼<\/a>/);
+});
+
+test("publishes fully localized article pages with translated body language", () => {
+  for (const language of Object.keys(editorialLocales.languages)) {
+    if (language === "ko") continue;
+    for (const slug of [
+      "relationship-conversation-start",
+      "mbti-preferences-four-pairs",
+    ]) {
+      const article = readOutput(`${language}/blog/${slug}/index.html`);
+      const body = article.match(/<div class="article-body"[^>]*>([\s\S]*?)<\/div>/)?.[1];
+      assert.ok(body, `missing article body for ${language}/${slug}`);
+      assert.doesNotMatch(body, /[\uAC00-\uD7AF]/, `untranslated Korean in ${language}/${slug}`);
+      assert.match(
+        article,
+        new RegExp(`<html lang="${language.replace("-", "\\-")}" dir="${editorialLocales.languages[language].dir}"`),
+      );
+      assert.match(article, new RegExp(`<h1 lang="${language.replace("-", "\\-")}"`));
+      assert.match(article, new RegExp(`class="article-body" lang="${language.replace("-", "\\-")}"`));
+      assert.match(
+        article,
+        new RegExp(`rel="alternate" hreflang="${language.replace("-", "\\-")}"`),
+      );
+    }
+  }
 });
 
 test("accepts valid language tags and assigns right-to-left direction", () => {
@@ -241,14 +329,19 @@ test("shares all homepage languages with the editorial UI translations", () => {
   assert.doesNotMatch(homepage, /id="editorial-locale-data"/);
 });
 
-test("restores the selected editorial language and applies RTL without changing routes", async () => {
+test("restores language, selects translated articles, and applies RTL", async () => {
   const localeData = JSON.parse(readOutput("assets/editorial-locales.json"));
   const source = readFileSync(
     path.join(root, "src/assets/editorial-language.js"),
     "utf8",
   );
 
-  async function loadEditorialPage(savedLanguage, editorialSite = true) {
+  async function loadEditorialPage(
+    savedLanguage,
+    editorialSite = true,
+    articleTranslation = null,
+    cardTranslation = null,
+  ) {
     const storedValues = new Map(savedLanguage ? [["mbti-match-language", savedLanguage]] : []);
     const heading = editorialSite
       ? { dataset: { i18n: "calculator" }, textContent: "궁합 계산기" }
@@ -262,7 +355,27 @@ test("restores the selected editorial language and applies RTL without changing 
       dateTime: "2026-10-25",
       textContent: "original date",
     };
+    const cardTitle = { textContent: "Korean title", lang: "ko", dir: "ltr" };
+    const cardSummary = { textContent: "Korean summary", lang: "ko", dir: "ltr" };
+    const cardDate = { dateTime: "2026-10-25", textContent: "original date" };
+    const cardAuthor = { lang: "ko" };
+    const card = cardTranslation
+      ? {
+          href: "/blog/relationship-conversation-start/",
+          querySelector(selector) {
+            if (selector.startsWith("[data-article-translation=")) {
+              return { dataset: cardTranslation };
+            }
+            if (selector === "h3") return cardTitle;
+            if (selector === "p") return cardSummary;
+            if (selector === "time[data-localized-date]") return cardDate;
+            if (selector === "[data-article-author]") return cardAuthor;
+            return null;
+          },
+        }
+      : null;
     const listeners = {};
+    let navigatedTo = "";
     const languageSelector = {
       value: "",
       addEventListener(eventName, listener) {
@@ -271,17 +384,23 @@ test("restores the selected editorial language and applies RTL without changing 
     };
     const document = {
       body: { classList: { contains: () => editorialSite } },
-      documentElement: { lang: "ko", dir: "ltr" },
+      documentElement: { lang: "ko", dir: "ltr", dataset: { pageLanguage: "ko" } },
       getElementById(id) {
         return languageSelector;
       },
       querySelectorAll(selector) {
+        if (selector === 'link[rel="alternate"][hreflang]') {
+          return articleTranslation ? [articleTranslation] : [];
+        }
+        if (selector === "[data-article-card]") return card ? [card] : [];
         if (
           selector === "[data-i18n], [data-editorial-i18n]" ||
           selector === "[data-editorial-i18n]"
         ) return [heading];
         if (selector === "[data-source-language]") return [notice];
-        if (selector === "time[data-localized-date]") return [localizedDate];
+        if (selector === "time[data-localized-date]") {
+          return card ? [localizedDate, cardDate] : [localizedDate];
+        }
         return [];
       },
     };
@@ -291,7 +410,15 @@ test("restores the selected editorial language and applies RTL without changing 
     };
 
     const fetch = async () => ({ ok: true, json: async () => localeData });
-    vm.runInNewContext(source, { document, localStorage, fetch });
+    const window = {
+      location: {
+        href: "https://mbtimatchtest.com/blog/relationship-conversation-start/",
+        assign(url) {
+          navigatedTo = url;
+        },
+      },
+    };
+    vm.runInNewContext(source, { document, localStorage, fetch, window });
     await new Promise((resolve) => setImmediate(resolve));
     return {
       document,
@@ -300,6 +427,12 @@ test("restores the selected editorial language and applies RTL without changing 
       listeners,
       localStorage,
       localizedDate,
+      card,
+      cardTitle,
+      cardSummary,
+      cardDate,
+      cardAuthor,
+      navigatedTo,
       notice,
     };
   }
@@ -348,6 +481,30 @@ test("restores the selected editorial language and applies RTL without changing 
   assert.equal(restoredPage.languageSelector.value, "ar");
   assert.equal(restoredPage.document.documentElement.dir, "rtl");
   assert.equal(restoredPage.heading.textContent, "حاسبة التوافق");
+
+  const translatedArticle = await loadEditorialPage("en", true, {
+    hreflang: "en",
+    href: "https://mbtimatchtest.com/en/blog/relationship-conversation-start/",
+  });
+  assert.equal(
+    translatedArticle.navigatedTo,
+    "https://mbtimatchtest.com/en/blog/relationship-conversation-start/",
+  );
+  assert.equal(
+    translatedArticle.localStorage.getItem("mbti-match-language"),
+    "en",
+  );
+
+  const translatedCard = await loadEditorialPage("ja", true, null, {
+    url: "/ja/blog/relationship-conversation-start/",
+    title: "日本語のタイトル",
+    summary: "日本語の概要",
+    date: "2026-10-25",
+  });
+  assert.equal(translatedCard.card.href, "/ja/blog/relationship-conversation-start/");
+  assert.equal(translatedCard.cardTitle.textContent, "日本語のタイトル");
+  assert.equal(translatedCard.cardSummary.textContent, "日本語の概要");
+  assert.equal(translatedCard.cardTitle.lang, "ja");
 
   const homepage = await loadEditorialPage("en", false);
   assert.equal(homepage.document.documentElement.lang, "en-US");

@@ -26,7 +26,7 @@ sitemap: true
         <a class="editorial-category-card" href="/blog/{{ category.slug }}/">
           <span>{{ category.eyebrow }}</span>
           <h3 data-i18n="{{ category.translationKey }}">{{ category.title }}</h3>
-          <p lang="ko" dir="ltr">{{ category.description }}</p>
+          <p data-i18n="{{ category.translationKey }}Description">{{ category.description }}</p>
           <span class="editorial-card-arrow" aria-hidden="true">→</span>
         </a>
       {% endfor %}

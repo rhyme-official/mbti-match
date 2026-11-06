@@ -162,6 +162,14 @@ module.exports = function (eleventyConfig) {
     articles.filter((article) => article.data.articleId === articleId),
   );
 
+  eleventyConfig.addFilter("articleTranslation", (articles, articleId, language) =>
+    articles.find(
+      (article) =>
+        article.data.articleId === articleId &&
+        article.data.language === language,
+    ),
+  );
+
   eleventyConfig.addFilter("categoryBySlug", (categories, slug) =>
     categories.find((category) => category.slug === slug),
   );

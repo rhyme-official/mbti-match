@@ -17,13 +17,13 @@ layout: layouts/base.njk
       </div>
     </header>
 
-    <p class="editorial-source-notice" data-source-language="{{ language or 'ko' }}">이 글은 한국어 원문입니다. 번역 콘텐츠가 제공되지 않는 경우 원문으로 표시됩니다.</p>
-
     {% if summary %}
       <div class="article-summary" lang="{{ language or 'ko' }}" dir="{{ language | textDirection }}">
         <p>{{ summary }}</p>
       </div>
     {% endif %}
+
+    <p class="editorial-source-notice" data-source-language="{{ language or 'ko' }}">이 글은 한국어 원문입니다. 번역 콘텐츠가 제공되지 않는 경우 원문으로 표시됩니다.</p>
 
     {% if image %}
       <figure class="article-hero-image">

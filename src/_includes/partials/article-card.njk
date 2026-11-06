@@ -1,7 +1,13 @@
 {% set articleCategory = categories | categoryBySlug(article.data.category) %}
-<a class="article-card" href="{{ article.url }}">
+<a class="article-card" href="{{ article.url }}" data-article-card>
   <span class="article-card-category" data-editorial-i18n="{{ articleCategory.translationKey }}">{{ articleCategory.title }}</span>
   <h3 lang="{{ article.data.language }}" dir="{{ article.data.language | textDirection }}">{{ article.data.title }}</h3>
   <p lang="{{ article.data.language }}" dir="{{ article.data.language | textDirection }}">{{ article.data.summary }}</p>
-  <span class="article-card-meta"><time datetime="{{ article.data.date }}" data-localized-date>{{ article.data.date | formatDate(article.data.language or "ko-KR") }}</time> · <span lang="{{ article.data.language }}">{{ article.data.author }}</span></span>
+  <span class="article-card-meta"><time datetime="{{ article.data.date }}" data-localized-date>{{ article.data.date | formatDate(article.data.language or "ko-KR") }}</time> · <span lang="{{ article.data.language }}" data-article-author>{{ article.data.author }}</span></span>
+  {% for code in supportedLanguages %}
+    {% set translatedArticle = collections.publishedArticles | articleTranslation(article.data.articleId, code) %}
+    {% if translatedArticle %}
+      <span hidden data-article-translation="{{ code }}" data-title="{{ translatedArticle.data.title | escape }}" data-summary="{{ translatedArticle.data.summary | escape }}" data-url="{{ translatedArticle.url }}" data-date="{{ translatedArticle.data.date }}"></span>
+    {% endif %}
+  {% endfor %}
 </a>

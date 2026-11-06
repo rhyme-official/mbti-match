@@ -36,6 +36,17 @@
           language = "ko";
         }
 
+        const articleTranslation = Array.from(
+          document.querySelectorAll('link[rel="alternate"][hreflang]'),
+        ).find((link) => link.hreflang === language);
+        if (articleTranslation && articleTranslation.href !== window.location.href) {
+          try {
+            localStorage.setItem(storageKey, language);
+          } catch {}
+          window.location.assign(articleTranslation.href);
+          return;
+        }
+
         const config = editorial.languages[language];
         const messages = editorial.messages[language];
         document.documentElement.lang = config.locale;
@@ -51,6 +62,37 @@
           const message = messages[key];
           if (message) {
             element.textContent = formatMessage(message, element, language);
+          }
+        }
+
+        for (const card of document.querySelectorAll("[data-article-card]")) {
+          const translation = card.querySelector(
+            `[data-article-translation="${language}"]`,
+          );
+          if (!translation) {
+            continue;
+          }
+
+          card.href = translation.dataset.url;
+          const title = card.querySelector("h3");
+          const summary = card.querySelector("p");
+          const date = card.querySelector("time[data-localized-date]");
+          const author = card.querySelector("[data-article-author]");
+          if (title) {
+            title.textContent = translation.dataset.title;
+            title.lang = language;
+            title.dir = config.dir;
+          }
+          if (summary) {
+            summary.textContent = translation.dataset.summary;
+            summary.lang = language;
+            summary.dir = config.dir;
+          }
+          if (date) {
+            date.dateTime = translation.dataset.date;
+          }
+          if (author) {
+            author.lang = language;
           }
         }
 
@@ -91,9 +133,9 @@
         applyLanguage(languageSelector.value);
       });
 
-      let savedLanguage = "ko";
+      let savedLanguage = document.documentElement.dataset.pageLanguage || "ko";
       try {
-        savedLanguage = localStorage.getItem(storageKey) || "ko";
+        savedLanguage = localStorage.getItem(storageKey) || savedLanguage;
       } catch {}
       applyLanguage(savedLanguage);
     })
