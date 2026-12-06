@@ -2909,24 +2909,24 @@ Object.entries(relationshipAnalysisTranslations).forEach(
 );
 
 const deepAnalysisLabels = {
-  ko: ["관계 심층 분석", "한눈에 보는 관계", "💬 대화에서는", "❤️ 감정 표현에서는", "⚡ 갈등 상황에서는", "🏠 생활 방식에서는", "🤝 이 조합의 강점", "⚠️ 조율이 필요한 차이", "💡 관계를 더 좋게 만드는 방법"],
-  en: ["A Closer Look at Your Dynamic", "Your Relationship at a Glance", "💬 In Conversation", "❤️ Expressing Emotions", "⚡ When Tensions Arise", "🏠 Everyday Life", "🤝 Strengths of This Pairing", "⚠️ Differences to Navigate", "💡 Ways to Build a Better Dynamic"],
-  ja: ["関係を深く見る", "二人の関係をひと目で", "💬 会話では", "❤️ 感情表現では", "⚡ 意見がぶつかったとき", "🏠 日々の過ごし方", "🤝 この組み合わせの強み", "⚠️ 調整したい違い", "💡 関係をよりよくする工夫"],
-  "zh-CN": ["深入了解你们的关系", "关系一览", "💬 对话时", "❤️ 表达情感时", "⚡ 出现分歧时", "🏠 日常生活中", "🤝 这组搭配的优势", "⚠️ 值得协调的差异", "💡 让相处更顺畅的方法"],
-  "zh-TW": ["深入了解你們的關係", "關係一覽", "💬 對話時", "❤️ 表達情感時", "⚡ 出現分歧時", "🏠 日常生活中", "🤝 這組搭配的優勢", "⚠️ 值得協調的差異", "💡 讓相處更順暢的方法"],
-  es: ["Una mirada más profunda a su relación", "La relación en pocas palabras", "💬 Al conversar", "❤️ Al expresar emociones", "⚡ Cuando surge un desacuerdo", "🏠 En la vida cotidiana", "🤝 Fortalezas de esta combinación", "⚠️ Diferencias que conviene coordinar", "💡 Ideas para mejorar la relación"],
-  fr: ["Mieux comprendre votre dynamique", "Votre relation en bref", "💬 Dans vos échanges", "❤️ Dans l'expression des émotions", "⚡ En cas de désaccord", "🏠 Au quotidien", "🤝 Les atouts de ce duo", "⚠️ Des différences à harmoniser", "💡 Des pistes pour mieux avancer ensemble"],
-  de: ["Eure Beziehung genauer betrachtet", "Eure Dynamik auf einen Blick", "💬 Im Gespräch", "❤️ Beim Zeigen von Gefühlen", "⚡ Bei Meinungsverschiedenheiten", "🏠 Im Alltag", "🤝 Stärken dieser Kombination", "⚠️ Unterschiede, die Abstimmung brauchen", "💡 So gestaltet ihr das Miteinander besser"],
-  "pt-BR": ["Um olhar mais profundo sobre a relação", "A relação em poucas palavras", "💬 Nas conversas", "❤️ Ao expressar emoções", "⚡ Quando surgem divergências", "🏠 No dia a dia", "🤝 Pontos fortes desta combinação", "⚠️ Diferenças que pedem alinhamento", "💡 Maneiras de melhorar a convivência"],
-  hi: ["रिश्ते की गहरी समझ", "रिश्ते की एक झलक", "💬 बातचीत में", "❤️ भावनाएँ व्यक्त करते समय", "⚡ मतभेद के समय", "🏠 रोज़मर्रा की ज़िंदगी में", "🤝 इस जोड़ी की खूबियाँ", "⚠️ तालमेल की ज़रूरत वाले अंतर", "💡 रिश्ते को बेहतर बनाने के तरीके"],
-  id: ["Memahami Dinamika Hubungan Lebih Dalam", "Gambaran Singkat Hubungan", "💬 Saat Berkomunikasi", "❤️ Saat Mengungkapkan Perasaan", "⚡ Saat Terjadi Perbedaan Pendapat", "🏠 Dalam Keseharian", "🤝 Kekuatan Kombinasi Ini", "⚠️ Perbedaan yang Perlu Diselaraskan", "💡 Cara Membangun Hubungan yang Lebih Baik"],
-  vi: ["Tìm hiểu sâu hơn về mối quan hệ", "Tổng quan về mối quan hệ", "💬 Khi trò chuyện", "❤️ Khi thể hiện cảm xúc", "⚡ Khi bất đồng", "🏠 Trong sinh hoạt hằng ngày", "🤝 Điểm mạnh của sự kết hợp này", "⚠️ Những khác biệt cần điều chỉnh", "💡 Cách cải thiện sự gắn kết"],
-  tr: ["İlişki Dinamiğine Daha Yakından Bakış", "İlişkiye Genel Bakış", "💬 Sohbet ederken", "❤️ Duyguları ifade ederken", "⚡ Fikir ayrılığı yaşandığında", "🏠 Günlük yaşamda", "🤝 Bu eşleşmenin güçlü yanları", "⚠️ Uyum gerektiren farklılıklar", "💡 İlişkiyi güçlendirecek öneriler"],
-  it: ["Uno sguardo più approfondito alla relazione", "La relazione in breve", "💬 Nella conversazione", "❤️ Nell'espressione delle emozioni", "⚡ Quando emerge un disaccordo", "🏠 Nella vita quotidiana", "🤝 I punti di forza di questa coppia", "⚠️ Differenze da armonizzare", "💡 Idee per stare meglio insieme"],
-  ru: ["Более глубокий взгляд на отношения", "Кратко о вашей динамике", "💬 В общении", "❤️ В выражении чувств", "⚡ При разногласиях", "🏠 В повседневной жизни", "🤝 Сильные стороны этой пары", "⚠️ Различия, требующие согласования", "💡 Как сделать отношения комфортнее"],
-  nl: ["Een diepere blik op jullie dynamiek", "Jullie relatie in het kort", "💬 In gesprekken", "❤️ Bij het uiten van gevoelens", "⚡ Bij meningsverschillen", "🏠 In het dagelijks leven", "🤝 Sterke punten van deze combinatie", "⚠️ Verschillen om op af te stemmen", "💡 Zo versterken jullie de band"],
-  pl: ["Bliższe spojrzenie na waszą relację", "Wasza relacja w skrócie", "💬 W rozmowie", "❤️ W wyrażaniu emocji", "⚡ Gdy pojawia się niezgoda", "🏠 W codziennym życiu", "🤝 Mocne strony tego połączenia", "⚠️ Różnice wymagające uzgodnienia", "💡 Jak budować lepszą relację"],
-  ar: ["نظرة أعمق إلى ديناميكية العلاقة", "لمحة عن علاقتكما", "💬 في الحوار", "❤️ في التعبير عن المشاعر", "⚡ عند الاختلاف", "🏠 في تفاصيل الحياة اليومية", "🤝 نقاط قوة هذا التوافق", "⚠️ اختلافات تحتاج إلى تنسيق", "💡 طرق لتعزيز العلاقة"]
+  ko: ["관계 심층 분석", "한눈에 보는 관계", "💬 대화에서는", "❤️ 감정 표현에서는", "⚡ 갈등 상황에서는", "🏠 생활 방식에서는", "🤝 이 조합의 강점", "⚠️ 조율이 필요한 차이", "💡 관계를 더 좋게 만드는 방법", "💬 함께 물어볼 질문", "🧪 이번 주에 해볼 실험"],
+  en: ["A Closer Look at Your Dynamic", "Your Relationship at a Glance", "💬 In Conversation", "❤️ Expressing Emotions", "⚡ When Tensions Arise", "🏠 Everyday Life", "🤝 Strengths of This Pairing", "⚠️ Differences to Navigate", "💡 Ways to Build a Better Dynamic", "💬 A Question to Ask Together", "🧪 A Small Experiment to Try"],
+  ja: ["関係を深く見る", "二人の関係をひと目で", "💬 会話では", "❤️ 感情表現では", "⚡ 意見がぶつかったとき", "🏠 日々の過ごし方", "🤝 この組み合わせの強み", "⚠️ 調整したい違い", "💡 関係をよりよくする工夫", "💬 一緒に考える質問", "🧪 試してみる小さな実験"],
+  "zh-CN": ["深入了解你们的关系", "关系一览", "💬 对话时", "❤️ 表达情感时", "⚡ 出现分歧时", "🏠 日常生活中", "🤝 这组搭配的优势", "⚠️ 值得协调的差异", "💡 让相处更顺畅的方法", "💬 可以一起讨论的问题", "🧪 本周可以尝试的小实验"],
+  "zh-TW": ["深入了解你們的關係", "關係一覽", "💬 對話時", "❤️ 表達情感時", "⚡ 出現分歧時", "🏠 日常生活中", "🤝 這組搭配的優勢", "⚠️ 值得協調的差異", "💡 讓相處更順暢的方法", "💬 可以一起討論的問題", "🧪 本週可以嘗試的小實驗"],
+  es: ["Una mirada más profunda a su relación", "La relación en pocas palabras", "💬 Al conversar", "❤️ Al expresar emociones", "⚡ Cuando surge un desacuerdo", "🏠 En la vida cotidiana", "🤝 Fortalezas de esta combinación", "⚠️ Diferencias que conviene coordinar", "💡 Ideas para mejorar la relación", "💬 Una pregunta para conversar", "🧪 Un pequeño experimento para probar"],
+  fr: ["Mieux comprendre votre dynamique", "Votre relation en bref", "💬 Dans vos échanges", "❤️ Dans l'expression des émotions", "⚡ En cas de désaccord", "🏠 Au quotidien", "🤝 Les atouts de ce duo", "⚠️ Des différences à harmoniser", "💡 Des pistes pour mieux avancer ensemble", "💬 Une question à vous poser", "🧪 Une petite expérience à essayer"],
+  de: ["Eure Beziehung genauer betrachtet", "Eure Dynamik auf einen Blick", "💬 Im Gespräch", "❤️ Beim Zeigen von Gefühlen", "⚡ Bei Meinungsverschiedenheiten", "🏠 Im Alltag", "🤝 Stärken dieser Kombination", "⚠️ Unterschiede, die Abstimmung brauchen", "💡 So gestaltet ihr das Miteinander besser", "💬 Eine Frage für euch", "🧪 Ein kleines Experiment zum Ausprobieren"],
+  "pt-BR": ["Um olhar mais profundo sobre a relação", "A relação em poucas palavras", "💬 Nas conversas", "❤️ Ao expressar emoções", "⚡ Quando surgem divergências", "🏠 No dia a dia", "🤝 Pontos fortes desta combinação", "⚠️ Diferenças que pedem alinhamento", "💡 Maneiras de melhorar a convivência", "💬 Uma pergunta para conversarem", "🧪 Um pequeno experimento para tentar"],
+  hi: ["रिश्ते की गहरी समझ", "रिश्ते की एक झलक", "💬 बातचीत में", "❤️ भावनाएँ व्यक्त करते समय", "⚡ मतभेद के समय", "🏠 रोज़मर्रा की ज़िंदगी में", "🤝 इस जोड़ी की खूबियाँ", "⚠️ तालमेल की ज़रूरत वाले अंतर", "💡 रिश्ते को बेहतर बनाने के तरीके", "💬 साथ में पूछने का सवाल", "🧪 इस हफ्ते आज़माने का छोटा प्रयोग"],
+  id: ["Memahami Dinamika Hubungan Lebih Dalam", "Gambaran Singkat Hubungan", "💬 Saat Berkomunikasi", "❤️ Saat Mengungkapkan Perasaan", "⚡ Saat Terjadi Perbedaan Pendapat", "🏠 Dalam Keseharian", "🤝 Kekuatan Kombinasi Ini", "⚠️ Perbedaan yang Perlu Diselaraskan", "💡 Cara Membangun Hubungan yang Lebih Baik", "💬 Pertanyaan untuk Dibahas Bersama", "🧪 Eksperimen Kecil untuk Dicoba"],
+  vi: ["Tìm hiểu sâu hơn về mối quan hệ", "Tổng quan về mối quan hệ", "💬 Khi trò chuyện", "❤️ Khi thể hiện cảm xúc", "⚡ Khi bất đồng", "🏠 Trong sinh hoạt hằng ngày", "🤝 Điểm mạnh của sự kết hợp này", "⚠️ Những khác biệt cần điều chỉnh", "💡 Cách cải thiện sự gắn kết", "💬 Câu hỏi để cùng trao đổi", "🧪 Một thử nghiệm nhỏ để cùng làm"],
+  tr: ["İlişki Dinamiğine Daha Yakından Bakış", "İlişkiye Genel Bakış", "💬 Sohbet ederken", "❤️ Duyguları ifade ederken", "⚡ Fikir ayrılığı yaşandığında", "🏠 Günlük yaşamda", "🤝 Bu eşleşmenin güçlü yanları", "⚠️ Uyum gerektiren farklılıklar", "💡 İlişkiyi güçlendirecek öneriler", "💬 Birlikte sorulacak soru", "🧪 Denenecek küçük bir adım"],
+  it: ["Uno sguardo più approfondito alla relazione", "La relazione in breve", "💬 Nella conversazione", "❤️ Nell'espressione delle emozioni", "⚡ Quando emerge un disaccordo", "🏠 Nella vita quotidiana", "🤝 I punti di forza di questa coppia", "⚠️ Differenze da armonizzare", "💡 Idee per stare meglio insieme", "💬 Una domanda da farvi", "🧪 Un piccolo esperimento da provare"],
+  ru: ["Более глубокий взгляд на отношения", "Кратко о вашей динамике", "💬 В общении", "❤️ В выражении чувств", "⚡ При разногласиях", "🏠 В повседневной жизни", "🤝 Сильные стороны этой пары", "⚠️ Различия, требующие согласования", "💡 Как сделать отношения комфортнее", "💬 Вопрос для совместного разговора", "🧪 Небольшой эксперимент"],
+  nl: ["Een diepere blik op jullie dynamiek", "Jullie relatie in het kort", "💬 In gesprekken", "❤️ Bij het uiten van gevoelens", "⚡ Bij meningsverschillen", "🏠 In het dagelijks leven", "🤝 Sterke punten van deze combinatie", "⚠️ Verschillen om op af te stemmen", "💡 Zo versterken jullie de band", "💬 Een vraag om samen te bespreken", "🧪 Een klein experiment om te proberen"],
+  pl: ["Bliższe spojrzenie na waszą relację", "Wasza relacja w skrócie", "💬 W rozmowie", "❤️ W wyrażaniu emocji", "⚡ Gdy pojawia się niezgoda", "🏠 W codziennym życiu", "🤝 Mocne strony tego połączenia", "⚠️ Różnice wymagające uzgodnienia", "💡 Jak budować lepszą relację", "💬 Pytanie do wspólnej rozmowy", "🧪 Mały eksperyment do wypróbowania"],
+  ar: ["نظرة أعمق إلى ديناميكية العلاقة", "لمحة عن علاقتكما", "💬 في الحوار", "❤️ في التعبير عن المشاعر", "⚡ عند الاختلاف", "🏠 في تفاصيل الحياة اليومية", "🤝 نقاط قوة هذا التوافق", "⚠️ اختلافات تحتاج إلى تنسيق", "💡 طرق لتعزيز العلاقة", "💬 سؤال يمكنكما مناقشته", "🧪 تجربة صغيرة يمكنكما اختبارها"]
 };
 
 const deepRelationshipContent = {
@@ -4632,7 +4632,7 @@ function renderDeepAnalysis(typeA, typeB) {
   const labels =
     deepAnalysisLabels[currentLanguage];
 
-  if (!labels || labels.length !== 9) {
+  if (!labels || labels.length !== 11) {
     throw new Error(
       `Missing deep analysis labels for ${currentLanguage}`
     );
@@ -4685,9 +4685,13 @@ function renderDeepAnalysis(typeA, typeB) {
     return analysis.commonPoints[0];
   };
 
-  const overview =
-    deepRelationshipContent[currentLanguage]?.[pairKey] ||
-    [
+  const fallbackOverview = currentLanguage === "ko"
+    ? `${firstType}와 ${secondType}는 ${sharedAxes.length > 0
+      ? `${sharedAxes.map(axis => translatePreference(axis, first.axes[axis])).join(", ")}에서 비슷한 출발점을 가질 수 있습니다`
+      : "네 가지 선호에서 서로 다른 출발점을 가질 수 있습니다"}. ${differentAxes.length > 0
+        ? `${differentAxes.map(axis => axisNames[axis]).join(", ")}에서 중요하게 보는 순서가 달라질 수 있어, 같은 장면도 다르게 해석할 수 있습니다`
+        : "비슷한 방식이 편해도 개인의 필요와 경험은 다를 수 있습니다"}. 결과를 결론으로 사용하기보다 아래 질문과 작은 실험으로 실제 필요를 확인해 보세요.`
+    : [
       analysis.commonPoints[0],
       analysis.differencePoints[0],
       analysis.coordinationPoints[0],
@@ -4695,6 +4699,10 @@ function renderDeepAnalysis(typeA, typeB) {
     ]
       .filter(Boolean)
       .join(" ");
+
+  const overview =
+    deepRelationshipContent[currentLanguage]?.[pairKey] ||
+    fallbackOverview;
 
   if (!overview) {
     throw new Error(
@@ -4844,6 +4852,22 @@ function renderDeepAnalysis(typeA, typeB) {
       .filter((item, index, items) => items.indexOf(item) === index)
       .slice(0, 3);
 
+  const firstDifference = differentAxes[0];
+  const koreanQuestions = {
+    EI: "대화하거나 쉬는 방식이 다를 때, 지금은 함께 이야기할지 각자 정리할지 어떻게 알려 주면 편할까?",
+    SN: "구체적인 정보와 큰 방향 중 무엇을 먼저 확인하면 이 상황을 함께 이해하기 쉬울까?",
+    TF: "이 결정에서 각자가 중요하게 보는 기준과 서로에게 미칠 영향은 무엇일까?",
+    JP: "미리 정할 것과 상황에 맞춰 정할 것을 어디까지 나누면 둘 다 편할까?"
+  };
+  const practicalQuestion = currentLanguage === "ko"
+    ? (koreanQuestions[firstDifference] || "최근에 서로 편했던 순간과 불편했던 순간은 무엇이었고, 다음에는 무엇을 다르게 해 볼까?")
+    : t("coordinationPoint1");
+  const practicalExperiment = currentLanguage === "ko"
+    ? (firstDifference
+      ? `${t(`coordinationAxis${firstDifference}`)}를 한 번만 정해진 기간 동안 시도하고, 끝난 뒤 무엇이 도움이 되었는지 확인해 보세요.`
+      : "이번 주에 서로 편했던 방식을 번갈아 한 번씩 사용해 보고, 어느 방식이 도움이 되었는지 이야기해 보세요.")
+    : t("coordinationPoint2");
+
   const analysisLists = [
     ["common-points", strengths],
     ["difference-points", cautions],
@@ -4866,7 +4890,9 @@ function renderDeepAnalysis(typeA, typeB) {
     "deep-analysis-conversation": conversation,
     "deep-analysis-emotions": emotions,
     "deep-analysis-conflict": conflict,
-    "deep-analysis-lifestyle": lifestyleParts.join(" ")
+    "deep-analysis-lifestyle": lifestyleParts.join(" "),
+    "deep-analysis-question": practicalQuestion,
+    "deep-analysis-experiment": practicalExperiment
   };
 
   Object.entries(paragraphs).forEach(([id, text]) => {
@@ -4880,6 +4906,8 @@ function renderDeepAnalysis(typeA, typeB) {
     ["deep-analysis-emotions-title", labels[3]],
     ["deep-analysis-conflict-title", labels[4]],
     ["deep-analysis-lifestyle-title", labels[5]],
+    ["deep-analysis-question-title", labels[9]],
+    ["deep-analysis-experiment-title", labels[10]],
     ["common-title", labels[6]],
     ["difference-title", labels[7]],
     ["coordination-title", labels[8]]

@@ -63,6 +63,7 @@ test("builds the requested pages at their stable public URLs", () => {
     "privacy-policy/index.html",
     "terms/index.html",
     "contact/index.html",
+    "methodology/index.html",
   ];
 
   for (const page of pages) {
@@ -115,6 +116,7 @@ test("sitemap lists indexable pages and all published article translations", () 
     "/blog/relationship-conversation-start/",
     "/blog/mbti-preferences-four-pairs/",
     "/about/",
+    "/methodology/",
   ]) {
     assert.ok(sitemap.includes(`https://mbtimatchtest.com${path}`));
   }
@@ -235,7 +237,7 @@ test("internal links in generated pages resolve to built files", () => {
 test("renders article navigation, reading metadata, and internal links", () => {
   const article = readOutput("blog/relationship-conversation-start/index.html");
 
-  assert.match(article, /<h1 lang="ko" dir="ltr">MBTI를 관계를 이해하는 대화의 출발점으로 활용하는 법<\/h1>/);
+  assert.match(article, /<h1 lang="ko" dir="ltr">MBTI로 상대를 짐작하기 전에: 추측을 질문으로 바꾸는 대화법<\/h1>/);
   assert.match(readFileSync(path.join(root, "style.css"), "utf8"), /grid-template-columns: minmax\(0, var\(--reading-width\)\) minmax\(0, 240px\)/);
   assert.match(readFileSync(path.join(root, "style.css"), "utf8"), /radial-gradient\(ellipse at 50% 20%/);
   assert.match(article, /aria-label="목차"/);
@@ -313,6 +315,27 @@ test("lists every new column in its matching category", () => {
         `missing ${slug} from ${category}`,
       );
     }
+  }
+});
+
+test("keeps every indexable category page useful", () => {
+  for (const category of [
+    "types",
+    "love-compatibility",
+    "relationships",
+    "mbti-guide",
+  ]) {
+    const page = readOutput(`blog/${category}/index.html`);
+    assert.match(
+      page,
+      /class="editorial-article-grid"/,
+      `${category} should list published editorial content`,
+    );
+    assert.doesNotMatch(
+      page,
+      /class="editorial-empty"/,
+      `${category} should not be an empty indexable page`,
+    );
   }
 });
 

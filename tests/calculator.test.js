@@ -111,6 +111,8 @@ test("keeps all eight relationship analysis areas in the result screen", () => {
     "deep-analysis-emotions",
     "deep-analysis-conflict",
     "deep-analysis-lifestyle",
+    "deep-analysis-question",
+    "deep-analysis-experiment",
     "common-points",
     "difference-points",
     "coordination-points",
