@@ -87,6 +87,57 @@ test("keeps all 18 calculator UI languages and fixed English labels", () => {
   }
 });
 
+test("connects every homepage data-i18n key to every calculator locale", () => {
+  const keys = [
+    ...new Set(
+      [...page.matchAll(/data-i18n="([^"]+)"/g)].map((match) => match[1]),
+    ),
+  ];
+  const localeKeys = JSON.parse(
+    vm.runInContext(
+      "JSON.stringify(Object.fromEntries(Object.entries(translations).map(([language, messages]) => [language, Object.keys(messages)])))",
+      loadCalculator(),
+    ),
+  );
+
+  for (const [language, messages] of Object.entries(localeKeys)) {
+    for (const key of keys) {
+      assert.ok(messages.includes(key), `missing ${key} for ${language}`);
+    }
+  }
+});
+
+test("keeps red small labels locked to English and outside translation", () => {
+  for (const label of [
+    "PREFERRED INDICATORS",
+    "16 MBTI TYPES",
+    "RELATIONSHIP PERSPECTIVE",
+    "EDITORIAL",
+    "EDITOR'S PICK",
+    "LATEST COLUMNS",
+    "FAQ",
+  ]) {
+    const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    assert.match(
+      page,
+      new RegExp(
+        `<[^>]+(?:class="[^"]*content-section-label[^"]*"|data-language-lock="en"[^>]*)[^>]*>${escaped}<`,
+      ),
+      `missing English-locked label: ${label}`,
+    );
+  }
+
+  for (const match of page.matchAll(/<[^>]*data-language-lock="en"[^>]*>/g)) {
+    assert.doesNotMatch(match[0], /data-i18n=/);
+    assert.match(match[0], /\blang="en"/);
+    assert.match(match[0], /\bdir="ltr"/);
+  }
+  assert.match(
+    source,
+    /modalContent\.querySelectorAll\("\.modal-eyebrow"\)[\s\S]*?dataset\.languageLock = "en"/,
+  );
+});
+
 test("preserves the specified compatibility scores", () => {
   const context = loadCalculator();
   const scores = JSON.parse(

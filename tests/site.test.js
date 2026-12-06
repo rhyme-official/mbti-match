@@ -363,6 +363,19 @@ test("keeps all supported languages represented in the editorial locale data", (
   }
 });
 
+test("keeps generated red small labels English-only", () => {
+  for (const file of findHtmlFiles()) {
+    const html = readFileSync(file, "utf8");
+    for (const match of html.matchAll(
+      /<(?:p|span)[^>]*class="[^"]*(?:eyebrow|content-section-label)[^"]*"[^>]*>/g,
+    )) {
+      assert.match(match[0], /data-language-lock="en"/, `unlocked label in ${path.relative(output, file)}`);
+      assert.match(match[0], /\blang="en"/);
+      assert.match(match[0], /\bdir="ltr"/);
+    }
+  }
+});
+
 test("generates the locale JSON from source data with localized FAQ content", () => {
   const localeData = JSON.parse(readOutput("assets/editorial-locales.json"));
   const homepage = readOutput("index.html");
@@ -676,8 +689,9 @@ test("restores language, selects translated articles, and applies RTL", async ()
         }
         if (selector === "[data-article-card]") return card ? [card] : [];
         if (
-          selector === "[data-i18n], [data-editorial-i18n]" ||
-          selector === "[data-editorial-i18n]"
+          selector ===
+            "[data-i18n]:not([data-language-lock]), [data-editorial-i18n]:not([data-language-lock])" ||
+          selector === "[data-editorial-i18n]:not([data-language-lock])"
         ) return [heading];
         if (selector === "[data-source-language]") return [notice];
         if (selector === "time[data-localized-date]") {

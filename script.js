@@ -3802,7 +3802,7 @@ function updateMetaTags() {
 
 function updateStaticText() {
 
-  document.querySelectorAll("[data-i18n]").forEach(element => {
+  document.querySelectorAll("[data-i18n]:not([data-language-lock])").forEach(element => {
     element.textContent = t(element.dataset.i18n);
   });
 
@@ -5401,6 +5401,11 @@ function openModal(type) {
 
   modalContent.innerHTML =
     content;
+  modalContent.querySelectorAll(".modal-eyebrow").forEach(element => {
+    element.lang = "en";
+    element.dir = "ltr";
+    element.dataset.languageLock = "en";
+  });
 
   contentModal.classList.remove(
     "hidden"

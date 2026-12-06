@@ -5,7 +5,7 @@ layout: layouts/base.njk
 <article class="editorial-page article-layout" data-page-source-language="{{ language or 'ko' }}">
   <div class="article-main">
     <header class="editorial-page-header">
-      <p class="eyebrow" data-editorial-i18n="{{ articleCategory.translationKey }}">{{ articleCategory.title }}</p>
+      <p class="eyebrow" lang="en" dir="ltr" data-language-lock="en">{{ articleCategory.eyebrow }}</p>
       <h1 lang="{{ language or 'ko' }}" dir="{{ language | textDirection }}">{{ title }}</h1>
       <div class="article-meta">
         <span lang="{{ language or 'ko' }}">{{ author }}</span>

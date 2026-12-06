@@ -57,13 +57,20 @@
         for (const element of document.querySelectorAll(
           "[data-i18n], [data-editorial-i18n], [data-source-language]",
         )) {
+          if (element.dataset.languageLock) {
+            continue;
+          }
           element.lang = language;
           element.dir = config.dir;
         }
 
         const translationElements = isEditorialSite
-          ? document.querySelectorAll("[data-i18n], [data-editorial-i18n]")
-          : document.querySelectorAll("[data-editorial-i18n]");
+          ? document.querySelectorAll(
+              "[data-i18n]:not([data-language-lock]), [data-editorial-i18n]:not([data-language-lock])",
+            )
+          : document.querySelectorAll(
+              "[data-editorial-i18n]:not([data-language-lock])",
+            );
 
         for (const element of translationElements) {
           const key = element.dataset.i18n || element.dataset.editorialI18n;
@@ -122,6 +129,9 @@
         }
 
         for (const element of document.querySelectorAll("[data-i18n-attr]")) {
+          if (element.dataset.languageLock) {
+            continue;
+          }
           const [attribute, key] = element.dataset.i18nAttr.split(":");
           const message = messages[key] ?? fallbackMessages[key];
           if (attribute && message) {
