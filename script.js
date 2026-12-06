@@ -3611,6 +3611,11 @@ function applyLanguage(language) {
   document.documentElement.dir =
     config.dir;
 
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    element.lang = currentLanguage;
+    element.dir = config.dir;
+  });
+
   languageSelector.value =
     currentLanguage;
 
@@ -3765,6 +3770,26 @@ function updateMetaTags() {
     ogTitle.setAttribute(
       "content",
       getPageTitle()
+    );
+  }
+
+  const twitterTitle =
+    document.querySelector('meta[name="twitter:title"]');
+
+  if (twitterTitle) {
+    twitterTitle.setAttribute(
+      "content",
+      getPageTitle()
+    );
+  }
+
+  const twitterDescription =
+    document.querySelector('meta[name="twitter:description"]');
+
+  if (twitterDescription) {
+    twitterDescription.setAttribute(
+      "content",
+      description
     );
   }
 

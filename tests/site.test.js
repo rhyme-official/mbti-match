@@ -99,8 +99,10 @@ test("emits canonical metadata and keeps unfinished policy pages out of indexing
   assert.match(contact, /<meta name="robots" content="noindex, nofollow">/);
   assert.equal(
     (article.match(/rel="alternate" hreflang=/g) || []).length,
-    Object.keys(editorialLocales.languages).length,
+    Object.keys(editorialLocales.languages).length + 1,
   );
+  assert.match(article, /rel="alternate" hreflang="x-default"/);
+  assert.match(article, /name="twitter:card" content="summary"/);
 });
 
 test("sitemap lists indexable pages and all published article translations", () => {
@@ -315,10 +317,17 @@ test("keeps editorial spacing and responsive layout rules in the stylesheet", ()
   assert.match(stylesheet, /\.editorial-page > section \+ section\s*\{[\s\S]*margin-top: clamp/);
   assert.match(stylesheet, /\.editorial-section-heading\s*\{[\s\S]*text-align: center/);
   assert.match(stylesheet, /\.editorial-section-heading > \.editorial-text-link/);
-  assert.match(stylesheet, /html:lang\(ja\) body[\s\S]*Noto Sans JP/);
-  assert.match(stylesheet, /html:lang\(zh-CN\) body[\s\S]*Noto Sans SC/);
-  assert.match(stylesheet, /html:lang\(hi\) body[\s\S]*Noto Sans Devanagari/);
-  assert.match(stylesheet, /html:lang\(ar\) body[\s\S]*Noto Sans Arabic/);
+  assert.match(stylesheet, /--font-japanese:[^;]*Noto Sans JP/);
+  assert.match(stylesheet, /--font-simplified-chinese:[^;]*Noto Sans SC/);
+  assert.match(stylesheet, /--font-devanagari:[^;]*Noto Sans Devanagari/);
+  assert.match(stylesheet, /--font-arabic:[^;]*Noto Sans Arabic/);
+  assert.match(stylesheet, /html:lang\(ja\) body\s*\{\s*font-family: var\(--font-japanese\)/);
+  assert.match(stylesheet, /html:lang\(zh-CN\) body\s*\{\s*font-family: var\(--font-simplified-chinese\)/);
+  assert.match(stylesheet, /html:lang\(hi\) body\s*\{\s*font-family: var\(--font-devanagari\)/);
+  assert.match(stylesheet, /html:lang\(ar\) body,/);
+  assert.match(stylesheet, /--font-latin:[^;]+system-ui/);
+  assert.match(stylesheet, /overflow-wrap: anywhere/);
+  assert.match(stylesheet, /word-break: normal/);
 });
 
 test("keeps all supported languages represented in the editorial locale data", () => {
@@ -331,10 +340,77 @@ test("keeps all supported languages represented in the editorial locale data", (
   assert.deepEqual(Object.keys(editorial.languages), expectedLanguages);
   for (const language of expectedLanguages) {
     assert.ok(editorial.messages[language], `missing editorial messages: ${language}`);
-    for (const key of ["hubTitle", "hubIntro", "categoryHeading", "editorPick", "latest"]) {
+    for (const key of [
+      "hubTitle",
+      "hubIntro",
+      "categoryHeading",
+      "editorPick",
+      "latest",
+      "faqTitle",
+      "faqScoreQuestion",
+      "faqScoreAnswer",
+      "faqSameTypeQuestion",
+      "faqSameTypeAnswer",
+      "faqUnknownTypeQuestion",
+      "faqUnknownTypeAnswer",
+      "faqLanguageQuestion",
+      "faqLanguageAnswer",
+      "methodology",
+    ]) {
       assert.equal(typeof editorial.messages[language][key], "string");
+      assert.ok(editorial.messages[language][key].trim(), `empty ${key} for ${language}`);
     }
   }
+});
+
+test("generates the locale JSON from source data with localized FAQ content", () => {
+  const localeData = JSON.parse(readOutput("assets/editorial-locales.json"));
+  const homepage = readOutput("index.html");
+
+  assert.deepEqual(localeData, editorialLocales);
+  for (const language of Object.keys(editorialLocales.languages)) {
+    for (const key of [
+      "faqTitle",
+      "faqScoreQuestion",
+      "faqScoreAnswer",
+      "faqSameTypeQuestion",
+      "faqSameTypeAnswer",
+      "faqUnknownTypeQuestion",
+      "faqUnknownTypeAnswer",
+      "faqLanguageQuestion",
+      "faqLanguageAnswer",
+    ]) {
+      assert.equal(typeof localeData.messages[language][key], "string");
+      assert.ok(localeData.messages[language][key].trim());
+    }
+  }
+  for (const key of [
+    "faqTitle",
+    "faqScoreQuestion",
+    "faqScoreAnswer",
+    "faqSameTypeQuestion",
+    "faqSameTypeAnswer",
+    "faqUnknownTypeQuestion",
+    "faqUnknownTypeAnswer",
+    "faqLanguageQuestion",
+    "faqLanguageAnswer",
+  ]) {
+    assert.match(homepage, new RegExp(`data-editorial-i18n="${key}"`));
+  }
+});
+
+test("keeps the calculator language selector aligned with the locale registry", () => {
+  const homepage = readFileSync(path.join(root, "index.html"), "utf8");
+  const optionLanguages = [...homepage.matchAll(/<option value="([^"]+)">/g)].map(
+    ([, language]) => language,
+  );
+
+  assert.deepEqual(optionLanguages, Object.keys(editorialLocales.languages));
+  assert.doesNotMatch(homepage, /<(?:p|section|a)[^>]*lang="ko" dir="ltr"/);
+  assert.match(
+    readFileSync(path.join(root, "src/assets/editorial-language.js"), "utf8"),
+    /\[data-i18n\], \[data-editorial-i18n\], \[data-source-language\]/,
+  );
 });
 
 test("preserves the published and draft editorial statuses", () => {
@@ -409,7 +485,7 @@ test("publishes all ten new columns at stable URLs in every supported language",
       assert.match(article, /<meta name="description" content="[^"]+">/);
       assert.equal(
         (article.match(/rel="alternate" hreflang=/g) || []).length,
-        Object.keys(editorialLocales.languages).length,
+        Object.keys(editorialLocales.languages).length + 1,
         `missing language alternates for ${language}/${slug}`,
       );
     }
@@ -590,6 +666,9 @@ test("restores language, selects translated articles, and applies RTL", async ()
       documentElement: { lang: "ko", dir: "ltr", dataset: { pageLanguage: "ko" } },
       getElementById(id) {
         return languageSelector;
+      },
+      querySelector() {
+        return null;
       },
       querySelectorAll(selector) {
         if (selector === 'link[rel="alternate"][hreflang]') {

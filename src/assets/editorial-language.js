@@ -49,9 +49,17 @@
 
         const config = editorial.languages[language];
         const messages = editorial.messages[language];
+        const fallbackMessages = editorial.messages.ko || {};
         document.documentElement.lang = config.locale;
         document.documentElement.dir = config.dir;
         languageSelector.value = language;
+
+        for (const element of document.querySelectorAll(
+          "[data-i18n], [data-editorial-i18n], [data-source-language]",
+        )) {
+          element.lang = language;
+          element.dir = config.dir;
+        }
 
         const translationElements = isEditorialSite
           ? document.querySelectorAll("[data-i18n], [data-editorial-i18n]")
@@ -59,10 +67,27 @@
 
         for (const element of translationElements) {
           const key = element.dataset.i18n || element.dataset.editorialI18n;
-          const message = messages[key];
+          const message = messages[key] ?? fallbackMessages[key];
           if (message) {
             element.textContent = formatMessage(message, element, language);
           }
+        }
+
+        const titleKey = document.documentElement.dataset.pageTitleKey;
+        const descriptionKey = document.documentElement.dataset.pageDescriptionKey;
+        const translatedTitle = messages[titleKey] ?? fallbackMessages[titleKey];
+        const translatedDescription =
+          messages[descriptionKey] ?? fallbackMessages[descriptionKey];
+        if (isEditorialSite && titleKey && translatedTitle) {
+          document.title = translatedTitle;
+        }
+        if (isEditorialSite && descriptionKey && translatedDescription) {
+          document
+            .querySelector('meta[name="description"]')
+            ?.setAttribute("content", translatedDescription);
+          document
+            .querySelector('meta[property="og:description"]')
+            ?.setAttribute("content", translatedDescription);
         }
 
         for (const card of document.querySelectorAll("[data-article-card]")) {
@@ -98,7 +123,7 @@
 
         for (const element of document.querySelectorAll("[data-i18n-attr]")) {
           const [attribute, key] = element.dataset.i18nAttr.split(":");
-          const message = messages[key];
+          const message = messages[key] ?? fallbackMessages[key];
           if (attribute && message) {
             element.setAttribute(attribute, formatMessage(message, element, language));
           }
@@ -118,7 +143,7 @@
           const sourceLanguage = notice.dataset.sourceLanguage;
           notice.hidden = sourceLanguage === language;
           notice.textContent = formatMessage(
-            messages.sourceNotice,
+            messages.sourceNotice ?? fallbackMessages.sourceNotice,
             { dataset: { i18nLanguage: editorial.languages[sourceLanguage]?.label || sourceLanguage } },
             language,
           );

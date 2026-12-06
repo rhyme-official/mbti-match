@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ language or 'ko' }}" dir="{{ language | textDirection }}" data-page-language="{{ language or 'ko' }}">
+<html lang="{{ language or 'ko' }}" dir="{{ language | textDirection }}" data-page-language="{{ language or 'ko' }}" data-page-title-key="{{ pageTitleKey or '' }}" data-page-description-key="{{ descriptionKey or '' }}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,12 +17,19 @@
         {% for translation in translations %}
           <link rel="alternate" hreflang="{{ translation.data.language }}" href="{{ site.url }}{{ translation.url }}">
         {% endfor %}
+        {% set defaultTranslation = translations | articleTranslation(articleId, "ko") %}
+        {% if defaultTranslation %}
+          <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ defaultTranslation.url }}">
+        {% endif %}
       {% endif %}
     {% endif %}
     <meta property="og:type" content="{% if articleId %}article{% else %}website{% endif %}">
     <meta property="og:title" content="{{ title | escape }}">
     <meta property="og:description" content="{{ description | escape }}">
     <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ title | escape }}">
+    <meta name="twitter:description" content="{{ description | escape }}">
     <link rel="stylesheet" href="/style.css">
   </head>
   <body class="editorial-site">
@@ -63,7 +70,7 @@
         <div class="footer-links">
           <a href="/blog/" data-i18n="columns">칼럼 허브</a>
           <a href="/about/" data-i18n="about">서비스 소개</a>
-          <a href="/methodology/">점수 계산 방법</a>
+          <a href="/methodology/" data-i18n="methodology">점수 계산 방법</a>
           <a href="/privacy-policy/" data-i18n="privacy">개인정보 처리방침</a>
           <a href="/terms/" data-i18n="terms">이용약관</a>
           <a href="/contact/" data-i18n="contact">문의하기</a>
