@@ -274,6 +274,9 @@ test("preserves the homepage lower-section content and structure", () => {
     "궁합 점수 계산 방법과 해석의 한계 보기",
     "궁합 점수는 두 사람의 관계를 예측하나요?",
     "칼럼은 어떤 언어로 제공되나요?",
+    "EDITORIAL",
+    "EDITOR'S PICK",
+    "LATEST COLUMNS",
   ]) {
     assert.ok(homepage.includes(text), `missing preserved homepage content: ${text}`);
   }
@@ -309,6 +312,29 @@ test("keeps editorial spacing and responsive layout rules in the stylesheet", ()
     stylesheet,
     /@media \(max-width: 600px\)[\s\S]*\.relationship-section \.content-card-grid/,
   );
+  assert.match(stylesheet, /\.editorial-page > section \+ section\s*\{[\s\S]*margin-top: clamp/);
+  assert.match(stylesheet, /\.editorial-section-heading\s*\{[\s\S]*text-align: center/);
+  assert.match(stylesheet, /\.editorial-section-heading > \.editorial-text-link/);
+  assert.match(stylesheet, /html:lang\(ja\) body[\s\S]*Noto Sans JP/);
+  assert.match(stylesheet, /html:lang\(zh-CN\) body[\s\S]*Noto Sans SC/);
+  assert.match(stylesheet, /html:lang\(hi\) body[\s\S]*Noto Sans Devanagari/);
+  assert.match(stylesheet, /html:lang\(ar\) body[\s\S]*Noto Sans Arabic/);
+});
+
+test("keeps all supported languages represented in the editorial locale data", () => {
+  const editorial = require(path.join(root, "src/_data/editorial.js"));
+  const expectedLanguages = [
+    "ko", "en", "ja", "zh-CN", "zh-TW", "es", "fr", "de", "pt-BR",
+    "hi", "id", "vi", "tr", "it", "ru", "nl", "pl", "ar",
+  ];
+
+  assert.deepEqual(Object.keys(editorial.languages), expectedLanguages);
+  for (const language of expectedLanguages) {
+    assert.ok(editorial.messages[language], `missing editorial messages: ${language}`);
+    for (const key of ["hubTitle", "hubIntro", "categoryHeading", "editorPick", "latest"]) {
+      assert.equal(typeof editorial.messages[language][key], "string");
+    }
+  }
 });
 
 test("preserves the published and draft editorial statuses", () => {
