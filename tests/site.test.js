@@ -252,6 +252,90 @@ test("renders article navigation, reading metadata, and internal links", () => {
   assert.match(readOutput("index.html"), /data-editorial-i18n="columns">칼럼<\/a>/);
 });
 
+test("preserves the homepage lower-section content and structure", () => {
+  const homepage = readOutput("index.html");
+
+  for (const section of [
+    'class="content-section relationship-section"',
+    'class="content-section editorial-home-section"',
+    'class="content-section editorial-home-section editorial-featured-section"',
+    'class="content-section editorial-home-section editorial-faq-section"',
+    'class="editorial-methodology-link"',
+    'class="editorial-category-grid"',
+    'class="editorial-faq-list"',
+  ]) {
+    assert.ok(homepage.includes(section), `missing homepage section: ${section}`);
+  }
+
+  for (const text of [
+    "자연스럽게 맞는 부분",
+    "서로 다른 성향",
+    "함께 조율해볼 부분",
+    "궁합 점수 계산 방법과 해석의 한계 보기",
+    "궁합 점수는 두 사람의 관계를 예측하나요?",
+    "칼럼은 어떤 언어로 제공되나요?",
+  ]) {
+    assert.ok(homepage.includes(text), `missing preserved homepage content: ${text}`);
+  }
+
+  assert.match(homepage, /href="\/blog\/"/);
+  assert.match(homepage, /href="\/methodology\/"/);
+});
+
+test("keeps editorial spacing and responsive layout rules in the stylesheet", () => {
+  const stylesheet = readFileSync(path.join(root, "style.css"), "utf8");
+
+  assert.match(
+    stylesheet,
+    /\.relationship-section \.content-card-grid\s*\{[\s\S]*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/,
+  );
+  assert.match(
+    stylesheet,
+    /\.article-body h2\s*\{[\s\S]*border-top: 1px solid var\(--border\)/,
+  );
+  assert.match(
+    stylesheet,
+    /\.article-body h3\s*\{[\s\S]*border-inline-start: 2px solid var\(--accent\)/,
+  );
+  assert.match(
+    stylesheet,
+    /\.article-body table\s*\{[\s\S]*overflow-x: auto/,
+  );
+  assert.match(
+    stylesheet,
+    /@media \(max-width: 800px\)[\s\S]*\.relationship-section \.content-card-grid/,
+  );
+  assert.match(
+    stylesheet,
+    /@media \(max-width: 600px\)[\s\S]*\.relationship-section \.content-card-grid/,
+  );
+});
+
+test("preserves the published and draft editorial statuses", () => {
+  const readKoreanArticle = (slug) =>
+    readFileSync(
+      path.join(root, "src/content/articles", `${slug}.md`),
+      "utf8",
+    );
+
+  for (const slug of [
+    "communication-misunderstandings",
+    "sixteen-types-without-stereotypes",
+  ]) {
+    assert.match(readKoreanArticle(slug), /^status: published$/m);
+  }
+  assert.match(
+    readFileSync(
+      path.join(
+        root,
+        "src/content/articles/relationship-conversation-start-en-draft.md",
+      ),
+      "utf8",
+    ),
+    /^status: draft$/m,
+  );
+});
+
 test("publishes fully localized article pages with translated body language", () => {
   for (const language of Object.keys(editorialLocales.languages)) {
     if (language === "ko") continue;
