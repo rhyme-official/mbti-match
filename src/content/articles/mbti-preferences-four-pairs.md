@@ -1,6 +1,7 @@
 ---
 articleId: mbti-preferences-four-pairs
 language: ko
+contentVersion: 2
 slug: mbti-preferences-four-pairs
 title: "E/I·S/N·T/F·J/P, 관계에서 오해가 생기는 순간으로 읽는 MBTI 선호 지표"
 description: "E/I, S/N, T/F, J/P가 각각 무엇을 묻는 지표인지, 일상에서 어떤 오해로 이어지기 쉬운지, 상대에게 어떻게 물어볼 수 있는지 상황별로 정리했습니다."

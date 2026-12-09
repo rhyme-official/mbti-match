@@ -1,6 +1,8 @@
 ---
 articleId: long-distance-relationship-rhythm
 language: en
+sourceVersion: 1
+translationStatus: reviewed
 slug: long-distance-relationship-rhythm
 title: "How to Establish a Conversation Rhythm in a Long Distance Relationship"
 description: "Learn how to realistically coordinate and reconfirm calls, messages, and visit plans amidst differences in distance, time difference, and schedule."

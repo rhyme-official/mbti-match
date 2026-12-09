@@ -1,6 +1,7 @@
 ---
 articleId: when-mbti-result-feels-wrong
 language: ko
+contentVersion: 1
 slug: when-mbti-result-feels-wrong
 title: MBTI 결과가 나와 다르게 느껴질 때 살펴볼 것
 description: 검사 결과가 자신의 경험과 다르게 느껴질 때 문항과 상황, 선호의 의미를 점검하고 유형을 유연하게 활용하는 방법을 안내합니다.

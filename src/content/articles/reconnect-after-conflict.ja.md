@@ -1,6 +1,8 @@
 ---
 articleId: reconnect-after-conflict
 language: ja
+sourceVersion: 1
+translationStatus: reviewed
 slug: reconnect-after-conflict
 title: "争いの後に再会話する方法：関係を回復する小さな順序"
 description: "対立直後に感情を沈め、事実と影響、次に何を望むかを分かち合い、会話を再開する方法を見てください。"

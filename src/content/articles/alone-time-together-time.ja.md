@@ -1,6 +1,8 @@
 ---
 articleId: alone-time-together-time
 language: ja
+sourceVersion: 1
+translationStatus: reviewed
 slug: alone-time-together-time
 title: "自分だけの時間と一緒にする時間、バランスをとる方法"
 description: "一人で休む時間と過ごす時間の期待が異なる場合、お互いのニーズを確認し、スケジュールを調整する方法を見てください。"

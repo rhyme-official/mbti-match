@@ -23,7 +23,7 @@ function createElement() {
   };
 }
 
-function loadCalculator() {
+function loadCalculator(storedLanguage = "ko") {
   const elements = new Map();
   const getElement = (key) => {
     if (!elements.has(key)) {
@@ -45,7 +45,7 @@ function loadCalculator() {
   const context = vm.createContext({
     document,
     localStorage: {
-      getItem: () => "ko",
+      getItem: () => storedLanguage,
       setItem() {},
     },
     window: { scrollTo() {} },
@@ -56,32 +56,13 @@ function loadCalculator() {
   return context;
 }
 
-test("keeps all 18 calculator UI languages and fixed English labels", () => {
+test("keeps only the Korean, English, and Japanese calculator UI languages and fixed English labels", () => {
   const context = loadCalculator();
   const languages = JSON.parse(
     vm.runInContext("JSON.stringify(Object.keys(translations))", context),
   );
 
-  assert.deepEqual(languages, [
-    "ko",
-    "en",
-    "ja",
-    "zh-CN",
-    "zh-TW",
-    "es",
-    "fr",
-    "de",
-    "pt-BR",
-    "hi",
-    "id",
-    "vi",
-    "tr",
-    "it",
-    "ru",
-    "nl",
-    "pl",
-    "ar",
-  ]);
+  assert.deepEqual(languages, ["ko", "en", "ja"]);
   for (const label of ["YOUR RESULT", "COMMON", "DIFFERENCE", "COORDINATION"]) {
     assert.ok(page.includes(label), `missing fixed label: ${label}`);
   }
@@ -214,6 +195,58 @@ test("keeps every one of the 256 compatibility pairs symmetric", () => {
       forwardAnalysis,
       reverseAnalysis,
       `${typeA} × ${typeB} relationship analysis should be symmetric`,
+    );
+  }
+});
+
+test("falls back to Korean when a visitor has a removed language saved", () => {
+  for (const removedLanguage of ["ar", "de", "zh-CN", "pt-BR"]) {
+    const context = loadCalculator(removedLanguage);
+    assert.equal(vm.runInContext("currentLanguage", context), "ko");
+  }
+  for (const language of ["ko", "en", "ja"]) {
+    const context = loadCalculator(language);
+    assert.equal(vm.runInContext("currentLanguage", context), language);
+  }
+});
+
+test("language selection never changes a calculation result", () => {
+  const snapshot = (language) => {
+    const context = loadCalculator(language);
+    return vm.runInContext(
+      `JSON.stringify(mbtiTypes.flatMap(a => mbtiTypes.map(b => {
+        const result = calculateCompatibility(a, b);
+        result.chemistry.commonTags.sort();
+        return [a, b, result];
+      })))`,
+      context,
+    );
+  };
+
+  const korean = snapshot("ko");
+  assert.equal(JSON.parse(korean).length, 256);
+  assert.equal(snapshot("en"), korean);
+  assert.equal(snapshot("ja"), korean);
+});
+
+test("shows all 16 types and every relationship analysis in English and Japanese without Korean text", () => {
+  for (const language of ["en", "ja"]) {
+    const context = loadCalculator(language);
+    const types = JSON.parse(vm.runInContext("JSON.stringify(mbtiTypes)", context));
+    assert.equal(types.length, 16);
+
+    const texts = JSON.parse(
+      vm.runInContext(
+        `JSON.stringify(mbtiTypes.flatMap(a => mbtiTypes.map(b => buildRelationshipAnalysis(a, b)))
+          .concat(mbtiTypes.map(type => getLocalizedTraits(type))))`,
+        context,
+      ),
+    );
+    assert.equal(texts.length, 272);
+    assert.doesNotMatch(
+      JSON.stringify(texts),
+      /[가-힯]/,
+      `Korean text leaked into ${language} analysis or type traits`,
     );
   }
 });

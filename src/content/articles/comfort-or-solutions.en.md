@@ -1,6 +1,8 @@
 ---
 articleId: comfort-or-solutions
 language: en
+sourceVersion: 1
+translationStatus: reviewed
 slug: comfort-or-solutions
 title: "Do you need comfort or a solution? conversation asking questions first"
 description: "Rather than rushing to give advice to someone who has shared a difficult experience, learn how to ask and listen about the type of help you need now."

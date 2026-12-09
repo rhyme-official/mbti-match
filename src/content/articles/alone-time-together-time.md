@@ -1,6 +1,7 @@
 ---
 articleId: alone-time-together-time
 language: ko
+contentVersion: 1
 slug: alone-time-together-time
 title: 혼자만의 시간과 함께하는 시간, 균형을 맞추는 방법
 description: 혼자 쉬는 시간과 함께 보내는 시간에 대한 기대가 다를 때 서로의 필요를 확인하고 일정을 조율하는 방법을 살펴봅니다.

@@ -1,0 +1,105 @@
+---
+layout: layouts/base.njk
+---
+{% set articleCategory = categories | categoryBySlug(category) %}
+<article class="editorial-page article-layout" data-page-source-language="{{ language or 'ko' }}">
+  <div class="article-main">
+    <header class="editorial-page-header">
+      <p class="eyebrow" lang="en" dir="ltr" data-language-lock="en">{{ articleCategory.eyebrow }}</p>
+      <h1 lang="{{ language or 'ko' }}" dir="{{ language | textDirection }}">{{ title }}</h1>
+      <div class="article-meta">
+        <span lang="{{ language or 'ko' }}">{{ author }}</span>
+        <span><span data-i18n="published">게시일</span> <time datetime="{{ date }}" data-localized-date>{{ date | formatDate(language or "ko-KR") }}</time></span>
+        {% if updated and updated != date %}
+          <span><span data-i18n="updated">수정일</span> <time datetime="{{ updated }}" data-localized-date>{{ updated | formatDate(language or "ko-KR") }}</time></span>
+        {% endif %}
+        <span data-i18n="readTime" data-i18n-minutes="{{ content | readingTime }}">약 {{ content | readingTime }}분 읽기</span>
+      </div>
+    </header>
+
+    {% if summary %}
+      <div class="article-summary" lang="{{ language or 'ko' }}" dir="{{ language | textDirection }}">
+        <p>{{ summary }}</p>
+      </div>
+    {% endif %}
+
+    <p class="editorial-source-notice" data-source-language="{{ language or 'ko' }}">이 글은 한국어 원문입니다. 번역 콘텐츠가 제공되지 않는 경우 원문으로 표시됩니다.</p>
+
+    {% if image %}
+      <figure class="article-hero-image">
+        <img src="{{ image }}" alt="{{ imageAlt | escape }}" loading="lazy">
+      </figure>
+    {% endif %}
+
+    {% if toc and toc.length %}
+      <nav class="article-toc" aria-label="목차" data-i18n-attr="aria-label:contents" lang="{{ language or 'ko' }}" dir="{{ language | textDirection }}">
+        <h2 data-i18n="contents">목차</h2>
+        <ol>
+          {% for item in toc %}
+            <li><a href="#{{ item.id }}">{{ item.title }}</a></li>
+          {% endfor %}
+        </ol>
+      </nav>
+    {% endif %}
+
+    <div class="article-body" lang="{{ language or 'ko' }}" dir="{{ language | textDirection }}">
+      {{ content | safe }}
+    </div>
+
+    {% if keyPoints and keyPoints.length %}
+      <section class="article-key-points" aria-labelledby="key-points-title" lang="{{ language or 'ko' }}" dir="{{ language | textDirection }}">
+        <h2 id="key-points-title" data-i18n="keyPoints">핵심 내용 정리</h2>
+        <ul>
+          {% for point in keyPoints %}
+            <li>{{ point }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    {% if references and references.length %}
+      <section class="article-references" aria-labelledby="references-title" lang="{{ language or 'ko' }}" dir="{{ language | textDirection }}">
+        <h2 id="references-title" data-i18n="references">참고 자료</h2>
+        <ol>
+          {% for reference in references %}
+            <li>
+              {% if reference.url %}
+                <a href="{{ reference.url }}" rel="noopener noreferrer" lang="{{ language or 'ko' }}">{{ reference.title }}</a>
+              {% else %}
+                {{ reference.title }}
+              {% endif %}
+              {% if reference.publisher %} — {{ reference.publisher }}{% endif %}
+              {% if reference.accessed %} ({{ reference.accessed }}){% endif %}
+            </li>
+          {% endfor %}
+        </ol>
+      </section>
+    {% endif %}
+
+    {% set relatedArticles = collections.publishedArticles | articlesByIds(related, articleId, language) %}
+    {% if relatedArticles.length %}
+      <section class="article-related" aria-labelledby="related-title">
+        <h2 id="related-title" data-i18n="related">관련 칼럼</h2>
+        <div class="editorial-article-grid">
+          {% for article in relatedArticles %}
+            {% include "partials/article-card.njk" %}
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+    {% if calculatorCta %}
+      <p class="article-related"><a class="editorial-text-link" href="/#selection-screen"><span data-i18n="calculatorCta">궁합 계산기에서 두 유형 살펴보기</span> →</a></p>
+    {% endif %}
+    <p class="article-back-link"><a class="editorial-text-link" href="/blog/" data-i18n="backToColumns">칼럼 목록으로 돌아가기</a></p>
+  </div>
+  {% if toc and toc.length %}
+    <aside class="article-sidebar" lang="{{ language or 'ko' }}" dir="{{ language | textDirection }}">
+      <h2 data-i18n="contents">목차</h2>
+      <ul>
+        {% for item in toc %}
+          <li><a href="#{{ item.id }}">{{ item.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </aside>
+  {% endif %}
+</article>

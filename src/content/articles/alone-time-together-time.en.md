@@ -1,6 +1,8 @@
 ---
 articleId: alone-time-together-time
 language: en
+sourceVersion: 1
+translationStatus: reviewed
 slug: alone-time-together-time
 title: "How to balance alone time and time together"
 description: "We look at ways to identify each other's needs and coordinate schedules when expectations about time alone and time spent together differ."

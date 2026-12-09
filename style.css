@@ -12,10 +12,6 @@
   --font-latin: "Noto Sans", "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
   --font-korean: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", var(--font-latin);
   --font-japanese: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, "Noto Sans CJK JP", var(--font-latin);
-  --font-simplified-chinese: "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", var(--font-latin);
-  --font-traditional-chinese: "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", "PingFang TC", var(--font-latin);
-  --font-devanagari: "Noto Sans Devanagari", "Nirmala UI", Mangal, var(--font-latin);
-  --font-arabic: "Noto Sans Arabic", "Noto Naskh Arabic", Tahoma, var(--font-latin);
 
   --container: 1120px;
   --reading-width: 760px;
@@ -55,35 +51,6 @@ html:lang(ko) body {
 
 html:lang(ja) body {
   font-family: var(--font-japanese);
-}
-
-html:lang(zh) body {
-  font-family: var(--font-simplified-chinese);
-}
-
-html:lang(zh-CN) body {
-  font-family: var(--font-simplified-chinese);
-}
-
-html:lang(zh-TW) body {
-  font-family: var(--font-traditional-chinese);
-}
-
-html:lang(hi) body {
-  font-family: var(--font-devanagari);
-}
-
-html:lang(ar) body,
-html:lang(ckb) body,
-html:lang(dv) body,
-html:lang(fa) body,
-html:lang(he) body,
-html:lang(ur) body,
-html:lang(ps) body,
-html:lang(sd) body,
-html:lang(ug) body,
-html:lang(yi) body {
-  font-family: var(--font-arabic);
 }
 
 button,
@@ -567,9 +534,7 @@ ul {
   overflow-wrap: anywhere;
 }
 
-html:lang(ja) .content-section-heading h2,
-html:lang(zh) .content-section-heading h2,
-html[dir="rtl"] .content-section-heading h2 {
+html:lang(ja) .content-section-heading h2 {
   letter-spacing: normal;
 }
 
@@ -1561,46 +1526,6 @@ html[dir="rtl"] .content-section-heading h2 {
 
 
 /* ================================
-   RTL
-================================ */
-
-html[dir="rtl"] {
-  direction: rtl;
-}
-
-html[dir="rtl"] .selector-box {
-  text-align: right;
-}
-
-html[dir="rtl"] .trait-list li,
-html[dir="rtl"] .modal-content li,
-html[dir="rtl"] .analysis-item li {
-  padding-left: 0;
-  padding-right: 15px;
-}
-
-html[dir="rtl"] .trait-list li::before,
-html[dir="rtl"] .modal-content li::before {
-  left: auto;
-  right: 0;
-}
-
-html[dir="rtl"] .analysis-item li {
-  padding-right: 13px;
-}
-
-html[dir="rtl"] .analysis-item li::before {
-  left: auto;
-  right: 0;
-}
-
-html[dir="rtl"] .modal-close {
-  right: auto;
-  left: 20px;
-}
-
-
-/* ================================
    TABLET
 ================================ */
 
@@ -2133,9 +2058,7 @@ html[dir="rtl"] .modal-close {
   line-break: auto;
 }
 
-html:lang(ja) .editorial-page-header h1,
-html:lang(zh) .editorial-page-header h1,
-html[dir="rtl"] .editorial-page-header h1 {
+html:lang(ja) .editorial-page-header h1 {
   letter-spacing: normal;
 }
 

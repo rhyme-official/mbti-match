@@ -1,6 +1,7 @@
 ---
 articleId: money-conversations-together
 language: ko
+contentVersion: 1
 slug: money-conversations-together
 title: 돈과 소비 습관, 관계에서 부담 없이 이야기하는 법
 description: 소비와 저축에 대한 차이를 성격 문제로 단정하지 않고 각자의 기준과 공동 지출 원칙을 정하는 대화 방법을 살펴봅니다.

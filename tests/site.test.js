@@ -36,6 +36,14 @@ const newArticleCategories = {
   ],
   "mbti-guide": ["when-mbti-result-feels-wrong"],
 };
+const staleJapaneseSlugs = [
+  "relationship-conversation-start",
+  "mbti-preferences-four-pairs",
+];
+const publishedTranslationLanguages = (slug) =>
+  Object.keys(editorialLocales.languages).filter(
+    (language) => !(language === "ja" && staleJapaneseSlugs.includes(slug)),
+  );
 const readOutput = (relativePath) =>
   readFileSync(path.join(output, relativePath), "utf8");
 
@@ -70,15 +78,15 @@ test("builds the requested pages at their stable public URLs", () => {
     assert.ok(existsSync(path.join(output, page)), `missing ${page}`);
   }
 
-  for (const language of Object.keys(editorialLocales.languages)) {
-    if (language === "ko") continue;
+  for (const language of ["en", "ja"]) {
     for (const slug of [
       "relationship-conversation-start",
       "mbti-preferences-four-pairs",
     ]) {
-      assert.ok(
+      assert.equal(
         existsSync(path.join(output, language, "blog", slug, "index.html")),
-        `missing ${language} translation for ${slug}`,
+        publishedTranslationLanguages(slug).includes(language),
+        `unexpected ${language} translation state for ${slug}`,
       );
     }
   }
@@ -97,9 +105,9 @@ test("emits canonical metadata and keeps unfinished policy pages out of indexing
   assert.match(privacy, /<meta name="robots" content="noindex, nofollow">/);
   assert.match(terms, /<meta name="robots" content="noindex, nofollow">/);
   assert.match(contact, /<meta name="robots" content="noindex, nofollow">/);
-  assert.equal(
-    (article.match(/rel="alternate" hreflang=/g) || []).length,
-    Object.keys(editorialLocales.languages).length + 1,
+  assert.deepEqual(
+    Array.from(article.matchAll(/rel="alternate" hreflang="([^"]+)"/g), (m) => m[1]).sort(),
+    ["en", "ko", "x-default"],
   );
   assert.match(article, /rel="alternate" hreflang="x-default"/);
   assert.match(article, /name="twitter:card" content="summary"/);
@@ -124,10 +132,11 @@ test("sitemap lists indexable pages and all published article translations", () 
   }
 
   assert.doesNotMatch(sitemap, /privacy-policy|\/terms\/|\/contact\//);
-  for (const language of Object.keys(editorialLocales.languages)) {
-    if (language !== "ko") {
-      assert.ok(sitemap.includes(`https://mbtimatchtest.com/${language}/blog/`));
-    }
+  for (const language of ["en", "ja"]) {
+    assert.ok(sitemap.includes(`https://mbtimatchtest.com/${language}/blog/`));
+  }
+  for (const slug of staleJapaneseSlugs) {
+    assert.ok(!sitemap.includes(`/ja/blog/${slug}/`), `stale ja translation of ${slug} must not be in the sitemap`);
   }
 });
 
@@ -318,13 +327,9 @@ test("keeps editorial spacing and responsive layout rules in the stylesheet", ()
   assert.match(stylesheet, /\.editorial-section-heading\s*\{[\s\S]*text-align: center/);
   assert.match(stylesheet, /\.editorial-section-heading > \.editorial-text-link/);
   assert.match(stylesheet, /--font-japanese:[^;]*Noto Sans JP/);
-  assert.match(stylesheet, /--font-simplified-chinese:[^;]*Noto Sans SC/);
-  assert.match(stylesheet, /--font-devanagari:[^;]*Noto Sans Devanagari/);
-  assert.match(stylesheet, /--font-arabic:[^;]*Noto Sans Arabic/);
   assert.match(stylesheet, /html:lang\(ja\) body\s*\{\s*font-family: var\(--font-japanese\)/);
-  assert.match(stylesheet, /html:lang\(zh-CN\) body\s*\{\s*font-family: var\(--font-simplified-chinese\)/);
-  assert.match(stylesheet, /html:lang\(hi\) body\s*\{\s*font-family: var\(--font-devanagari\)/);
-  assert.match(stylesheet, /html:lang\(ar\) body,/);
+  assert.doesNotMatch(stylesheet, /html:lang\((?:zh|hi|ar)/);
+  assert.doesNotMatch(stylesheet, /--font-(?:simplified-chinese|traditional-chinese|devanagari|arabic)/);
   assert.match(stylesheet, /--font-latin:[^;]+system-ui/);
   assert.match(stylesheet, /overflow-wrap: anywhere/);
   assert.match(stylesheet, /word-break: normal/);
@@ -332,10 +337,7 @@ test("keeps editorial spacing and responsive layout rules in the stylesheet", ()
 
 test("keeps all supported languages represented in the editorial locale data", () => {
   const editorial = require(path.join(root, "src/_data/editorial.js"));
-  const expectedLanguages = [
-    "ko", "en", "ja", "zh-CN", "zh-TW", "es", "fr", "de", "pt-BR",
-    "hi", "id", "vi", "tr", "it", "ru", "nl", "pl", "ar",
-  ];
+  const expectedLanguages = ["ko", "en", "ja"];
 
   assert.deepEqual(Object.keys(editorial.languages), expectedLanguages);
   for (const language of expectedLanguages) {
@@ -452,12 +454,12 @@ test("preserves the published and draft editorial statuses", () => {
 });
 
 test("publishes fully localized article pages with translated body language", () => {
-  for (const language of Object.keys(editorialLocales.languages)) {
-    if (language === "ko") continue;
+  for (const language of ["en", "ja"]) {
     for (const slug of [
       "relationship-conversation-start",
       "mbti-preferences-four-pairs",
     ]) {
+      if (!publishedTranslationLanguages(slug).includes(language)) continue;
       const article = readOutput(`${language}/blog/${slug}/index.html`);
       const body = article.match(/<div class="article-body"[^>]*>([\s\S]*?)<\/div>/)?.[1];
       assert.ok(body, `missing article body for ${language}/${slug}`);
@@ -538,7 +540,7 @@ test("keeps every indexable category page useful", () => {
   }
 });
 
-test("accepts valid language tags and assigns right-to-left direction", () => {
+test("rejects unsupported languages and keeps date formatting for the supported ones", () => {
   const collections = {};
   const filters = {};
   require("../.eleventy.js")({
@@ -552,45 +554,79 @@ test("accepts valid language tags and assigns right-to-left direction", () => {
     },
   });
 
+  const article = (overrides) => ({
+    inputPath: `src/content/articles/${overrides.articleId}.${overrides.language}.md`,
+    data: {
+      articleId: "test",
+      language: "ko",
+      contentVersion: 2,
+      slug: "test",
+      title: "Test",
+      description: "Test article",
+      summary: "Summary",
+      category: "relationships",
+      date: "2026-01-01",
+      status: "published",
+      author: "Test",
+      image: "",
+      ...overrides,
+    },
+  });
+  const publish = (...articles) =>
+    collections.publishedArticles({ getFilteredByGlob: () => articles });
+  const source = article({ articleId: "test", language: "ko" });
+  const translation = (overrides) =>
+    article({
+      articleId: "test",
+      language: "en",
+      contentVersion: undefined,
+      sourceVersion: 2,
+      translationStatus: "reviewed",
+      ...overrides,
+    });
+
+  // Only Korean, English, and Japanese are accepted.
+  for (const language of ["bn-IN", "de", "zh-CN", "ar"]) {
+    assert.throws(
+      () => publish(translation({ language, status: "draft" })),
+      /unsupported status, language, or category/,
+      `unsupported language ${language}`,
+    );
+  }
+
+  // Translation status is separate from publication status.
+  assert.equal(publish(source, translation({})).length, 2);
   assert.deepEqual(
-    collections.publishedArticles({
-      getFilteredByGlob: () => [
-        {
-          inputPath: "src/content/articles/test.md",
-          data: {
-            articleId: "test",
-            language: "bn-IN",
-            slug: "test",
-            title: "Test",
-            description: "Test article",
-            summary: "Summary",
-            category: "relationships",
-            date: "2026-01-01",
-            status: "draft",
-            author: "Test",
-            image: "",
-          },
-        },
-      ],
-    }),
-    [],
+    publish(source, translation({ status: "draft", translationStatus: "draft" })).map(
+      (item) => item.data.language,
+    ),
+    ["ko"],
   );
-  assert.equal(filters.textDirection("ar-EG"), "rtl");
-  assert.equal(filters.textDirection("fa"), "rtl");
+  for (const translationStatus of ["draft", "review"]) {
+    assert.throws(
+      () => publish(source, translation({ translationStatus })),
+      /Only reviewed translations can be published/,
+    );
+  }
+  assert.throws(
+    () => publish(source, translation({ sourceVersion: 1 })),
+    /out of date with the Korean source/,
+  );
+  assert.throws(
+    () => publish(translation({})),
+    /no published Korean source/,
+  );
+  assert.throws(
+    () => publish(translation({ sourceVersion: undefined })),
+    /needs sourceVersion and translationStatus/,
+  );
+  assert.throws(
+    () => publish(article({ articleId: "test", language: "ko", contentVersion: undefined })),
+    /needs a positive integer contentVersion/,
+  );
+
   assert.equal(filters.textDirection("ja"), "ltr");
-  for (const locale of [
-    "ko",
-    "en",
-    "ja",
-    "zh-CN",
-    "zh-TW",
-    "es",
-    "fr",
-    "de",
-    "ar",
-    "hi",
-    "bn-IN",
-  ]) {
+  for (const locale of ["ko", "en", "ja"]) {
     assert.ok(filters.formatDate("2026-10-25", locale), `date locale ${locale}`);
   }
 });
@@ -615,13 +651,13 @@ test("shares all homepage languages with the editorial UI translations", () => {
       `editorial UI strings should be complete for ${language}`,
     );
   }
-  assert.equal(localeData.languages.ar.dir, "rtl");
+  assert.deepEqual(homepageLanguages, ["ko", "en", "ja"]);
   assert.match(homepage, /data-editorial-i18n="columns"/);
   assert.match(blog, /id="language-selector"/);
   assert.doesNotMatch(homepage, /id="editorial-locale-data"/);
 });
 
-test("restores language, selects translated articles, and applies RTL", async () => {
+test("restores language, selects translated articles, and falls back to Korean for removed languages", async () => {
   const localeData = JSON.parse(readOutput("assets/editorial-locales.json"));
   const source = readFileSync(
     path.join(root, "src/assets/editorial-language.js"),
@@ -733,18 +769,7 @@ test("restores language, selects translated articles, and applies RTL", async ()
     };
   }
 
-  for (const language of [
-    "ko",
-    "en",
-    "ja",
-    "zh-CN",
-    "zh-TW",
-    "es",
-    "fr",
-    "de",
-    "ar",
-    "hi",
-  ]) {
+  for (const language of ["ko", "en", "ja"]) {
     const page = await loadEditorialPage(language);
     const locale = localeData.languages[language];
     const expectedDate = new Intl.DateTimeFormat(locale.locale, {
@@ -766,17 +791,24 @@ test("restores language, selects translated articles, and applies RTL", async ()
   assert.equal(page.heading.textContent, "Compatibility calculator");
   assert.equal(page.notice.hidden, false);
 
-  page.languageSelector.value = "ar";
+  page.languageSelector.value = "ja";
   page.listeners.change();
-  assert.equal(page.document.documentElement.dir, "rtl");
-  assert.equal(page.localStorage.getItem("mbti-match-language"), "ar");
+  assert.equal(page.document.documentElement.lang, "ja-JP");
+  assert.equal(page.localStorage.getItem("mbti-match-language"), "ja");
 
   const restoredPage = await loadEditorialPage(
     page.localStorage.getItem("mbti-match-language"),
   );
-  assert.equal(restoredPage.languageSelector.value, "ar");
-  assert.equal(restoredPage.document.documentElement.dir, "rtl");
-  assert.equal(restoredPage.heading.textContent, "حاسبة التوافق");
+  assert.equal(restoredPage.languageSelector.value, "ja");
+  assert.equal(restoredPage.document.documentElement.dir, "ltr");
+  assert.equal(restoredPage.heading.textContent, localeData.messages.ja.calculator);
+
+  for (const removedLanguage of ["ar", "de", "zh-CN", "pt-BR"]) {
+    const fallbackPage = await loadEditorialPage(removedLanguage);
+    assert.equal(fallbackPage.languageSelector.value, "ko");
+    assert.equal(fallbackPage.document.documentElement.lang, "ko-KR");
+    assert.equal(fallbackPage.heading.textContent, localeData.messages.ko.calculator);
+  }
 
   const translatedArticle = await loadEditorialPage("en", true, {
     hreflang: "en",
@@ -805,4 +837,144 @@ test("restores language, selects translated articles, and applies RTL", async ()
   const homepage = await loadEditorialPage("en", false);
   assert.equal(homepage.document.documentElement.lang, "en-US");
   assert.equal(homepage.heading.textContent, "Editor's picks");
+});
+
+test("every published translation matches its Korean source version and is reviewed", () => {
+  const dir = path.join(root, "src/content/articles");
+  const frontMatter = (file) => {
+    const text = readFileSync(path.join(dir, file), "utf8");
+    return Object.fromEntries(
+      Array.from(text.split(/^---\r?\n/m)[1].matchAll(/^([A-Za-z]+): (.*?)\r?$/gm), (m) => [
+        m[1],
+        m[2].replace(/^"|"$/g, ""),
+      ]),
+    );
+  };
+  const articles = readdirSync(dir)
+    .filter((file) => file.endsWith(".md"))
+    .map((file) => ({ file, ...frontMatter(file) }));
+  const sources = new Map(
+    articles.filter((a) => a.language === "ko").map((a) => [a.articleId, a]),
+  );
+
+  assert.deepEqual(
+    [...new Set(articles.map((a) => a.language))].sort(),
+    ["en", "ja", "ko"],
+  );
+  for (const article of articles.filter((a) => a.language !== "ko")) {
+    const source = sources.get(article.articleId);
+    assert.ok(source, `${article.file} has no Korean source`);
+    if (article.status === "published") {
+      assert.equal(article.translationStatus, "reviewed", article.file);
+      assert.equal(article.sourceVersion, source.contentVersion, article.file);
+    }
+  }
+});
+
+test("removed languages are gone from the output and permanently redirected", () => {
+  const entries = readdirSync(output);
+  for (const language of ["ar", "de", "es", "fr", "hi", "id", "it", "nl", "pl", "pt-BR", "ru", "tr", "vi", "zh-CN", "zh-TW"]) {
+    assert.ok(!entries.includes(language), `${language} output must be removed`);
+  }
+
+  const redirects = new Map(
+    readOutput("_redirects")
+      .split("\n")
+      .filter((line) => line && !line.startsWith("#"))
+      .map((line) => {
+        const [from, to, status] = line.split(" ");
+        assert.equal(status, "301", line);
+        return [from, to];
+      }),
+  );
+  const slugs = readdirSync(path.join(root, "src/content/articles"))
+    .filter((file) => file.endsWith(".en.md"))
+    .map((file) => file.replace(/\.en\.md$/, ""))
+    .filter((slug) => slug !== "relationship-conversation-start-en-draft");
+
+  for (const language of ["ar", "de", "es", "fr", "hi", "id", "it", "nl", "pl", "pt-BR", "ru", "tr", "vi", "zh-CN", "zh-TW"]) {
+    for (const slug of slugs) {
+      for (const from of [`/${language}/blog/${slug}/`, `/${language}/blog/${slug}`]) {
+        const to = redirects.get(from);
+        assert.ok(to, `missing redirect for ${from}`);
+        assert.notEqual(to, "/", `${from} must not redirect to the homepage`);
+        assert.ok(
+          existsSync(path.join(output, to, "index.html")),
+          `${from} redirects to missing page ${to}`,
+        );
+      }
+    }
+  }
+  for (const [from, to] of redirects) {
+    assert.ok(!redirects.has(to), `redirect chain ${from} -> ${to}`);
+  }
+  for (const slug of staleJapaneseSlugs) {
+    assert.equal(redirects.get(`/ja/blog/${slug}/`), `/blog/${slug}/`);
+  }
+});
+
+test("hreflang alternates only point at published pages that exist", () => {
+  for (const file of findHtmlFiles()) {
+    const html = readFileSync(file, "utf8");
+    for (const match of html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="https:\/\/mbtimatchtest\.com([^"]+)">/g)) {
+      assert.ok(
+        ["ko", "en", "ja", "x-default"].includes(match[1]),
+        `${file}: unexpected hreflang ${match[1]}`,
+      );
+      assert.ok(
+        existsSync(path.join(output, match[2], "index.html")),
+        `${file}: hreflang target ${match[2]} is not built`,
+      );
+    }
+  }
+});
+
+test("static pages expose every Korean text node through the en/ja UI dictionary", () => {
+  const pages = [
+    "about/index.html",
+    "methodology/index.html",
+    "contact/index.html",
+    "privacy-policy/index.html",
+    "terms/index.html",
+  ];
+
+  for (const page of pages) {
+    const html = readOutput(page);
+    const article = html.match(/<article[\s\S]*<\/article>/)?.[0];
+    assert.ok(article, `${page} has no article`);
+
+    const titleKey = html.match(/data-page-title-key="([^"]+)"/)?.[1];
+    const descriptionKey = html.match(/data-page-description-key="([^"]+)"/)?.[1];
+    assert.ok(titleKey && descriptionKey, `${page} needs localized title and description keys`);
+
+    const keys = new Set([titleKey, descriptionKey]);
+    for (const match of article.matchAll(/<(h1|h2|p|li|strong|span|a)\b([^>]*)>([^<]*[가-힣][^<]*)<\/\1>/g)) {
+      const key = match[2].match(/data-i18n="([^"]+)"/)?.[1];
+      assert.ok(key, `${page}: Korean text is not translatable: ${match[3].slice(0, 40)}`);
+      keys.add(key);
+    }
+
+    for (const language of ["en", "ja"]) {
+      for (const key of keys) {
+        const message = editorialLocales.messages[language][key];
+        assert.equal(typeof message, "string", `${page}: missing ${language}.${key}`);
+        assert.doesNotMatch(message, /[가-힣]/, `${page}: Korean text in ${language}.${key}`);
+        if (!(language === "en" && key === titleKey)) {
+        assert.notEqual(message, editorialLocales.messages.ko[key], `${page}: ${language}.${key} is untranslated`);
+        }
+      }
+    }
+  }
+});
+
+test("homepage links with Korean text are translatable", () => {
+  const homepage = readOutput("index.html");
+  for (const href of ["/blog/", "/methodology/", "/privacy-policy/", "/terms/"]) {
+    for (const match of homepage.matchAll(new RegExp(`<a [^>]*href="${href}"[^>]*>[\\s\\S]*?</a>`, "g"))) {
+      assert.match(match[0], /data-editorial-i18n="[^"]+"/, `${href} link is not translatable: ${match[0]}`);
+    }
+  }
+  for (const language of ["en", "ja"]) {
+    assert.ok(editorialLocales.messages[language].homeMethodologyLink);
+  }
 });

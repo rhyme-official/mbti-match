@@ -1,6 +1,8 @@
 ---
 articleId: first-conversation-questions
 language: ja
+sourceVersion: 1
+translationStatus: reviewed
 slug: first-conversation-questions
 title: "初めて出会った人と自然に分けることができる質問"
 description: "タイプに合ったり個人的な情報を求めたりすることなく、日常や関心を快適に分ける会話の質問と聞き方を見てください。"

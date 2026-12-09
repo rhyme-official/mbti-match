@@ -1,6 +1,7 @@
 ---
 articleId: long-distance-relationship-rhythm
 language: ko
+contentVersion: 1
 slug: long-distance-relationship-rhythm
 title: 장거리 관계에서 대화 리듬을 정하는 방법
 description: 거리와 시차, 일정 차이 속에서 통화·메시지·방문 계획을 현실적으로 조율하고 다시 확인하는 방법을 알아봅니다.

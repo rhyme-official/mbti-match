@@ -1,6 +1,8 @@
 ---
 articleId: first-conversation-questions
 language: en
+sourceVersion: 1
+translationStatus: reviewed
 slug: first-conversation-questions
 title: "Questions you can ask naturally with someone you just met"
 description: "We look at conversation questions and listening methods that allow you to comfortably share your daily life and interests without guessing the type or asking for personal information."

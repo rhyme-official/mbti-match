@@ -1,6 +1,7 @@
 ---
 articleId: first-conversation-questions
 language: ko
+contentVersion: 1
 slug: first-conversation-questions
 title: 처음 만난 사람과 자연스럽게 나눌 수 있는 질문
 description: 유형을 맞히거나 사적인 정보를 캐묻지 않고 일상과 관심사를 편안하게 나누는 대화 질문과 듣는 방법을 살펴봅니다.

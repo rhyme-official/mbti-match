@@ -1,6 +1,8 @@
 ---
 articleId: relationship-conversation-start
 language: ja
+sourceVersion: 1
+translationStatus: draft
 slug: relationship-conversation-start
 title: MBTIを関係を理解するための会話のきっかけにする方法
 description: MBTIのタイプを関係の答えとして受け取るのではなく、お互いの経験を尋ね、理解するための参考として活用する方法を紹介します。
@@ -8,7 +10,7 @@ summary: MBTIは相手を完全に説明するものではありません。タ�
 category: relationships
 date: "2026-10-25"
 updated: "2026-10-25"
-status: published
+status: draft
 featured: true
 image: ""
 imageAlt: ""

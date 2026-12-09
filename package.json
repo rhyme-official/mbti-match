@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "eleventy",
+    "build": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\" && eleventy",
     "test": "npm run build && node --test"
   },
   "devDependencies": {
