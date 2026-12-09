@@ -1,6 +1,8 @@
 ---
 articleId: household-tasks-fairly
 language: ja
+sourceVersion: 1
+translationStatus: reviewed
 slug: household-tasks-fairly
 title: "家事を公平に分ける現実的な方法"
 description: "家事の基準と見えない計画業務を一緒に確認し、役割を合意して定期的に調整する方法を紹介します。"

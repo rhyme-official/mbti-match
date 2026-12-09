@@ -1,6 +1,7 @@
 ---
 articleId: reconnect-after-conflict
 language: ko
+contentVersion: 1
 slug: reconnect-after-conflict
 title: "다툰 뒤 다시 대화하는 법: 관계를 회복하는 작은 순서"
 description: 갈등 직후 감정을 가라앉히고, 사실과 영향, 다음에 바라는 점을 나누며 대화를 다시 시작하는 방법을 살펴봅니다.

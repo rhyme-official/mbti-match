@@ -1,6 +1,8 @@
 ---
 articleId: contact-frequency-expectations
 language: ja
+sourceVersion: 1
+translationStatus: reviewed
 slug: contact-frequency-expectations
 title: "連絡頻度が異なるとき：お互いの期待をすり合わせる会話"
 description: "連絡の回数を愛情の証拠と決めつけず、心地よい連絡方法や忙しいときの目安を一緒に決める方法を紹介します。"

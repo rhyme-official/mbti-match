@@ -17,6 +17,10 @@
         {% for translation in translations %}
           <link rel="alternate" hreflang="{{ translation.data.language }}" href="{{ site.url }}{{ translation.url }}">
         {% endfor %}
+        {% set sourceTranslation = translations | articleTranslation(articleId, "ko") %}
+        {% if sourceTranslation %}
+          <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ sourceTranslation.url }}">
+        {% endif %}
       {% endif %}
     {% endif %}
     <meta property="og:type" content="{% if articleId %}article{% else %}website{% endif %}">

@@ -1,6 +1,8 @@
 ---
 articleId: household-tasks-fairly
 language: en
+sourceVersion: 1
+translationStatus: reviewed
 slug: household-tasks-fairly
 title: "A realistic way to share household chores equally"
 description: "We introduce how to check household chore standards and invisible planned tasks together, agree on roles, and adjust them on a regular basis."

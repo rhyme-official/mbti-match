@@ -1,6 +1,8 @@
 ---
 articleId: long-distance-relationship-rhythm
 language: ja
+sourceVersion: 1
+translationStatus: reviewed
 slug: long-distance-relationship-rhythm
 title: "長距離関係で会話リズムを決める方法"
 description: "距離と時差、一定の差の中で通話・メッセージ・訪問計画を現実的に調整して再確認する方法を学びます。"

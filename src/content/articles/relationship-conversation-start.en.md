@@ -1,6 +1,8 @@
 ---
 articleId: relationship-conversation-start
 language: en
+sourceVersion: 2
+translationStatus: reviewed
 slug: relationship-conversation-start
 title: "Before You Guess From Their Type: Turning MBTI Assumptions Into Questions"
 description: "Treat an MBTI type as a hypothesis rather than a verdict: swap assumptions for questions, check what you hear, and try small experiments together."

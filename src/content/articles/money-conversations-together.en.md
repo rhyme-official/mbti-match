@@ -1,6 +1,8 @@
 ---
 articleId: money-conversations-together
 language: en
+sourceVersion: 1
+translationStatus: reviewed
 slug: money-conversations-together
 title: "Money, spending habits, and how to talk casually in relationships"
 description: "Rather than assuming that differences in consumption and savings are personality issues, we look at conversation methods to establish individual standards and joint spending principles."

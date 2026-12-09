@@ -1,6 +1,8 @@
 ---
 articleId: reconnect-after-conflict
 language: en
+sourceVersion: 1
+translationStatus: reviewed
 slug: reconnect-after-conflict
 title: "How to Talk Again After an Argument: Small Steps to Repairing Your Relationship"
 description: "We'll look at how to calm your emotions immediately after a conflict and restart the conversation by sharing facts, impacts, and what you want next."

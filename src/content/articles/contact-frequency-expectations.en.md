@@ -1,6 +1,8 @@
 ---
 articleId: contact-frequency-expectations
 language: en
+sourceVersion: 1
+translationStatus: reviewed
 slug: contact-frequency-expectations
 title: "When Contact Frequency Differs: A Dialogue to Reconcile Mutual Expectations"
 description: "Rather than assuming the number of contacts as proof of affection, learn how to set a standard for comfortable contact and busy times."

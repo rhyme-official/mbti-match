@@ -1,6 +1,8 @@
 ---
 articleId: date-planning-differences
 language: en
+sourceVersion: 1
+translationStatus: reviewed
 slug: date-planning-differences
 title: "When planning a date differs: Between impromptu and prepared"
 description: "Here's how to agree on date expectations and options for those who want to plan ahead and those who want to decide on a case-by-case basis."

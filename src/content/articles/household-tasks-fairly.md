@@ -1,6 +1,7 @@
 ---
 articleId: household-tasks-fairly
 language: ko
+contentVersion: 1
 slug: household-tasks-fairly
 title: 집안일을 공평하게 나누는 현실적인 방법
 description: 집안일의 기준과 보이지 않는 계획 업무를 함께 확인하고, 역할을 합의해 정기적으로 조정하는 방법을 소개합니다.

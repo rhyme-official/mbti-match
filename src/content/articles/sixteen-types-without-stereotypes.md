@@ -1,6 +1,7 @@
 ---
 articleId: sixteen-types-without-stereotypes
 language: ko
+contentVersion: 1
 slug: sixteen-types-without-stereotypes
 title: "16가지 MBTI 유형을 사람의 전부로 읽지 않는 방법"
 description: "16가지 유형을 고정된 성격 목록이 아니라 선호의 지도와 대화의 출발점으로 활용하는 방법을 설명합니다."

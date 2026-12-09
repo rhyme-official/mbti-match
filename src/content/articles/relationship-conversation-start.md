@@ -1,6 +1,7 @@
 ---
 articleId: relationship-conversation-start
 language: ko
+contentVersion: 2
 slug: relationship-conversation-start
 title: "MBTI로 상대를 짐작하기 전에: 추측을 질문으로 바꾸는 대화법"
 description: "유형으로 짐작한 상대의 모습을 단정 대신 질문으로 바꾸는 순서와 문장 예시, 실제 대화로 확인하는 방법을 소개합니다."

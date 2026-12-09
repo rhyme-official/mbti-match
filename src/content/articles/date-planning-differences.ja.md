@@ -1,6 +1,8 @@
 ---
 articleId: date-planning-differences
 language: ja
+sourceVersion: 1
+translationStatus: reviewed
 slug: date-planning-differences
 title: "デートの計画方法が異なる場合：即興と準備の間に合わせる"
 description: "事前に計画したい人と状況に応じて決めたい人がデートの期待と選択範囲を合意する方法を紹介します。"

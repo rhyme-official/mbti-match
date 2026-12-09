@@ -1,6 +1,7 @@
 ---
 articleId: date-planning-differences
 language: ko
+contentVersion: 1
 slug: date-planning-differences
 title: "데이트 계획 방식이 다를 때: 즉흥과 준비 사이에서 맞추기"
 description: 미리 계획하고 싶은 사람과 상황에 따라 정하고 싶은 사람이 데이트의 기대와 선택 범위를 합의하는 방법을 소개합니다.

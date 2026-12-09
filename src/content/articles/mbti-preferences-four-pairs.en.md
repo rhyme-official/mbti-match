@@ -1,6 +1,8 @@
 ---
 articleId: mbti-preferences-four-pairs
 language: en
+sourceVersion: 2
+translationStatus: reviewed
 slug: mbti-preferences-four-pairs
 title: "The Four MBTI Preference Pairs and the Everyday Misunderstandings Around Them"
 description: "What E/I, S/N, T/F, and J/P actually describe, where each one tends to be misread in daily life, and how to ask a partner or friend about it instead of guessing."

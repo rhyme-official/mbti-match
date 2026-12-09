@@ -1,6 +1,8 @@
 ---
 articleId: when-mbti-result-feels-wrong
 language: ja
+sourceVersion: 1
+translationStatus: reviewed
 slug: when-mbti-result-feels-wrong
 title: "MBTIの結果が私と違って感じたときに見てみましょう"
 description: "検査結果が自分の経験と異なるように感じたときの質問や状況、好みの意味を確認し、タイプを柔軟に活用する方法を案内します。"

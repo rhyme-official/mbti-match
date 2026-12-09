@@ -1,6 +1,8 @@
 ---
 articleId: comfort-or-solutions
 language: ja
+sourceVersion: 1
+translationStatus: reviewed
 slug: comfort-or-solutions
 title: "慰めが必要なのか、解決策が必要なのか？まず尋ねる会話"
 description: "難しいことを打ち明けた人にアドバイスを急ぐよりも、今必要な助けの種類を尋ねて聞く方法を学びます。"

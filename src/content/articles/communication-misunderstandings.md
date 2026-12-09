@@ -1,6 +1,7 @@
 ---
 articleId: communication-misunderstandings
 language: ko
+contentVersion: 1
 slug: communication-misunderstandings
 title: "같은 말을 다르게 듣는 이유: MBTI 선호와 소통 오해 풀기"
 description: "말하는 속도, 정보의 순서, 피드백 방식이 다를 때 생기는 오해를 실제 대화와 조율 문장으로 살펴봅니다."

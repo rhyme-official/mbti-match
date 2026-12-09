@@ -1,6 +1,8 @@
 ---
 articleId: when-mbti-result-feels-wrong
 language: en
+sourceVersion: 1
+translationStatus: reviewed
 slug: when-mbti-result-feels-wrong
 title: "What to look for when your MBTI results feel different from yours"
 description: "When the test results feel different from your experience, we check the meaning of the questions, situations, and preferences and guide you on how to use the types flexibly."

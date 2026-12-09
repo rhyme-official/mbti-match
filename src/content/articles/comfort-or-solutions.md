@@ -1,6 +1,7 @@
 ---
 articleId: comfort-or-solutions
 language: ko
+contentVersion: 1
 slug: comfort-or-solutions
 title: 위로가 필요할까, 해결책이 필요할까? 먼저 물어보는 대화
 description: 힘든 일을 털어놓은 사람에게 조언을 서두르기보다 지금 필요한 도움의 종류를 묻고 듣는 방법을 알아봅니다.

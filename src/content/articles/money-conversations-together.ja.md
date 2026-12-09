@@ -1,6 +1,8 @@
 ---
 articleId: money-conversations-together
 language: ja
+sourceVersion: 1
+translationStatus: reviewed
 slug: money-conversations-together
 title: "お金と消費習慣、関係で気軽に話す方法"
 description: "消費と貯蓄の違いを人格問題にすることなく、各自の基準と共同支出原則を定める対話方法を見てみましょう。"

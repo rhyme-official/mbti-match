@@ -1,6 +1,7 @@
 ---
 articleId: contact-frequency-expectations
 language: ko
+contentVersion: 1
 slug: contact-frequency-expectations
 title: "연락 빈도가 다를 때: 서로의 기대를 조율하는 대화"
 description: 연락 횟수를 애정의 증거로 단정하지 않고, 편안한 연락 방식과 바쁜 시간의 기준을 함께 정하는 방법을 알아봅니다.

@@ -13,16 +13,13 @@ const getArticles = (collectionApi) =>
 const sortByDate = (articles) =>
   articles.sort((a, b) => new Date(b.data.date) - new Date(a.data.date));
 
-const isValidLanguageTag = (language) => {
-  if (typeof language !== "string") {
-    return false;
-  }
-  try {
-    return Intl.getCanonicalLocales(language).length === 1;
-  } catch {
-    return false;
-  }
-};
+const sourceLanguage = "ko";
+const translationStatuses = new Set(["draft", "review", "reviewed"]);
+
+const isSupportedLanguage = (language) =>
+  Object.hasOwn(editorialLocales.languages, language);
+
+const isPositiveInteger = (value) => Number.isInteger(value) && value > 0;
 
 const textDirection = (language) => {
   const primaryLanguage = String(language || "ko").toLowerCase().split("-")[0];
@@ -44,6 +41,7 @@ module.exports = function (eleventyConfig) {
     "style.css": "style.css",
     "ads.txt": "ads.txt",
     "robots.txt": "robots.txt",
+    "_redirects": "_redirects",
     "src/assets": "assets",
   });
 
@@ -86,15 +84,54 @@ module.exports = function (eleventyConfig) {
         Number.isNaN(new Date(date).valueOf()) ||
         !author ||
         (image && !imageAlt) ||
-        !isValidLanguageTag(language)
+        !isSupportedLanguage(language)
       ) {
         throw new Error(
           `Article is missing required metadata or has an unsupported status, language, or category: ${article.inputPath}`,
         );
       }
 
+      if (language === sourceLanguage) {
+        if (!isPositiveInteger(article.data.contentVersion)) {
+          throw new Error(
+            `Korean source article needs a positive integer contentVersion: ${article.inputPath}`,
+          );
+        }
+      } else if (
+        !isPositiveInteger(article.data.sourceVersion) ||
+        !translationStatuses.has(article.data.translationStatus)
+      ) {
+        throw new Error(
+          `Translation needs sourceVersion and translationStatus (draft, review, or reviewed): ${article.inputPath}`,
+        );
+      }
+
       if (status !== "published") {
         continue;
+      }
+
+      if (language !== sourceLanguage) {
+        const source = allArticles.find(
+          (candidate) =>
+            candidate.data.articleId === articleId &&
+            candidate.data.language === sourceLanguage &&
+            candidate.data.status === "published",
+        );
+        if (!source) {
+          throw new Error(
+            `Published translation has no published Korean source: ${article.inputPath}`,
+          );
+        }
+        if (article.data.translationStatus !== "reviewed") {
+          throw new Error(
+            `Only reviewed translations can be published: ${article.inputPath}`,
+          );
+        }
+        if (article.data.sourceVersion !== source.data.contentVersion) {
+          throw new Error(
+            `Translation is out of date with the Korean source (sourceVersion ${article.data.sourceVersion}, contentVersion ${source.data.contentVersion}): ${article.inputPath}`,
+          );
+        }
       }
 
       if (seenTranslations.has(key)) {
