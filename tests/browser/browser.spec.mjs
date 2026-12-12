@@ -14,6 +14,7 @@ const root = path.resolve(import.meta.dirname, "../..");
 const dist = path.join(root, "dist");
 const editorial = require("../../src/_data/editorial.js");
 const categories = require("../../src/_data/categories.js");
+const operator = require("../../src/_data/operator.js");
 
 const languages = ["ko", "en", "ja"];
 const devices = {
@@ -126,6 +127,7 @@ function untranslatedKorean(page) {
       if (["SCRIPT", "STYLE", "NOSCRIPT"].includes(element.tagName)) continue;
       if (element.closest("[hidden], .hidden") || !element.checkVisibility()) continue;
       if (element.closest("[data-article-card]") && element.closest("[lang]")?.lang.startsWith("ko")) continue;
+      if (element.closest("[data-operator]")) continue; // verified operator name/email are proper nouns
       result.push(`${element.tagName}: ${node.textContent.trim().slice(0, 60)}`);
     }
     return result;
@@ -455,5 +457,166 @@ test("every internal link on the home, hub and static pages resolves", async () 
     assert.ok(seen.size >= 10, `only ${seen.size} internal links found`);
   } finally {
     await context.close();
+  }
+});
+
+// ---- Contact, Privacy Policy and Terms ----
+const policyPages = [
+  { url: "/contact/", key: "contact" },
+  { url: "/privacy-policy/", key: "privacy" },
+  { url: "/terms/", key: "terms" },
+];
+
+function luminance([r, g, b]) {
+  const channel = (value) => {
+    const c = value / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+}
+
+for (const { url, key } of policyPages) {
+  for (const language of languages) {
+    for (const device of Object.keys(devices)) {
+      test(`policy page ${url}: ${language}/${device}`, async () => {
+        const { context, page, problems } = await openPage(language, device);
+        try {
+          const response = await page.goto(base + url, { waitUntil: "load" });
+          await waitForLanguage(page, language);
+          assert.equal(response.status(), 200);
+
+          const messages = editorial.messages[language];
+          assert.equal(await page.title(), messages[`${key}PageTitle`]);
+          assert.equal(await page.getAttribute('meta[name="description"]', "content"), messages[`${key}PageDescription`]);
+          assert.equal(await page.locator("h1").textContent(), messages[`${key}Title`]);
+          assert.equal(
+            await page.getAttribute('meta[name="robots"]', "content"),
+            operator.ready ? "index, follow" : "noindex, nofollow",
+          );
+          assert.equal(await page.locator(".editorial-review-notice").count(), operator.ready ? 0 : 1);
+          // Operator details appear in the operator and contact sections, always the same verified address.
+          const mailtos = await page.$$eval('a[href^="mailto:"]', (links) => links.map((a) => a.getAttribute("href")));
+          assert.deepEqual(mailtos, operator.ready ? mailtos.map(() => `mailto:${operator.contactEmail}`) : []);
+          assert.equal(mailtos.length > 0, operator.ready);
+
+          // Heading hierarchy: one h1, then h2 only, none empty.
+          const headings = await page.$$eval("main h1, main h2, main h3, main h4", (elements) =>
+            elements.map((e) => ({ level: Number(e.tagName[1]), text: e.textContent.trim() })),
+          );
+          assert.equal(headings.filter((h) => h.level === 1).length, 1);
+          assert.ok(headings.every((h) => h.text), "empty heading");
+          for (let i = 1; i < headings.length; i += 1) {
+            assert.ok(headings[i].level - headings[i - 1].level <= 1, `heading level skipped before "${headings[i].text}"`);
+          }
+
+          // Nothing empty, no stray template syntax or placeholder text.
+          const sectionTexts = await page.$$eval(".policy-sections section", (s) => s.map((e) => e.innerText.trim().length));
+          assert.ok(sectionTexts.length > 0 && sectionTexts.every((n) => n > 15), `short or empty section: ${sectionTexts}`);
+          const bodyText = await page.innerText("main");
+          assert.doesNotMatch(bodyText, /\{\{|\{%|undefined|\[object|_REQUIRED/);
+
+          if (language !== "ko") assert.deepEqual(await untranslatedKorean(page), []);
+          const { scrollWidth, clientWidth } = await horizontalOverflow(page);
+          assert.ok(scrollWidth <= clientWidth, `overflow ${scrollWidth}>${clientWidth}`);
+          assert.deepEqual(await accessibilityProblems(page), []);
+          assert.deepEqual(problems, []);
+
+          // Body text contrast (WCAG AA 4.5:1) against the effective background.
+          const colors = await page.evaluate(() => {
+            const parse = (value) => value.match(/[\d.]+/g).map(Number);
+            const element = document.querySelector(".policy-sections p, .policy-sections li");
+            let background = [255, 255, 255];
+            for (let node = element; node; node = node.parentElement) {
+              const parsed = parse(getComputedStyle(node).backgroundColor);
+              if (parsed.length === 3 || parsed[3] > 0.99) {
+                background = parsed.slice(0, 3);
+                break;
+              }
+            }
+            return { text: parse(getComputedStyle(element).color).slice(0, 3), background };
+          });
+          const [light, dark] = [luminance(colors.text), luminance(colors.background)].sort((a, b) => b - a);
+          assert.ok((light + 0.05) / (dark + 0.05) >= 4.5, `contrast too low: ${JSON.stringify(colors)}`);
+          if (key !== "contact") await shot(page, language, device, `policy-${key}`);
+        } finally {
+          await context.close();
+        }
+      });
+    }
+  }
+}
+
+test("policy pages say the same thing in every language: sections, date, operator details", async () => {
+  for (const { url } of policyPages) {
+    const facts = [];
+    for (const language of languages) {
+      const { context, page } = await openPage(language, "pc", url);
+      try {
+        facts.push(
+          await page.evaluate(() => ({
+            sections: document.querySelectorAll(".policy-sections section").length,
+            sectionIds: [...document.querySelectorAll(".policy-sections section")].map((s) => s.id),
+            listItems: document.querySelectorAll(".policy-sections li").length,
+            paragraphs: document.querySelectorAll(".policy-sections p").length,
+            links: [...document.querySelectorAll(".policy-sections a")].map((a) => a.getAttribute("href")),
+            updated: document.querySelector("time")?.getAttribute("datetime") ?? null,
+            email: document.querySelector('[data-operator="email"]')?.textContent ?? null,
+            name: document.querySelector('[data-operator="name"]')?.textContent ?? null,
+          })),
+        );
+      } finally {
+        await context.close();
+      }
+    }
+    assert.deepEqual(facts[1], facts[0], `${url}: en differs from ko`);
+    assert.deepEqual(facts[2], facts[0], `${url}: ja differs from ko`);
+  }
+});
+
+test("table of contents links jump to their sections and are keyboard reachable", async () => {
+  for (const url of ["/privacy-policy/", "/terms/"]) {
+    const { context, page } = await openPage("en", "mobile", url);
+    try {
+      const links = await page.$$eval(".policy-toc a", (anchors) => anchors.map((a) => a.getAttribute("href")));
+      assert.ok(links.length >= 15);
+      const last = links[links.length - 1];
+      await page.click(`.policy-toc a[href="${last}"]`);
+      assert.equal(new URL(page.url()).hash, last);
+      assert.ok(await page.locator(last).isVisible());
+      await page.goto(base + url);
+      await waitForLanguage(page, "en");
+      await page.focus(".policy-toc a");
+      const focus = await page.evaluate(() => {
+        const style = getComputedStyle(document.activeElement);
+        return { tag: document.activeElement.tagName, outline: style.outlineStyle !== "none" && parseFloat(style.outlineWidth) > 0 };
+      });
+      assert.deepEqual(focus, { tag: "A", outline: true });
+    } finally {
+      await context.close();
+    }
+  }
+});
+
+test("footer links from every language lead to the three policy pages", async () => {
+  for (const language of languages) {
+    for (const device of Object.keys(devices)) {
+      for (const start of ["/", "/about/", "/blog/"]) {
+        const { context, page } = await openPage(language, device, start);
+        try {
+          for (const { url, key } of policyPages) {
+            const link = page.locator(`footer a[href="${url}"]`).first();
+            assert.ok(await link.isVisible(), `${start}: no visible footer link to ${url}`);
+            assert.ok((await link.textContent()).trim(), `${start}: footer link to ${url} has no text`);
+            await Promise.all([page.waitForURL(`**${url}`), link.click()]);
+            await waitForLanguage(page, language);
+            assert.equal(await page.locator("h1").textContent(), editorial.messages[language][`${key}Title`]);
+            await page.goto(base + start);
+            await waitForLanguage(page, language);
+          }
+        } finally {
+          await context.close();
+        }
+      }
+    }
   }
 });

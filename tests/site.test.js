@@ -4,6 +4,7 @@ const path = require("node:path");
 const test = require("node:test");
 const vm = require("node:vm");
 const editorialLocales = require("../src/_data/editorial");
+const operator = require("../src/_data/operator");
 
 const root = path.resolve(__dirname, "..");
 const output = path.join(root, "dist");
@@ -102,9 +103,11 @@ test("emits canonical metadata and keeps unfinished policy pages out of indexing
     article,
     /<link rel="canonical" href="https:\/\/mbtimatchtest\.com\/blog\/relationship-conversation-start\/">/,
   );
-  assert.match(privacy, /<meta name="robots" content="noindex, nofollow">/);
-  assert.match(terms, /<meta name="robots" content="noindex, nofollow">/);
-  assert.match(contact, /<meta name="robots" content="noindex, nofollow">/);
+  // Policy pages stay noindex until verified operator details exist (src/_data/operator.js).
+  const policyRobots = operator.ready ? "index, follow" : "noindex, nofollow";
+  for (const html of [privacy, terms, contact]) {
+    assert.match(html, new RegExp(`<meta name="robots" content="${policyRobots}">`));
+  }
   assert.deepEqual(
     Array.from(article.matchAll(/rel="alternate" hreflang="([^"]+)"/g), (m) => m[1]).sort(),
     ["en", "ko", "x-default"],
@@ -131,7 +134,11 @@ test("sitemap lists indexable pages and all published article translations", () 
     assert.ok(sitemap.includes(`https://mbtimatchtest.com${path}`));
   }
 
-  assert.doesNotMatch(sitemap, /privacy-policy|\/terms\/|\/contact\//);
+  assert.equal(
+    /privacy-policy|\/terms\/|\/contact\//.test(sitemap),
+    operator.ready,
+    "policy pages are in the sitemap only when they are indexable",
+  );
   for (const language of ["en", "ja"]) {
     assert.ok(sitemap.includes(`https://mbtimatchtest.com/${language}/blog/`));
   }
@@ -975,6 +982,7 @@ test("static pages expose every Korean text node through the en/ja UI dictionary
 
     const keys = new Set([titleKey, descriptionKey]);
     for (const match of article.matchAll(/<(h1|h2|p|li|strong|span|a)\b([^>]*)>([^<]*[가-힣][^<]*)<\/\1>/g)) {
+      if (/data-operator=/.test(match[2])) continue; // verified operator name/email are proper nouns
       const key = match[2].match(/data-i18n="([^"]+)"/)?.[1];
       assert.ok(key, `${page}: Korean text is not translatable: ${match[3].slice(0, 40)}`);
       keys.add(key);
