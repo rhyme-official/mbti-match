@@ -520,7 +520,7 @@ const translations = {
     relationshipDescription: "Differences in preferences are not the answer that determines a relationship, but can be a starting point for asking and understanding each other's experiences.",
     relationshipConversationTitle: "Differences in conversation style",
     relationshipConversationDescription: "One person may be able to organize their thoughts by continuing the conversation, while the other person may prefer to think alone and then talk. The pace of conversation or the need for a few moments to think may vary.",
-    relationshipEmotionTitle: "differences in emotional expression",
+    relationshipEmotionTitle: "Differences in emotional expression",
     relationshipEmotionDescription: "The way and frequency with which emotions are expressed through words or facial expressions may vary from person to person. Rather than assuming that just because you express less, you have less emotion, you can find out which way of expression you both feel comfortable with.",
     relationshipRhythmTitle: "Differences in Life Rhythm",
     relationshipRhythmDescription: "There may be differences in how you plan ahead and manage your schedule, and how comfortable you feel with spontaneous choices. You can find ways to divide up what to decide together and what to choose individually.",
@@ -952,6 +952,8 @@ const resultScreen = document.getElementById("result-screen");
 const contentModal = document.getElementById("content-modal");
 const modalContent = document.getElementById("modal-content");
 const modalClose = document.getElementById("modal-close");
+const modalDialog = document.querySelector("#content-modal .modal-container");
+let modalOpener = null;
 const modalOverlay = document.getElementById("modal-overlay");
 
 const headerInfoButton = document.getElementById("header-info-button");
@@ -2702,12 +2704,22 @@ function openModal(type) {
     element.dataset.languageLock = "en";
   });
 
+  const heading = modalContent.querySelector("h1, h2, h3");
+  if (heading) {
+    heading.id = "modal-title";
+    modalDialog.setAttribute("aria-labelledby", "modal-title");
+  }
+
+  modalOpener = document.activeElement;
+
   contentModal.classList.remove(
     "hidden"
   );
 
   document.body.style.overflow =
     "hidden";
+
+  modalClose.focus();
 
 }
 
@@ -2724,6 +2736,11 @@ function closeModal() {
 
   document.body.style.overflow =
     "";
+
+  if (modalOpener && modalOpener.isConnected) {
+    modalOpener.focus();
+  }
+  modalOpener = null;
 
 }
 

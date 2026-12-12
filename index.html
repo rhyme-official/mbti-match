@@ -417,7 +417,7 @@
           {% for category in categories %}
             <a class="editorial-category-card" href="/blog/{{ category.slug }}/">
               <h3 data-editorial-i18n="{{ category.translationKey }}">{{ category.title }}</h3>
-              <p>{{ category.description }}</p>
+              <p data-editorial-i18n="{{ category.translationKey }}Description">{{ category.description }}</p>
               <span class="editorial-card-arrow" aria-hidden="true">→</span>
             </a>
           {% endfor %}
@@ -782,7 +782,7 @@
 
     <div class="modal-overlay" id="modal-overlay"></div>
 
-    <div class="modal-container">
+    <div class="modal-container" role="dialog" aria-modal="true">
 
       <button id="modal-close" class="modal-close" aria-label="닫기">
         ×

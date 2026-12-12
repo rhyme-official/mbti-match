@@ -177,6 +177,32 @@ test("all generated HTML pages have unique titles, descriptions, and canonicals"
   }
 });
 
+test("homepage category cards bind title and description to the ko/en/ja dictionaries", () => {
+  const categories = require("../src/_data/categories");
+  const home = readOutput("index.html");
+  const cards = [...home.matchAll(/<a class="editorial-category-card"[^>]*>([\s\S]*?)<\/a>/g)];
+  assert.equal(cards.length, categories.length);
+
+  categories.forEach((category, index) => {
+    const card = cards[index][1];
+    const titleKey = category.translationKey;
+    const descriptionKey = `${titleKey}Description`;
+    assert.match(card, new RegExp(`<h3 data-editorial-i18n="${titleKey}">`));
+    assert.match(card, new RegExp(`<p data-editorial-i18n="${descriptionKey}">`));
+
+    // The Korean source markup matches the ko dictionary; en/ja differ from it and are non-empty.
+    assert.equal(editorialLocales.messages.ko[titleKey], category.title);
+    assert.equal(editorialLocales.messages.ko[descriptionKey], category.description);
+    for (const language of ["en", "ja"]) {
+      for (const key of [titleKey, descriptionKey]) {
+        const message = editorialLocales.messages[language][key];
+        assert.ok(message && message.trim(), `${language} ${key} is empty`);
+        assert.ok(!/[\uac00-\ud7a3]/.test(message), `${language} ${key} contains Hangul`);
+      }
+    }
+  });
+});
+
 test("localizes category descriptions and intros in every editorial locale", () => {
   const categoryKeys = [
     "categoryTypesDescription",
