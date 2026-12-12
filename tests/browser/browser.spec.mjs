@@ -132,6 +132,25 @@ function untranslatedKorean(page) {
   });
 }
 
+// Title and social/description metadata must follow the selected language too.
+async function assertLocalizedMeta(page, language) {
+  const meta = await page.evaluate(() => ({
+    title: document.title,
+    values: [
+      'meta[name="description"]',
+      'meta[property="og:title"]',
+      'meta[property="og:description"]',
+      'meta[name="twitter:title"]',
+      'meta[name="twitter:description"]',
+    ].map((selector) => [selector, document.querySelector(selector)?.content ?? ""]),
+  }));
+  const all = [["title", meta.title], ...meta.values];
+  for (const [name, value] of all) {
+    assert.ok(value.trim(), `${name} is empty`);
+    if (language !== "ko") assert.ok(!hangulPattern.test(value), `${name} still Korean in ${language}: ${value}`);
+  }
+}
+
 function horizontalOverflow(page) {
   return page.evaluate(() => ({
     scrollWidth: document.documentElement.scrollWidth,
@@ -208,6 +227,7 @@ for (const language of languages) {
         assert.equal(await page.evaluate(() => document.documentElement.dir), "ltr");
         assert.equal(await page.inputValue("#language-selector"), language);
         assert.deepEqual(await categoryCards(page), expectedCards(language));
+        await assertLocalizedMeta(page, language);
         assert.equal(await page.locator("#my-mbti option").count(), 17, "16 types + placeholder");
 
         const empty = await page.$$eval("[data-i18n], [data-editorial-i18n]", (elements) =>
@@ -324,6 +344,7 @@ for (const language of languages) {
           assert.equal(await page.evaluate(() => document.documentElement.dir), "ltr");
           assert.ok((await page.textContent("main")).trim().length > 100);
           if (language !== "ko") assert.deepEqual(await untranslatedKorean(page), []);
+          await assertLocalizedMeta(page, language);
           const { scrollWidth, clientWidth } = await horizontalOverflow(page);
           assert.ok(scrollWidth <= clientWidth, `overflow ${scrollWidth}>${clientWidth}`);
           assert.deepEqual(problems, []);

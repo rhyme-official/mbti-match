@@ -87,14 +87,18 @@
           messages[descriptionKey] ?? fallbackMessages[descriptionKey];
         if (isEditorialSite && titleKey && translatedTitle) {
           document.title = translatedTitle;
+          for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
+            document.querySelector(selector)?.setAttribute("content", translatedTitle);
+          }
         }
         if (isEditorialSite && descriptionKey && translatedDescription) {
-          document
-            .querySelector('meta[name="description"]')
-            ?.setAttribute("content", translatedDescription);
-          document
-            .querySelector('meta[property="og:description"]')
-            ?.setAttribute("content", translatedDescription);
+          for (const selector of [
+            'meta[name="description"]',
+            'meta[property="og:description"]',
+            'meta[name="twitter:description"]',
+          ]) {
+            document.querySelector(selector)?.setAttribute("content", translatedDescription);
+          }
         }
 
         for (const card of document.querySelectorAll("[data-article-card]")) {

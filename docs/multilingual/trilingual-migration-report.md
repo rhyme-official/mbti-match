@@ -72,7 +72,8 @@
 - 한국어 원본: `contentVersion`(양의 정수). 영어·일본어: `sourceVersion` + `translationStatus`(`draft` / `review` / `reviewed`). 게시 여부는 기존 `status`가 담당합니다.
 - `.eleventy.js`가 빌드 시 강제하며 어기면 빌드가 실패합니다(단위 테스트로 확인): 게시된 번역은 `reviewed`여야 함, 게시된 한국어 원본이 있어야 함, `sourceVersion`이 원본 `contentVersion`과 같아야 함, ko·en·ja 외 언어 불가.
 - `draft` 번역은 페이지·목록·sitemap·hreflang에 나오지 않습니다.
-- **`reviewed`의 의미**: 기존 en/ja 번역 24편은 이전 작업의 결정에 따라 `reviewed`로 기록되어 있으나 **실제 사람 검수 기록은 없습니다.** 검수일을 알 수 없으므로 `reviewedAt` 필드는 추가하지 않았습니다. 사람 검수는 미해결 항목입니다.
+- **현재 상태(front matter 집계)**: `translationStatus: reviewed` 22편(en 12 + ja 10), `draft` 3편(ja 2편 + 빈 영어 초안 1). 한국어 원본이 기준 언어이며 영어·일본어는 원본 `contentVersion`과 `sourceVersion`이 일치할 때만 게시됩니다.
+- **`reviewed`의 의미**: 게시 중인 en/ja 번역 22편은 이전 작업의 결정에 따라 `reviewed`로 기록되어 있으나 **실제 사람 검수 기록은 없습니다.** 검수일을 알 수 없으므로 `reviewedAt` 필드는 추가하지 않았습니다. 사람 검수는 미해결 항목입니다.
 
 ## 6. 기존 15개 언어 콘텐츠의 백업과 정리 내역 — VERIFIED
 
@@ -123,7 +124,7 @@
 
 - 대응표에 수정할 내용이 없어 `url-map.md`는 변경하지 않았습니다.
 - 홈으로의 일괄 이동은 없습니다.
-- SEO: hreflang은 게시된 번역끼리만, `x-default`는 한국어 원본, canonical은 페이지별 출력, sitemap에는 게시 페이지 44개만 포함(`dist/sitemap.xml`, 일본어 철회 2편 제외). `robots.txt`는 변경 없음 — VERIFIED(단위 테스트).
+- SEO — VERIFIED: 단위 테스트에 더해 `dist/` 47개 페이지를 스크립트로 직접 점검했습니다(점검 스크립트는 저장소에 포함하지 않음). 모든 페이지에 canonical이 있고 자기 URL과 일치, hreflang 태그 132개의 대상 페이지가 모두 존재하며 값은 ko/en/ja/`x-default`뿐, `x-default`는 한국어 원본, sitemap 44개는 모두 실제 페이지이고 `noindex` 3페이지(Contact·Privacy·Terms)는 sitemap에서 제외, 나머지 색인 대상은 모두 sitemap에 포함. 일본어 철회 2편은 hreflang·sitemap에 없음. 문제 0건. `robots.txt`는 변경 없음.
 
 ### 운영 환경 — BLOCKED
 
@@ -186,6 +187,7 @@
 | F5 | 낮음 | 영어 "Differences in Life Rhythm" 등 일부 대소문자 표기가 다른 소제목과 불일치 | **미수정** — 번역 문구 검수 때 함께 처리 |
 | F6 | 정보 | 영어·일본어 홈에서 번역본이 없는 칼럼 카드는 한국어 원문(`lang="ko"`)으로 표시되고 안내 문구가 붙음 | 의도된 동작(번역 게이트 정책). 테스트에서 허용 |
 | F7 | 정보 | AdSense 스크립트는 테스트 환경에서 의도적으로 차단함 | 운영 환경 확인 필요 |
+| F8 | 낮음 | 영어·일본어 정적 페이지에서 `og:title`이 한국어로 남고 `twitter:title`/`twitter:description`은 번역되지 않음(`<title>`과 `description`은 정상). 언어 전환 스크립트가 해당 태그를 갱신하지 않았음 | 수정함: `src/assets/editorial-language.js`가 `og:title`, `twitter:title`, `twitter:description`도 갱신. 브라우저 테스트가 `<title>`·description·og·twitter 전 항목에서 en/ja 한글 잔존을 검사(수정을 되돌리면 정적 페이지 en/ja 테스트가 실패함을 확인). 단, 크롤러는 JS를 실행하지 않으므로 SNS 미리보기는 정적 HTML(한국어)을 사용함 — 언어별 정적 메타는 구조상 범위 밖 |
 
 ### 스크린샷
 
@@ -199,7 +201,7 @@
 | 영어·일본어 번역의 사람(원어민) 검수 | PENDING | `reviewed`는 기록상의 값이며 실제 검수가 아님. `reviewedAt`은 알 수 없어 입력하지 않음. 예: 일본어 `first-conversation-questions`의 "分けることができる質問"은 한국어 직역으로 부자연스러움 |
 | 일본어 철회 2편 재번역 후 재검수 | PENDING | 이번 작업 범위 밖. 재게시 시 `_redirects` 4줄 제거 |
 | 한국어 전용 글 2편(`communication-misunderstandings`, `sixteen-types-without-stereotypes`)의 번역 | PENDING | Phase 2 이후 판단 |
-| 정책 3페이지(개인정보 처리방침·이용약관·문의)의 내용·운영자 정보 | PENDING | 번역 표시만 확인. 법률·운영자 정보 검토는 Phase 2와 겹침 |
+| 정책 3페이지(개인정보 처리방침·이용약관·문의)의 내용·운영자 정보 | PENDING | 번역 표시만 확인. 현재 세 페이지는 `noindex`이며 본문이 "초안·게시 보류"로 표시되어 있어 AdSense 승인 전에 실제 운영자 정보로 대체·게시해야 함(Phase 2 범위, 이번 작업에서 변경하지 않음) |
 | Cloudflare 실제 301 동작 | BLOCKED | 배포·권한 없음 |
 | Search Console 색인 상태 | BLOCKED | 접근 권한 없음 |
 | GitHub Actions에서 CI 실행 | PENDING | 푸시하지 않음. CI는 `npm run test:browser`를 실행하지 않음(Chromium 설치 단계 필요) |
@@ -222,7 +224,7 @@
 | 5 | `dist/` 검증 | 홈·정적 페이지·허브의 내부 링크 전부 200(브라우저 테스트), `_redirects`·`url-map.md`·백업·태그 대조(6, 8번) 통과 |
 
 - 회귀 검증: 카테고리 카드 수정을 임시로 되돌리고 브라우저 테스트를 실행하면 영어·일본어 홈·모달·언어 전환 테스트 10개가 실패함을 확인한 뒤 복원했습니다.
-- 추가된 테스트: `tests/site.test.js`(홈 카테고리 카드의 제목·설명이 ko/en/ja 사전에 연결되고 en/ja 문구가 비어 있지 않으며 한글이 없음), `tests/browser/browser.spec.mjs`(4–10번의 브라우저 검증). 브라우저 테스트는 `node --test` 기본 탐색 대상이 아니므로 `npm test`와 CI에는 영향이 없고 `npm run test:browser`로 따로 실행합니다.
+- 추가된 테스트: `tests/site.test.js`(홈 카테고리 카드의 제목·설명이 ko/en/ja 사전에 연결되고 en/ja 문구가 비어 있지 않으며 한글이 없음), `tests/browser/browser.spec.mjs`(4–10번의 브라우저 검증, `<title>`·메타 번역 검사 포함). 브라우저 테스트는 `node --test` 기본 탐색 대상이 아니므로 `npm test`와 CI에는 영향이 없고 `npm run test:browser`로 따로 실행합니다.
 - 실행하지 않은 검증: GitHub Actions, 운영 환경(Cloudflare), Chromium 외 브라우저.
 
 ## 변경된 주요 파일 (이번 후속 작업)
@@ -230,6 +232,7 @@
 | 파일 | 내용 |
 |---|---|
 | `index.html` | 카테고리 카드 설명에 번역 키 추가, 모달에 `role="dialog" aria-modal="true"` |
+| `src/assets/editorial-language.js` | 정적 페이지의 `og:title`·`twitter:*` 메타도 언어 전환 시 갱신 |
 | `script.js` | 모달 제목 연결·포커스 이동·복귀, 영어 소제목 대소문자 1건 |
 | `tests/site.test.js` | 홈 카테고리 카드 번역 연결 테스트 |
 | `tests/browser/browser.spec.mjs` | 신규 브라우저 테스트 52개 |
