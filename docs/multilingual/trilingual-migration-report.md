@@ -5,7 +5,7 @@
 - 작업 브랜치: `refactor/trilingual-support` (기준: `main` @ `c17008e`)
 - 이번 후속 작업의 시작 커밋: `93d551f` (`git log main..HEAD`: `3ac4966`, `eaccb40`, `837369f`, `973683a`, `93d551f`)
 - 후속 작업 내용: 홈 카테고리 카드 번역 수정, PC·모바일 브라우저 검증, 접근성 점검, 자동화 테스트 추가, 백업·URL 대응표 대조, 이 보고서 갱신
-- 푸시, Pull Request, `main` 병합, 운영 배포, Cloudflare·Search Console·AdSense 변경은 하지 않았습니다.
+- 작업 브랜치 `refactor/trilingual-support`만 `origin`에 푸시했습니다(백업 태그는 푸시하지 않음). Pull Request, `main` 병합, 운영 배포, Cloudflare·Search Console·AdSense 변경은 하지 않았습니다.
 
 ### 상태 표기
 
@@ -50,7 +50,7 @@
 | 영문 고정 라벨(`data-language-lock="en"`) | VERIFIED | 3번 참고 |
 | FAQ 번역 | VERIFIED | 단위 테스트 + 브라우저(홈 6개 조합) |
 | twitter 메타데이터 | VERIFIED | 단위 테스트 |
-| CI 설정 (`.github/workflows/ci.yml`: `npm ci`, build, test, locale 데이터 확인) | IMPLEMENTED | 파일 존재 확인만 했고 GitHub Actions에서 실제로 실행되지 않음(푸시하지 않음). CI는 Node 20, 로컬 검증은 Node 24 |
+| CI 설정 (`.github/workflows/ci.yml`: `npm ci`, build, test, locale 데이터 확인) | VERIFIED | 푸시 후 GitHub Actions에서 Node 20으로 성공(11번 참고). 로컬 검증은 Node 24 |
 | 테스트 개선 | VERIFIED | `npm test` 37개 통과 |
 
 ## 3. 영문 고정 라벨의 유지와 검증 — VERIFIED
@@ -204,7 +204,7 @@
 | 정책 3페이지(개인정보 처리방침·이용약관·문의)의 내용·운영자 정보 | PENDING | 번역 표시만 확인. 현재 세 페이지는 `noindex`이며 본문이 "초안·게시 보류"로 표시되어 있어 AdSense 승인 전에 실제 운영자 정보로 대체·게시해야 함(Phase 2 범위, 이번 작업에서 변경하지 않음) |
 | Cloudflare 실제 301 동작 | BLOCKED | 배포·권한 없음 |
 | Search Console 색인 상태 | BLOCKED | 접근 권한 없음 |
-| GitHub Actions에서 CI 실행 | PENDING | 푸시하지 않음. CI는 `npm run test:browser`를 실행하지 않음(Chromium 설치 단계 필요) |
+| GitHub Actions에서 CI 실행 | VERIFIED(일부) | 브랜치 푸시 후 CI 워크플로(`npm ci` → build → `npm test` → locale 데이터 확인)가 Node 20에서 성공함(`b1ed26c`, run 48913350840). CI는 `npm run test:browser`를 실행하지 않으므로 브라우저 테스트는 CI에서 검증되지 않음(Chromium 설치 단계 필요) |
 | 백업 태그 원격 보존 | PENDING | 로컬 태그뿐. 푸시는 승인 후 |
 | 다른 브라우저(WebKit·Firefox)·실기기, 스크린 리더, 색 대비 | PENDING | Chromium 에뮬레이션만 수행 |
 | 칼럼 상세 페이지(en/ja)의 브라우저 레이아웃 점검 | PENDING | 이번 검증은 홈·정적 페이지·계산기 중심. 상세 페이지는 링크 200 응답과 기존 단위 테스트만 확인 |
