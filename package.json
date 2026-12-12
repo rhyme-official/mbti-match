@@ -4,9 +4,11 @@
   "private": true,
   "scripts": {
     "build": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\" && eleventy",
-    "test": "npm run build && node --test"
+    "test": "npm run build && node --test",
+    "test:browser": "npm run build && node --test tests/browser/browser.spec.mjs"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.7"
+    "@11ty/eleventy": "^3.1.7",
+    "playwright-core": "^1.65.0"
   }
 }
