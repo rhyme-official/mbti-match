@@ -9,6 +9,13 @@ eleventyExcludeFromCollections: true
     <loc>{{ site.url }}{{ path }}</loc>
   </url>
   {% endfor %}
+  {% if operator.ready %}
+  {% for path in ["/contact/", "/privacy-policy/", "/terms/"] %}
+  <url>
+    <loc>{{ site.url }}{{ path }}</loc>
+  </url>
+  {% endfor %}
+  {% endif %}
   {% for article in collections.publishedArticles %}
   <url>
     <loc>{{ site.url }}{{ article.url }}</loc>

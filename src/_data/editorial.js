@@ -192,6 +192,7 @@ const faqMessages = {
 };
 
 const pageMessages = require("./pageMessages");
+const policyMessages = require("./policyMessages");
 
 const methodologyLabels = {
   ko: "점수 계산 방법",
@@ -200,7 +201,7 @@ const methodologyLabels = {
 };
 
 for (const [language, messages] of Object.entries(faqMessages)) {
-  Object.assign(editorial.messages[language], messages, pageMessages[language], {
+  Object.assign(editorial.messages[language], messages, pageMessages[language], policyMessages[language], {
     methodology: methodologyLabels[language],
   });
 }

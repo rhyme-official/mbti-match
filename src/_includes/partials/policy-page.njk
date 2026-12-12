@@ -1,0 +1,57 @@
+{% set sections = policyPages[policyKey] %}
+<article class="editorial-page policy-page">
+  <header class="editorial-page-header">
+    <p class="eyebrow" lang="en" dir="ltr" data-language-lock="en">{{ policyEyebrow }}{% if not operator.ready %} · REVIEW REQUIRED{% endif %}</p>
+    <h1 data-i18n="{{ policyKey }}Title">{{ (policyKey ~ "Title") | sourceText }}</h1>
+    <p data-i18n="{{ policyKey }}Lead">{{ (policyKey ~ "Lead") | sourceText }}</p>
+  </header>
+  {% if not operator.ready %}
+  <div class="editorial-review-notice" role="note">
+    <strong data-i18n="policyReviewTitle">{{ "policyReviewTitle" | sourceText }}</strong>
+    <p data-i18n="policyReviewBody">{{ "policyReviewBody" | sourceText }}</p>
+  </div>
+  {% endif %}
+  {% if policyToc %}
+  <nav class="policy-toc" aria-labelledby="policy-toc-title">
+    <h2 id="policy-toc-title" data-i18n="policyTocLabel">{{ "policyTocLabel" | sourceText }}</h2>
+    <ol>
+      {% for section in sections %}
+      <li><a href="#{{ section.id }}" data-i18n="{{ section.title }}">{{ section.title | sourceText }}</a></li>
+      {% endfor %}
+    </ol>
+  </nav>
+  {% endif %}
+  <div class="article-body policy-sections">
+    {% for section in sections %}
+    <section id="{{ section.id }}" aria-labelledby="heading-{{ section.id }}">
+      <h2 id="heading-{{ section.id }}" data-i18n="{{ section.title }}">{{ section.title | sourceText }}</h2>
+      {% for block in section.blocks %}
+        {% if block.p %}
+      <p data-i18n="{{ block.p }}">{{ block.p | sourceText }}</p>
+        {% elif block.ul %}
+      <ul>
+          {% for key in block.ul %}
+        <li data-i18n="{{ key }}">{{ key | sourceText }}</li>
+          {% endfor %}
+      </ul>
+        {% elif block.links %}
+      <ul class="policy-links">
+          {% for link in block.links %}
+        <li><a href="{{ link.href }}"{% if link.href.startsWith("http") %} rel="noopener noreferrer"{% endif %} data-i18n="{{ link.key }}">{{ link.key | sourceText }}</a></li>
+          {% endfor %}
+      </ul>
+        {% elif block.operator %}
+          {% if operator.ready %}
+      <p><span data-i18n="policyOperatorNameLabel">{{ "policyOperatorNameLabel" | sourceText }}</span>: <strong data-operator="name">{{ operator.legalName }}</strong></p>
+      <p><span data-i18n="policyContactEmailLabel">{{ "policyContactEmailLabel" | sourceText }}</span>: <a href="mailto:{{ operator.contactEmail }}" data-operator="email">{{ operator.contactEmail }}</a></p>
+          {% else %}
+      <p data-i18n="policyOperatorPending">{{ "policyOperatorPending" | sourceText }}</p>
+          {% endif %}
+        {% elif block.updated %}
+      <p><span data-i18n="policyUpdatedLabel">{{ "policyUpdatedLabel" | sourceText }}</span>: <time datetime="{{ policyPages.lastUpdated }}">{{ policyPages.lastUpdated }}</time></p>
+        {% endif %}
+      {% endfor %}
+    </section>
+    {% endfor %}
+  </div>
+</article>

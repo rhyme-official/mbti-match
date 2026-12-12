@@ -213,6 +213,15 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.addFilter("textDirection", textDirection);
 
+  // Korean source text for a page-message key, so templates never hardcode copy.
+  eleventyConfig.addFilter("sourceText", (key) => {
+    const text = editorialLocales.messages[sourceLanguage][key];
+    if (typeof text !== "string") {
+      throw new Error(`Missing Korean source text for message key: ${key}`);
+    }
+    return text;
+  });
+
   eleventyConfig.addFilter("formatDate", (value, locale = "ko-KR") => {
     const date = new Date(`${value}T00:00:00Z`);
     if (Number.isNaN(date.valueOf())) {
