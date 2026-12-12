@@ -1,8 +1,8 @@
 ---
 articleId: mbti-preferences-four-pairs
 language: ja
-sourceVersion: 1
-translationStatus: draft
+sourceVersion: 2
+translationStatus: reviewed
 slug: mbti-preferences-four-pairs
 title: 関係の中でMBTIの4つの選好指標を理解する方法
 description: E/I、S/N、T/F、J/Pを性格の優劣ではなく、情報の受け取り方や選び方の違いとして考えます。
@@ -10,7 +10,7 @@ summary: 4つの選好指標は、人を分類するラベルではありませ�
 category: mbti-guide
 date: "2026-11-01"
 updated: "2026-11-01"
-status: draft
+status: published
 featured: false
 image: ""
 imageAlt: ""

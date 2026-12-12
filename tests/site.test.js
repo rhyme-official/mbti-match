@@ -37,14 +37,8 @@ const newArticleCategories = {
   ],
   "mbti-guide": ["when-mbti-result-feels-wrong"],
 };
-const staleJapaneseSlugs = [
-  "relationship-conversation-start",
-  "mbti-preferences-four-pairs",
-];
 const publishedTranslationLanguages = (slug) =>
-  Object.keys(editorialLocales.languages).filter(
-    (language) => !(language === "ja" && staleJapaneseSlugs.includes(slug)),
-  );
+  Object.keys(editorialLocales.languages);
 const readOutput = (relativePath) =>
   readFileSync(path.join(output, relativePath), "utf8");
 
@@ -110,7 +104,7 @@ test("emits canonical metadata and keeps unfinished policy pages out of indexing
   }
   assert.deepEqual(
     Array.from(article.matchAll(/rel="alternate" hreflang="([^"]+)"/g), (m) => m[1]).sort(),
-    ["en", "ko", "x-default"],
+    ["en", "ja", "ko", "x-default"],
   );
   assert.match(article, /rel="alternate" hreflang="x-default"/);
   assert.match(article, /name="twitter:card" content="summary"/);
@@ -141,9 +135,6 @@ test("sitemap lists indexable pages and all published article translations", () 
   );
   for (const language of ["en", "ja"]) {
     assert.ok(sitemap.includes(`https://mbtimatchtest.com/${language}/blog/`));
-  }
-  for (const slug of staleJapaneseSlugs) {
-    assert.ok(!sitemap.includes(`/ja/blog/${slug}/`), `stale ja translation of ${slug} must not be in the sitemap`);
   }
 });
 
@@ -904,6 +895,41 @@ test("every published translation matches its Korean source version and is revie
   }
 });
 
+test("every published article is available in all supported languages", () => {
+  const dir = path.join(root, "src/content/articles");
+  const articles = readdirSync(dir)
+    .filter((file) => file.endsWith(".md"))
+    .map((file) => ({
+      file,
+      text: readFileSync(path.join(dir, file), "utf8"),
+    }))
+    .map(({ file, text }) => ({
+      file,
+      articleId: text.match(/^articleId:\s*(.+)$/m)?.[1].trim(),
+      language: text.match(/^language:\s*(.+)$/m)?.[1].trim(),
+      status: text.match(/^status:\s*(.+)$/m)?.[1].trim(),
+    }));
+  const publishedIds = new Set(
+    articles
+      .filter((article) => article.status === "published")
+      .map((article) => article.articleId),
+  );
+
+  for (const articleId of publishedIds) {
+    for (const language of Object.keys(editorialLocales.languages)) {
+      assert.ok(
+        articles.some(
+          (article) =>
+            article.articleId === articleId &&
+            article.language === language &&
+            article.status === "published",
+        ),
+        `${articleId} is missing a published ${language} translation`,
+      );
+    }
+  }
+});
+
 test("removed languages are gone from the output and permanently redirected", () => {
   const entries = readdirSync(output);
   for (const language of ["ar", "de", "es", "fr", "hi", "id", "it", "nl", "pl", "pt-BR", "ru", "tr", "vi", "zh-CN", "zh-TW"]) {
@@ -940,9 +966,6 @@ test("removed languages are gone from the output and permanently redirected", ()
   }
   for (const [from, to] of redirects) {
     assert.ok(!redirects.has(to), `redirect chain ${from} -> ${to}`);
-  }
-  for (const slug of staleJapaneseSlugs) {
-    assert.equal(redirects.get(`/ja/blog/${slug}/`), `/blog/${slug}/`);
   }
 });
 
